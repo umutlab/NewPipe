@@ -175,8 +175,7 @@ class ComposeBackupRestoreHost(private val context: Context) : BackupRestoreHost
         ?.toUri()
 
     // commit synchronously: finishImport() restarts the app right after saving
-    private fun saveLastBackupFile(file: String) =
-        preferences.edit(commit = true) { putString(lastBackupFileKey, file) }
+    private fun saveLastBackupFile(file: String) = preferences.edit(commit = true) { putString(lastBackupFileKey, file) }
 
     private fun timestamp(pattern: String, locale: Locale) = SimpleDateFormat(pattern, locale).format(Date())
 
