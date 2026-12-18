@@ -203,6 +203,7 @@ class SubscriptionImportWorker(
 
     companion object {
         private const val MAX_IMPORTED_SUBSCRIPTIONS = 10_000
+
         // Log tag length is limited to 23 characters on API levels < 24.
         private const val TAG = "SubscriptionImport"
 

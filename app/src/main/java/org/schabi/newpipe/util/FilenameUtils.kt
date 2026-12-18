@@ -18,6 +18,7 @@ object FilenameUtils {
     // UMTTUBE security: always removed, whatever (possibly imported) charset or replacement
     // character is configured: path separators, NUL and other control characters
     private val ALWAYS_INVALID = Regex("[/\\\\\\u0000-\\u001F\\u007F]")
+
     // in UTF-8 bytes: leaves room for the extension and suffixes within the 255 byte limit
     private const val MAX_FILENAME_BYTES = 200
     private val SIMPLE_CHARSET = Regex("""^\[\^?[^\]]{1,64}]\+?$""")

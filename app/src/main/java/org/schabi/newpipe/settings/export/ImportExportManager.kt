@@ -181,8 +181,9 @@ class ImportExportManager(private val fileLocator: BackupFileLocator) {
         ZipHelper.extractFileFromZip(zipFile, BackupFileLocator.FILE_NAME_SERIALIZED_PREFS) {
             PreferencesObjectInputStream(it).use { input ->
                 // never trust the shape of the deserialized object: non-String keys are dropped
-                val entries = (input.readObject() as? Map<*, *>
-                    ?: throw IOException("Serialized preferences are not a map"))
+                val map = input.readObject() as? Map<*, *>
+                    ?: throw IOException("Serialized preferences are not a map")
+                val entries = map
                     .entries.mapNotNull { (key, value) -> (key as? String)?.let { it to value } }
 
                 val editor = preferences.edit()
@@ -236,8 +237,7 @@ class ImportExportManager(private val fileLocator: BackupFileLocator) {
         }
     }
 
-    private fun currentValues(preferences: SharedPreferences): Map<String, Any?> =
-        runCatching { preferences.all }.getOrNull().orEmpty()
+    private fun currentValues(preferences: SharedPreferences): Map<String, Any?> = runCatching { preferences.all }.getOrNull().orEmpty()
 
     /**
      * UMTTUBE security: write an imported value only with a type compatible with the value the
@@ -255,11 +255,16 @@ class ImportExportManager(private val fileLocator: BackupFileLocator) {
         when (current) {
             null -> when (value) {
                 is Boolean -> editor.putBoolean(key, value)
+
                 is Int -> editor.putInt(key, value)
+
                 is Long -> editor.putLong(key, value)
+
                 // nanojson parses decimal numbers as Double: float prefs were dropped before
                 is Float, is Double -> editor.putFloat(key, (value as Number).toFloat())
+
                 is String -> editor.putString(key, value)
+
                 is Iterable<*> -> editor.putStringSet(key, value.filterIsInstance<String>().toSet())
             }
 
@@ -281,8 +286,7 @@ class ImportExportManager(private val fileLocator: BackupFileLocator) {
         }
     }
 
-    private fun deviceSpecificValues(preferences: SharedPreferences): List<Pair<String, String>> =
-        DEVICE_SPECIFIC_KEYS.mapNotNull { key ->
-            runCatching { preferences.getString(key, null) }.getOrNull()?.let { key to it }
-        }
+    private fun deviceSpecificValues(preferences: SharedPreferences): List<Pair<String, String>> = DEVICE_SPECIFIC_KEYS.mapNotNull { key ->
+        runCatching { preferences.getString(key, null) }.getOrNull()?.let { key to it }
+    }
 }

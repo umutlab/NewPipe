@@ -169,6 +169,7 @@ class NewVersionWorker(
     companion object {
         private val DEBUG = MainActivity.DEBUG
         private val TAG = NewVersionWorker::class.java.simpleName
+
         // UMTTUBE: set your own update server here (e.g. "updates.example.com").
         // While empty, no update request is ever made. The upstream newpipe.net endpoint
         // was removed because it advertises NewPipe APKs, not UMTTUBE ones.
