@@ -154,9 +154,14 @@ object ServiceHelper {
             val jsonObject = runCatching { JsonParser.`object`().from(json) }
                 .getOrElse { return@initService }
 
+            // UMTTUBE security: the value may come from an imported settings backup; a missing
+            // url must not crash every app start and only https instances are accepted
+            val url = jsonObject.getString("url")
+                ?.takeIf { it.startsWith("https://", ignoreCase = true) }
+                ?: return
             ServiceList.PeerTube.instance = PeertubeInstance(
-                jsonObject.getString("url"),
-                jsonObject.getString("name")
+                url,
+                jsonObject.getString("name") ?: url
             )
         }
     }

@@ -180,18 +180,19 @@ public class FinishedMissionStore extends SQLiteOpenHelper {
 
     public ArrayList<FinishedMission> loadFinishedMissions() {
         SQLiteDatabase database = getReadableDatabase();
-        Cursor cursor = database.query(FINISHED_TABLE_NAME, null, null,
-                null, null, null, KEY_TIMESTAMP + " DESC");
+        // try-with-resources: the cursor was never closed
+        try (Cursor cursor = database.query(FINISHED_TABLE_NAME, null, null,
+                null, null, null, KEY_TIMESTAMP + " DESC")) {
+            int count = cursor.getCount();
+            if (count == 0) return new ArrayList<>(1);
 
-        int count = cursor.getCount();
-        if (count == 0) return new ArrayList<>(1);
+            ArrayList<FinishedMission> result = new ArrayList<>(count);
+            while (cursor.moveToNext()) {
+                result.add(getMissionFromCursor(cursor));
+            }
 
-        ArrayList<FinishedMission> result = new ArrayList<>(count);
-        while (cursor.moveToNext()) {
-            result.add(getMissionFromCursor(cursor));
+            return result;
         }
-
-        return result;
     }
 
     public void addFinishedMission(DownloadMission downloadMission) {

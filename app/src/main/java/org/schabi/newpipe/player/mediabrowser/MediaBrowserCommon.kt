@@ -31,7 +31,9 @@ internal fun infoItemTypeFromString(type: String): InfoType {
         ID_STREAM -> InfoType.STREAM
         ID_PLAYLIST -> InfoType.PLAYLIST
         ID_CHANNEL -> InfoType.CHANNEL
-        else -> error("Unexpected value: $type")
+        // the type comes from a media id sent by another app: report a parse error (handled)
+        // instead of an IllegalStateException that crashed the player service
+        else -> throw parseError(type)
     }
 }
 

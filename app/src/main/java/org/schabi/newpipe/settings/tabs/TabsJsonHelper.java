@@ -54,6 +54,9 @@ public final class TabsJsonHelper {
             }
 
             final JsonArray tabsArray = outerJsonObject.getArray(JSON_TABS_ARRAY_KEY, null);
+            if (tabsArray == null) {
+                throw new InvalidJsonException("\"" + JSON_TABS_ARRAY_KEY + "\" is not an array");
+            }
 
             final var returnTabs = tabsArray.streamAsJsonObjects()
                     .map(Tab::from)
@@ -61,7 +64,9 @@ public final class TabsJsonHelper {
                     .collect(Collectors.toUnmodifiableList());
 
             return returnTabs.isEmpty() ? getDefaultTabs() : returnTabs;
-        } catch (final JsonParserException e) {
+        } catch (final JsonParserException | RuntimeException e) {
+            // UMTTUBE: saved tabs can come from an (untrusted) backup; any malformed entry must
+            // fall back to the default tabs instead of crashing the app on every start
             throw new InvalidJsonException(e);
         }
     }

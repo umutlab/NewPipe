@@ -183,8 +183,8 @@ class MediaBrowserPlaybackPreparer(
                 if (path.size != 2) {
                     throw parseError(mediaId)
                 }
-                val playlistId = path[0].toLong()
-                val index = path[1].toInt()
+                val playlistId = path[0].toLongOrNull() ?: throw parseError(mediaId)
+                val index = path[1].toIntOrNull() ?: throw parseError(mediaId)
                 return if (playlistType == ID_LOCAL) {
                     extractLocalPlayQueue(playlistId, index)
                 } else {
@@ -197,7 +197,7 @@ class MediaBrowserPlaybackPreparer(
                     throw parseError(mediaId)
                 }
 
-                val serviceId = path[0].toInt()
+                val serviceId = path[0].toIntOrNull() ?: throw parseError(mediaId)
                 return ExtractorHelper.getPlaylistInfo(serviceId, url, false)
                     .map { PlaylistPlayQueue(it) }
             }
@@ -215,7 +215,7 @@ class MediaBrowserPlaybackPreparer(
             throw parseError(mediaId)
         }
 
-        val streamId = path[0].toLong()
+        val streamId = path[0].toLongOrNull() ?: throw parseError(mediaId)
         return database.streamHistoryDAO().history
             .firstOrError()
             .map { items ->
@@ -236,7 +236,7 @@ class MediaBrowserPlaybackPreparer(
             throw parseError(mediaId)
         }
 
-        val serviceId = path[1].toInt()
+        val serviceId = path[1].toIntOrNull() ?: throw parseError(mediaId)
         return when (infoItemTypeFromString(path[0])) {
             InfoType.STREAM -> ExtractorHelper.getStreamInfo(serviceId, url, false)
                 .map { SinglePlayQueue(it) }

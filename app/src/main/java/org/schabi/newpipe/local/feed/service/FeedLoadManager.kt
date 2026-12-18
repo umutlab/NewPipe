@@ -76,7 +76,8 @@ class FeedLoadManager(private val context: Context) {
             val thresholdOutdatedSeconds = defaultSharedPreferences.getStringSafe(
                 context.getString(R.string.feed_update_threshold_key),
                 context.getString(R.string.feed_update_threshold_default_value)
-            ).toInt()
+            ).toIntOrNull()
+                ?: context.getString(R.string.feed_update_threshold_default_value).toInt()
             OffsetDateTime.now(ZoneOffset.UTC).minusSeconds(thresholdOutdatedSeconds.toLong())
         }
 

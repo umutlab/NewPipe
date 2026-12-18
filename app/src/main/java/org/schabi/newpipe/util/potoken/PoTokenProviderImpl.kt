@@ -3,6 +3,7 @@ package org.schabi.newpipe.util.potoken
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import java.util.concurrent.TimeUnit
 import org.schabi.newpipe.App
 import org.schabi.newpipe.BuildConfig
 import org.schabi.newpipe.extractor.NewPipe
@@ -14,6 +15,9 @@ import org.schabi.newpipe.util.DeviceUtils
 
 object PoTokenProviderImpl : PoTokenProvider {
     val TAG = PoTokenProviderImpl::class.simpleName
+
+    // never block extraction forever if the WebView never calls back
+    private const val PO_TOKEN_TIMEOUT_SECONDS = 30L
     private val webViewSupported by lazy { DeviceUtils.supportsWebView() }
     private var webViewBadImpl = false // whether the system has a bad WebView implementation
 
@@ -78,12 +82,12 @@ object PoTokenProviderImpl : PoTokenProvider {
 
                     // create a new webPoTokenGenerator
                     webPoTokenGenerator = PoTokenWebView
-                        .newPoTokenGenerator(App.instance).blockingGet()
+                        .newPoTokenGenerator(App.instance).timeout(PO_TOKEN_TIMEOUT_SECONDS, TimeUnit.SECONDS).blockingGet()
 
                     // The streaming poToken needs to be generated exactly once before generating
                     // any other (player) tokens.
                     webPoTokenStreamingPot = webPoTokenGenerator!!
-                        .generatePoToken(webPoTokenVisitorData!!).blockingGet()
+                        .generatePoToken(webPoTokenVisitorData!!).timeout(PO_TOKEN_TIMEOUT_SECONDS, TimeUnit.SECONDS).blockingGet()
                 }
 
                 return@synchronized Quadruple(
@@ -98,7 +102,7 @@ object PoTokenProviderImpl : PoTokenProvider {
             // Not using synchronized here, since poTokenGenerator would be able to generate
             // multiple poTokens in parallel if needed. The only important thing is for exactly one
             // visitorData/streaming poToken to be generated before anything else.
-            poTokenGenerator.generatePoToken(videoId).blockingGet()
+            poTokenGenerator.generatePoToken(videoId).timeout(PO_TOKEN_TIMEOUT_SECONDS, TimeUnit.SECONDS).blockingGet()
         } catch (throwable: Throwable) {
             if (hasBeenRecreated) {
                 // the poTokenGenerator has just been recreated (and possibly this is already the

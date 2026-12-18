@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="navigate_back">返回</string>
-    <string name="title_activity_about">关于 NewPipe</string>
+    <string name="title_activity_about">关于 UMTTUBE</string>
     <string name="title_licenses">第三方许可</string>
     <string name="tab_about">关于和常见问题</string>
     <string name="tab_licenses">许可证</string>
@@ -10,21 +10,21 @@
     <string name="contribution_encouragement">你是否想过要翻译、设计、清理或重构代码——我们始终欢迎你来贡献！</string>
     <string name="view_on_github">在 GitHub 上查看</string>
     <string name="donation_title">捐赠</string>
-    <string name="donation_encouragement">NewPipe 由志愿者开发，他们利用自己的空闲时间，为您带来最佳的用户体验。是时候回馈他们，让他们享受一杯咖啡，帮助开发者们让 NewPipe 变得更好。</string>
+    <string name="donation_encouragement">UMTTUBE 由志愿者开发，他们利用自己的空闲时间，为您带来最佳的用户体验。是时候回馈他们，让他们享受一杯咖啡，帮助开发者们让 UMTTUBE 变得更好。</string>
     <string name="give_back">回馈</string>
     <string name="website_title">官网</string>
-    <string name="website_encouragement">请访问 NewPipe 网站以了解更多信息和新闻。</string>
-    <string name="privacy_policy_title">NewPipe 隐私政策</string>
+    <string name="website_encouragement">请访问 UMTTUBE 网站以了解更多信息和新闻。</string>
+    <string name="privacy_policy_title">UMTTUBE 隐私政策</string>
     <string name="read_privacy_policy">阅读隐私政策</string>
-    <string name="app_license_title">NewPipe 的许可证</string>
-    <string name="app_license">NewPipe 是 Copyleft 的自由软件：您可以随时使用、研究共享和改进它。您可以根据自由软件基金会发布的 GNU 通用公共许可证 GPLv3 或（由您选择的）任何更高版本的许可证重新分发或修改该许可证。</string>
+    <string name="app_license_title">UMTTUBE 的许可证</string>
+    <string name="app_license">UMTTUBE 是 Copyleft 的自由软件：您可以随时使用、研究共享和改进它。您可以根据自由软件基金会发布的 GNU 通用公共许可证 GPLv3 或（由您选择的）任何更高版本的许可证重新分发或修改该许可证。</string>
     <string name="read_full_license">阅读许可证</string>
     <string name="faq_title">常见问题</string>
     <string name="faq_description">如果你在使用本应用时遇到问题，请务必查看这些常见问题的答案！</string>
     <string name="faq">在网站上查看</string>
     <string name="open_in_browser">在浏览器中打开</string>
     <string name="done">完成</string>
-    <string name="privacy_policy_encouragement">NewPipe 项目非常重视您的隐私。因此，未经您的同意，本应用不会收集任何数据。 \nNewPipe 的隐私政策详细解释了发送崩溃报告时会发送和存储的数据。</string>
+    <string name="privacy_policy_encouragement">UMTTUBE 项目非常重视您的隐私。因此，未经您的同意，本应用不会收集任何数据。 \nUMTTUBE 的隐私政策详细解释了发送崩溃报告时会发送和存储的数据。</string>
     <string name="not_available">不可用</string>
     <string name="license">由%1$s制作，在%2$s协议下发行</string>
     <string name="settings">设置</string>
@@ -216,7 +216,7 @@
     <string name="delete_search_history_alert">删除所有搜索历史？</string>
     <string name="search_history_deleted">已删除搜索历史</string>
     <string name="clear_cookie_title">清除 reCAPTCHA cookies</string>
-    <string name="clear_cookie_summary">清除 NewPipe 在你解决 reCAPTCHA 时存储的 cookies</string>
+    <string name="clear_cookie_summary">清除 UMTTUBE 在你解决 reCAPTCHA 时存储的 cookies</string>
     <string name="recaptcha_cookies_cleared">已清除 reCAPTCHA cookies</string>
     <string name="image_quality_title">图像质量</string>
     <string name="channel_tab_videos">视频</string>
@@ -306,7 +306,7 @@
     <string name="reset_all_settings">重置所有设置会丢弃所有偏好的设置并重启应用。\n\n确定要继续吗？</string>
     <string name="import_network_expensive_warning">记住这个操作可能消耗大量流量。\n\n要继续吗？</string>
     <string name="import_settings">也要导入设置吗？</string>
-    <string name="import_settings_vulnerable_format">正被导入的导出文件中的设置使用 NewPipe 0.27.0 起被废弃的易受攻击的格式。确保正被导入的导出文件来自可信来源，将来最好仅使用从 0.27.0 或更高版本获取的导出文件。即将完全去除对导入该易受攻击格式的设置的支持，此后旧版 NewPipe 无法再导入新版本 NewPipe 导出文件的设置。</string>
+    <string name="import_settings_vulnerable_format">正被导入的导出文件中的设置使用 NewPipe 0.27.0 起被废弃的易受攻击的格式。确保正被导入的导出文件来自可信来源，将来最好仅使用从 0.27.0 或更高版本获取的导出文件。即将完全去除对导入该易受攻击格式的设置的支持，此后旧版 UMTTUBE 无法再导入新版本 UMTTUBE 导出文件的设置。</string>
     <string name="export_complete_toast">已导出</string>
     <string name="no_valid_zip_file">无有效 ZIP 文件</string>
     <string name="could_not_import_all_files">警告：无法导入全部文件。</string>

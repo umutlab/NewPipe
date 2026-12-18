@@ -22,6 +22,7 @@ import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
 public final class ZipHelper {
+    private static final int BUFFER_SIZE = 64 * 1024;
     @FunctionalInterface
     public interface InputStreamConsumer {
         void acceptStream(InputStream inputStream) throws IOException;
@@ -83,7 +84,12 @@ public final class ZipHelper {
                                      final String nameInZip,
                                      final InputStream inputStream) throws IOException {
         outZip.putNextEntry(new ZipEntry(nameInZip));
-        inputStream.transferTo(outZip);
+        // no InputStream.transferTo(): it needs API 33 (minSdk is 23)
+        final byte[] buffer = new byte[BUFFER_SIZE];
+        int read;
+        while ((read = inputStream.read(buffer)) != -1) {
+            outZip.write(buffer, 0, read);
+        }
     }
 
     /**

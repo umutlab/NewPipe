@@ -14,6 +14,13 @@ import java.util.NoSuchElementException;
  * @author kapodamy
  */
 public class Mp4DashReader {
+    private static final long MAX_ALLOCATION_SIZE = 64L * 1024 * 1024;
+    private static final int MAX_TRUN_ENTRIES = 1 << 20;
+
+    private static int boundedCapacity(final long count) {
+        return (int) Math.min(Math.max(count, 0), 16);
+    }
+
     private static final int ATOM_MOOF = 0x6D6F6F66;
     private static final int ATOM_MFHD = 0x6D666864;
     private static final int ATOM_TRAF = 0x74726166;
@@ -285,7 +292,11 @@ public class Mp4DashReader {
     }
 
     private byte[] readFullBox(final Box ref) throws IOException {
-        // full box reading is limited to 2 GiB, and should be enough
+        // UMTTUBE security: the box size comes from the (remote) file; reject sizes that would
+        // be negative after the int cast or exhaust the memory
+        if (ref.size < 8 || ref.size > MAX_ALLOCATION_SIZE) {
+            throw new IOException("Invalid box size: " + ref.size);
+        }
         final int size = (int) ref.size;
 
         final ByteBuffer buffer = ByteBuffer.allocate(size);
@@ -431,6 +442,10 @@ public class Mp4DashReader {
         final Trun obj = new Trun();
         obj.bFlags = stream.readInt();
         obj.entryCount = stream.readInt(); // unsigned int
+        // also bounds the loops over the entries when the row size is 0
+        if (obj.entryCount < 0 || obj.entryCount > MAX_TRUN_ENTRIES) {
+            throw new IOException("Invalid trun entry count: " + obj.entryCount);
+        }
 
         obj.entriesRowSize = 0;
         if (hasFlag(obj.bFlags, 0x0100)) {
@@ -445,7 +460,11 @@ public class Mp4DashReader {
         if (hasFlag(obj.bFlags, 0x0800)) {
             obj.entriesRowSize += 4;
         }
-        obj.bEntries = new byte[obj.entriesRowSize * obj.entryCount];
+        final long entriesSize = (long) obj.entriesRowSize * obj.entryCount;
+        if (entriesSize < 0 || entriesSize > MAX_ALLOCATION_SIZE) {
+            throw new IOException("Invalid trun size: " + entriesSize);
+        }
+        obj.bEntries = new byte[(int) entriesSize];
 
         if (hasFlag(obj.bFlags, 0x0001)) {
             obj.dataOffset = stream.readInt();
@@ -475,6 +494,10 @@ public class Mp4DashReader {
     }
 
     private int[] parseFtyp(final Box ref) throws IOException {
+        // UMTTUBE security: the size comes from the file; bound it before allocating
+        if (ref.size < 16 || ref.size > 4096) {
+            throw new IOException("Invalid ftyp size: " + ref.size);
+        }
         int i = 0;
         final int[] list = new int[(int) ((ref.offset + ref.size - stream.position() - 4) / 4)];
 
@@ -623,7 +646,8 @@ public class Mp4DashReader {
         moov.mvhd = parseMvhd();
         ensure(b);
 
-        final ArrayList<Trak> tmp = new ArrayList<>((int) moov.mvhd.nextTrackId);
+        // nextTrackId comes from the file: only use it as a (bounded) capacity hint
+        final ArrayList<Trak> tmp = new ArrayList<>(boundedCapacity(moov.mvhd.nextTrackId));
         while ((b = untilBox(ref, ATOM_TRAK, ATOM_MVEX)) != null) {
 
             switch (b.type) {
@@ -631,7 +655,7 @@ public class Mp4DashReader {
                     tmp.add(parseTrak(b));
                     break;
                 case ATOM_MVEX:
-                    moov.mvexTrex = parseMvex(b, (int) moov.mvhd.nextTrackId);
+                    moov.mvexTrex = parseMvex(b, boundedCapacity(moov.mvhd.nextTrackId));
                     break;
             }
 
@@ -926,6 +950,9 @@ public class Mp4DashReader {
 
             final Mp4DashSample sample = new Mp4DashSample();
             sample.info = moof.traf.trun.getAbsoluteEntry(i++, moof.traf.tfhd);
+            if (sample.info.sampleSize < 0 || sample.info.sampleSize > MAX_ALLOCATION_SIZE) {
+                throw new IOException("Invalid sample size: " + sample.info.sampleSize);
+            }
             sample.data = new byte[sample.info.sampleSize];
 
             if (data.read(sample.data) != sample.info.sampleSize) {

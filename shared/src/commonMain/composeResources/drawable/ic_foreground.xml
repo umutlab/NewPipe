@@ -3,13 +3,17 @@
   ~ SPDX-FileCopyrightText: 2026 NewPipe e.V. <https://newpipe-ev.de>
   ~ SPDX-License-Identifier: GPL-3.0-or-later
   -->
+<!-- UMTTUBE "U" logo -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="470dp"
     android:height="464dp"
-    android:viewportWidth="470"
-    android:viewportHeight="464">
-    <path
-        android:pathData="M144.1,388.93L191.69,358.59L192.69,157.51L315.15,230.22L226.54,281.32V339.8L410.63,230.22L143.85,73.44L144.1,388.93Z"
-        android:fillColor="#ffffff"
-        android:fillType="evenOdd"/>
+    android:viewportWidth="1000"
+    android:viewportHeight="987">
+    <group
+        android:translateX="-126.5"
+        android:translateY="-145.5">
+        <path
+            android:pathData="M375,303 L498,391 L498,715 A128,132 0,0,0 754,715 L754,391 L878,303 L878,715 A251.5,260 0,0,1 375,715 Z"
+            android:fillColor="#ffffff" />
+    </group>
 </vector>

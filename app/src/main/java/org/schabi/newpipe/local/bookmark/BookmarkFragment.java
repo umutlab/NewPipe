@@ -517,7 +517,8 @@ public final class BookmarkFragment extends BaseLocalListFragment<List<PlaylistL
                 localPlaylistManager
                         .changePlaylistThumbnail(selectedItem.getUid(), thumbnailStreamId, false)
                         .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe();
+                        .subscribe(ignored -> { }, throwable ->
+                                Log.e(TAG, "Could not change the playlist thumbnail", throwable));
             }
         };
 

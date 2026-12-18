@@ -330,8 +330,14 @@ public class StatisticsPlaylistFragment
                     .addEntry(StreamDialogDefaultEntry.DELETE)
                     .setAction(
                             StreamDialogDefaultEntry.DELETE,
-                            (f, i) -> deleteEntry(
-                                    Math.max(itemListAdapter.getItemsList().indexOf(item), 0)))
+                            (f, i) -> {
+                                // the list may have been refreshed meanwhile: never fall back
+                                // to deleting the first (unrelated) entry
+                                final int index = itemListAdapter.getItemsList().indexOf(item);
+                                if (index >= 0) {
+                                    deleteEntry(index);
+                                }
+                            })
                     .create()
                     .show();
         } catch (final IllegalArgumentException e) {

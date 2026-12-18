@@ -121,7 +121,10 @@ public class DownloadInitializer extends Thread {
 
                             if (mMission.threadCount > 1) {
                                 int count = (int) (mMission.length / DownloadMission.BLOCK_SIZE);
-                                if ((count * DownloadMission.BLOCK_SIZE) < mMission.length) count++;
+                                // long: int overflowed for files >= 2 GiB (phantom block -> 416)
+                                if (((long) count * DownloadMission.BLOCK_SIZE) < mMission.length) {
+                                    count++;
+                                }
 
                                 mMission.blocks = new int[count];
                             } else {
@@ -182,7 +185,8 @@ public class DownloadInitializer extends Thread {
                     return;
                 }
 
-                if (e instanceof IOException && e.getMessage().contains("Permission denied")) {
+                if (e instanceof IOException && e.getMessage() != null
+                        && e.getMessage().contains("Permission denied")) {
                     mMission.notifyError(DownloadMission.ERROR_PERMISSION_DENIED, e);
                     return;
                 }

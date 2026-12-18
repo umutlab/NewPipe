@@ -10,6 +10,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -287,7 +288,16 @@ public class RouterActivity extends AppCompatActivity {
                 .setMessage(R.string.unsupported_url_dialog_message)
                 .setIcon(R.drawable.ic_share)
                 .setPositiveButton(R.string.open_in_browser,
-                        (dialog, which) -> ShareUtils.openUrlInBrowser(this, url))
+                        (dialog, which) -> {
+                            // the url comes from another app: only hand web links to a browser
+                            final String scheme = Uri.parse(url).getScheme();
+                            if ("https".equalsIgnoreCase(scheme)
+                                    || "http".equalsIgnoreCase(scheme)) {
+                                ShareUtils.openUrlInBrowser(this, url);
+                            } else {
+                                ShareUtils.copyToClipboard(this, url);
+                            }
+                        })
                 .setNegativeButton(R.string.share,
                         (dialog, which) -> ShareUtils.shareText(this, "", url)) // no subject
                 .setNeutralButton(R.string.cancel, null)
@@ -815,7 +825,11 @@ public class RouterActivity extends AppCompatActivity {
                         }
                         ), throwable -> runOnVisible(ctx -> {
                         loadingDialog.dismiss();
-                        ((RouterActivity) ctx).showUnsupportedUrlDialog(currentUrl);
+                        // report the real cause (network, age restriction, ...) instead of
+                        // always claiming that the url is unsupported
+                        handleError(ctx, new ErrorInfo(throwable, UserAction.REQUESTED_STREAM,
+                                "Tried to download " + currentUrl, currentServiceId,
+                                currentUrl));
                     })));
         }
 
@@ -839,7 +853,8 @@ public class RouterActivity extends AppCompatActivity {
                             throwable -> runOnVisible(ctx -> handleError(ctx, new ErrorInfo(
                                     throwable, UserAction.REQUESTED_STREAM,
                                     "Tried to add " + currentUrl + " to a playlist",
-                                    ((RouterActivity) ctx).currentService.getServiceId(),
+                                    // currentService is null after a configuration change
+                                    currentServiceId,
                                     currentUrl)
                             ))
                     )

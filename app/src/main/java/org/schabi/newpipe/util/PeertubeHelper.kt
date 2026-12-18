@@ -31,6 +31,8 @@ object PeertubeHelper {
         return runCatching {
             JsonParser.`object`().from(savedJson).getArray("instances")
                 .filterIsInstance<JsonObject>()
+                // skip entries without an https url (e.g. from an imported settings backup)
+                .filter { it.getString("url")?.startsWith("https://", ignoreCase = true) == true }
                 .map { PeertubeInstance(it.getString("url"), it.getString("name")) }
         }.getOrDefault(listOf(currentInstance))
     }

@@ -89,8 +89,13 @@ public final class PatternsCompat {
     /**
      * Regular expression that matches domain names without a TLD.
      */
+    // UMTTUBE security: upstream used "(?:LABEL(?:\\.(?=\\S))?)+", where the dot is optional, so
+    // a long run of label characters can be split into labels in exponentially many ways
+    // (catastrophic backtracking -> ANR in RouterActivity on shared text). Labels are now
+    // separated by a mandatory dot; an optional trailing dot is still allowed.
     private static final String RELAXED_DOMAIN_NAME =
-            "(?:" + "(?:" + IRI_LABEL + "(?:\\.(?=\\S))" + "?)+" + "|" + IP_ADDRESS + ")";
+            "(?:" + IRI_LABEL + "(?:\\.(?=\\S)" + IRI_LABEL + ")*" + "(?:\\.(?=\\S))?"
+                    + "|" + IP_ADDRESS + ")";
 
     //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
     // CHANGED: Field visibility was modified //

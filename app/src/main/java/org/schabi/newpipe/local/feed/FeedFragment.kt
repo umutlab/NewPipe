@@ -521,9 +521,11 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         val builder = AlertDialog.Builder(requireContext())
             .setTitle(R.string.feed_load_error)
             .setPositiveButton(R.string.unsubscribe) { _, _ ->
-                SubscriptionManager(requireContext())
-                    .deleteSubscription(subscriptionEntity.serviceId, subscriptionEntity.url!!)
-                    .subscribe()
+                subscriptionEntity.url?.let { url ->
+                    SubscriptionManager(requireContext())
+                        .deleteSubscription(subscriptionEntity.serviceId, url)
+                        .subscribe({}, { e -> Log.e(TAG, "Unable to unsubscribe", e) })
+                }
                 handleItemsErrors(nextItemsErrors)
             }
             .setNegativeButton(R.string.cancel, null)

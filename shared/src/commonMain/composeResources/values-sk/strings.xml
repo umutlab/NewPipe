@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_activity_about">O aplikácii NewPipe</string>
+    <string name="title_activity_about">O aplikácii UMTTUBE</string>
     <string name="title_licenses">Licencie tretích strán</string>
     <string name="license">Od %1$s pod licenciou %2$s</string>
     <string name="tab_about">O nás a často kladené otázky</string>
@@ -10,15 +10,15 @@
     <string name="donation_title">Darovať</string>
     <string name="contribution_encouragement">Či už máte nápady týkajúce sa prekladu, dizajnu, čistenia kódu alebo zásadných zmien v kóde – vaša pomoc je vždy vítaná. Čím viac sa urobí, tým lepšie to bude!</string>
     <string name="view_on_github">Pozrieť na GitHub</string>
-    <string name="donation_encouragement">NewPipe vyvíjajú dobrovoľníci, ktorí vo voľnom čase pracujú na tom, aby vám poskytli čo najlepší používateľský zážitok. Odmeňte vývojárov, aby mohli NewPipe ešte vylepšiť, zatiaľ čo si vychutnávajú šálku kávy.</string>
+    <string name="donation_encouragement">UMTTUBE vyvíjajú dobrovoľníci, ktorí vo voľnom čase pracujú na tom, aby vám poskytli čo najlepší používateľský zážitok. Odmeňte vývojárov, aby mohli UMTTUBE ešte vylepšiť, zatiaľ čo si vychutnávajú šálku kávy.</string>
     <string name="give_back">Odmeniť</string>
     <string name="website_title">Webová stránka</string>
-    <string name="website_encouragement">Navštívte webovú stránku NewPipe pre viac informácií a noviniek.</string>
-    <string name="privacy_policy_title">Zásady ochrany osobných údajov NewPipe</string>
-    <string name="privacy_policy_encouragement">Projekt NewPipe berie ochranu vašich osobných údajov veľmi vážne. Aplikácia preto bez vášho súhlasu nezhromažďuje žiadne údaje.\nV zásadách ochrany osobných údajov NewPipe je podrobne vysvetlené, aké údaje sa odosielajú a ukladajú pri zaslaní správy o chybe.</string>
+    <string name="website_encouragement">Navštívte webovú stránku UMTTUBE pre viac informácií a noviniek.</string>
+    <string name="privacy_policy_title">Zásady ochrany osobných údajov UMTTUBE</string>
+    <string name="privacy_policy_encouragement">Projekt UMTTUBE berie ochranu vašich osobných údajov veľmi vážne. Aplikácia preto bez vášho súhlasu nezhromažďuje žiadne údaje.\nV zásadách ochrany osobných údajov UMTTUBE je podrobne vysvetlené, aké údaje sa odosielajú a ukladajú pri zaslaní správy o chybe.</string>
     <string name="read_privacy_policy">Prečítajte si zásady ochrany osobných údajov</string>
-    <string name="app_license_title">Licencia NewPipe</string>
-    <string name="app_license">NewPipe je voľný softvér s copyleftom: Môžete ho používať, študovať, zdieľať a vylepšovať podľa vlastného uváženia. Konkrétne ho môžete redistribuovať a/alebo modifikovať podľa podmienok Všeobecnej verejnej licencie GNU, ako ju uverejnila Free Software Foundation, buď verzie 3 licencie, alebo (podľa vášho výberu) akejkoľvek neskoršej verzie.</string>
+    <string name="app_license_title">Licencia UMTTUBE</string>
+    <string name="app_license">UMTTUBE je voľný softvér s copyleftom: Môžete ho používať, študovať, zdieľať a vylepšovať podľa vlastného uváženia. Konkrétne ho môžete redistribuovať a/alebo modifikovať podľa podmienok Všeobecnej verejnej licencie GNU, ako ju uverejnila Free Software Foundation, buď verzie 3 licencie, alebo (podľa vášho výberu) akejkoľvek neskoršej verzie.</string>
     <string name="read_full_license">Prečítajte si licenciu</string>
     <string name="faq_title">Často kladené otázky</string>
     <string name="faq_description">Ak máte problémy s používaním aplikácie, určite si prečítajte tieto odpovede na zvyčajné otázky!</string>
@@ -191,7 +191,7 @@
     <string name="delete_search_history_alert">Vymazať celú históriu vyhľadávania?</string>
     <string name="search_history_deleted">História vyhľadávania bola odstránená</string>
     <string name="clear_cookie_title">Vymazať cookies reCAPTCHA</string>
-    <string name="clear_cookie_summary">Vymaže cookies, ktoré NewPipe ukladá, keď riešite reCAPTCHA</string>
+    <string name="clear_cookie_summary">Vymaže cookies, ktoré UMTTUBE ukladá, keď riešite reCAPTCHA</string>
     <string name="recaptcha_cookies_cleared">Cookies reCAPTCHA boli vymazané</string>
     <string name="app_language_title">Jazyk aplikácie</string>
     <string name="systems_language">Systémovo predvolený</string>
@@ -340,7 +340,7 @@
     <string name="reset_all_settings">Obnovením nastavení sa zrušia všetky vaše preferované nastavenia a aplikácia sa reštartuje. \n\nSte si istí, že chcete pokračovať?</string>
     <string name="import_network_expensive_warning">Operácia môže byť náročná na počet prenesených dát. \n\nChcete pokračovať?</string>
     <string name="import_settings">Chcete zároveň importovať aj nastavenia?</string>
-    <string name="import_settings_vulnerable_format">Nastavenia v importovanom exporte používajú zraniteľný formát, ktorý bol od verzie NewPipe 0.27.0 zrušený. Uistite sa, že importovaný export pochádza z dôveryhodného zdroja a v budúcnosti radšej používajte len exporty získané z verzie NewPipe 0.27.0 alebo novšej. Podpora importu nastavení v tomto zraniteľnom formáte bude čoskoro úplne odstránená a potom už staré verzie programu NewPipe nebudú môcť importovať nastavenia exportov z nových verzií.</string>
+    <string name="import_settings_vulnerable_format">Nastavenia v importovanom exporte používajú zraniteľný formát, ktorý bol od verzie NewPipe 0.27.0 zrušený. Uistite sa, že importovaný export pochádza z dôveryhodného zdroja a v budúcnosti radšej používajte len exporty získané z verzie NewPipe 0.27.0 alebo novšej. Podpora importu nastavení v tomto zraniteľnom formáte bude čoskoro úplne odstránená a potom už staré verzie programu UMTTUBE nebudú môcť importovať nastavenia exportov z nových verzií.</string>
     <string name="export_complete_toast">Export dokončený</string>
     <string name="no_valid_zip_file">Neplatný súbor ZIP</string>
     <string name="could_not_import_all_files">Upozornenie: Nepodarilo sa importovať všetky súbory.</string>

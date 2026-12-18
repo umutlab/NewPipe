@@ -57,3 +57,8 @@
 
 # See https://github.com/TeamNewPipe/NewPipe/issues/13508
 -keep class org.ocpsoft.prettytime.i18n.Resources* { *; }
+
+## UMTTUBE: the shared (KMP) settings screens load these host classes only by name via
+## Class.forName(...).getDeclaredConstructor(Context) (net.newpipe.app.platform.loadHost);
+## without this rule R8 strips them in release and every host-side settings action is a no-op
+-keep class org.schabi.newpipe.settings.Compose* { <init>(android.content.Context); }

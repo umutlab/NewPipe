@@ -196,8 +196,9 @@ class ErrorInfo private constructor(
                             }
                         }
 
+                        // recurse on the inner cause: recursing on `throwable` never terminated
                         cause is Loader.UnexpectedLoaderException && cause.cause is ExtractionException ->
-                            getMessage(throwable, action, serviceId)
+                            getMessage(cause.cause, action, serviceId)
 
                         throwable.type == ExoPlaybackException.TYPE_SOURCE ->
                             ErrorMessage(R.string.player_stream_failure)

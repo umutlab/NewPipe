@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="navigate_back">Zurück</string>
-    <string name="title_activity_about">Über NewPipe</string>
+    <string name="title_activity_about">Über UMTTUBE</string>
     <string name="tab_about">Über &amp; FAQ</string>
     <string name="tab_licenses">Lizenzen</string>
     <string name="donation_title">Spenden</string>
@@ -15,16 +15,16 @@
     <string name="license">Von %1$s unter %2$s</string>
     <string name="app_description">Freies und schlankes Streaming für Android.</string>
     <string name="contribution_title">Beitragen</string>
-    <string name="contribution_encouragement">Ob Ideen, Übersetzungen, Design-Änderungen, Code-Aufräumen oder richtig große Code-Änderungen — Hilfe ist immer willkommen. Je mehr geholfen wird, desto besser wird NewPipe!</string>
-    <string name="donation_encouragement">NewPipe wird von Freiwilligen entwickelt, die ihre Freizeit dafür verwenden, dir die beste Nutzungserfahrung zu bieten. Gib etwas zurück, indem du den Entwicklern hilfst, NewPipe noch weiter zu verbessern, während sie sich an einer Tasse Kaffee erfreuen.</string>
+    <string name="contribution_encouragement">Ob Ideen, Übersetzungen, Design-Änderungen, Code-Aufräumen oder richtig große Code-Änderungen — Hilfe ist immer willkommen. Je mehr geholfen wird, desto besser wird UMTTUBE!</string>
+    <string name="donation_encouragement">UMTTUBE wird von Freiwilligen entwickelt, die ihre Freizeit dafür verwenden, dir die beste Nutzungserfahrung zu bieten. Gib etwas zurück, indem du den Entwicklern hilfst, UMTTUBE noch weiter zu verbessern, während sie sich an einer Tasse Kaffee erfreuen.</string>
     <string name="give_back">Zurückgeben</string>
     <string name="website_title">Website</string>
-    <string name="website_encouragement">Besuche die NewPipe-Website für weitere Informationen und Neuigkeiten.</string>
-    <string name="privacy_policy_title">NewPipes Datenschutzerklärung</string>
-    <string name="privacy_policy_encouragement">Dem NewPipe-Projekt ist Datenschutz sehr wichtig. Daher sammelt die App keinerlei Daten ohne deine Zustimmung.\nNewPipes Datenschutzerklärung erläutert ausführlich, welche Daten beim Senden eines Absturzberichts übermittelt und gespeichert werden.</string>
+    <string name="website_encouragement">Besuche die UMTTUBE-Website für weitere Informationen und Neuigkeiten.</string>
+    <string name="privacy_policy_title">UMTTUBEs Datenschutzerklärung</string>
+    <string name="privacy_policy_encouragement">Dem UMTTUBE-Projekt ist Datenschutz sehr wichtig. Daher sammelt die App keinerlei Daten ohne deine Zustimmung.\nUMTTUBEs Datenschutzerklärung erläutert ausführlich, welche Daten beim Senden eines Absturzberichts übermittelt und gespeichert werden.</string>
     <string name="read_privacy_policy">Datenschutzerklärung lesen</string>
-    <string name="app_license_title">NewPipes Lizenz</string>
-    <string name="app_license">NewPipe ist freie Copyleft-Software: Du kannst sie nach Belieben benutzen, untersuchen, mit anderen teilen und verbessern. Insbesondere kannst du sie unter den von der Free Software Foundation veröffentlichten Bedingungen der GNU General Public License, in der Version 3 der Lizenz oder (nach deiner Wahl) jeder späteren Version, weitergeben und/oder verändern.</string>
+    <string name="app_license_title">UMTTUBEs Lizenz</string>
+    <string name="app_license">UMTTUBE ist freie Copyleft-Software: Du kannst sie nach Belieben benutzen, untersuchen, mit anderen teilen und verbessern. Insbesondere kannst du sie unter den von der Free Software Foundation veröffentlichten Bedingungen der GNU General Public License, in der Version 3 der Lizenz oder (nach deiner Wahl) jeder späteren Version, weitergeben und/oder verändern.</string>
     <string name="faq_description">Wenn du Probleme bei der Verwendung der App hast, lies bitte die Antworten auf häufig gestellte Fragen!</string>
     <string name="faq">Auf der Website ansehen</string>
     <string name="settings">Einstellungen</string>
@@ -213,7 +213,7 @@
     <string name="clear_playback_states_summary">Löscht alle Wiedergabepositionen</string>
     <string name="delete_view_history_alert">Gesamten Wiedergabeverlauf löschen?</string>
     <string name="delete_playback_states_alert">Alle Wiedergabepositionen löschen?</string>
-    <string name="clear_cookie_summary">Lösche Cookies, die NewPipe speichert, wenn du ein reCAPTCHA löst</string>
+    <string name="clear_cookie_summary">Lösche Cookies, die UMTTUBE speichert, wenn du ein reCAPTCHA löst</string>
     <string name="watch_history_states_deleted">Wiedergabepositionen gelöscht</string>
     <string name="clear_search_history_title">Suchverlauf löschen</string>
     <string name="search_history_deleted">Suchverlauf gelöscht</string>
@@ -310,7 +310,7 @@
     <string name="reset_all_settings">Durch das Zurücksetzen aller Einstellungen werden alle deine bevorzugten Einstellungen gelöscht und die App neu gestartet.\n\nMöchtest du wirklich fortfahren?</string>
     <string name="import_network_expensive_warning">Beachte, dass dieser Vorgang eine hohe Netzwerklast verursachen kann.\n\nMöchtest du fortfahren?</string>
     <string name="import_settings">Möchtest du auch Einstellungen importieren?</string>
-    <string name="import_settings_vulnerable_format">Die Einstellungen in dem zu importierenden Export verwenden ein angreifbares Format, das seit NewPipe 0.27.0 veraltet ist. Stelle sicher, dass der zu importierende Export aus einer vertrauenswürdigen Quelle stammt, und verwende in Zukunft nur noch Exporte, die aus NewPipe 0.27.0 oder neuer stammen. Die Unterstützung für den Import von Einstellungen in diesem angreifbaren Format wird bald vollständig entfernt werden, und dann werden alte Versionen von NewPipe nicht mehr in der Lage sein, Einstellungen von Exporten aus neuen Versionen zu importieren.</string>
+    <string name="import_settings_vulnerable_format">Die Einstellungen in dem zu importierenden Export verwenden ein angreifbares Format, das seit NewPipe 0.27.0 veraltet ist. Stelle sicher, dass der zu importierende Export aus einer vertrauenswürdigen Quelle stammt, und verwende in Zukunft nur noch Exporte, die aus NewPipe 0.27.0 oder neuer stammen. Die Unterstützung für den Import von Einstellungen in diesem angreifbaren Format wird bald vollständig entfernt werden, und dann werden alte Versionen von UMTTUBE nicht mehr in der Lage sein, Einstellungen von Exporten aus neuen Versionen zu importieren.</string>
     <string name="export_complete_toast">Exportiert</string>
     <string name="no_valid_zip_file">Keine gültige ZIP-Datei</string>
     <string name="could_not_import_all_files">Warnung: Nicht alle Dateien konnten importiert werden.</string>

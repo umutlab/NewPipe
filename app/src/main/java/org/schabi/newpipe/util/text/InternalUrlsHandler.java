@@ -17,7 +17,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public final class InternalUrlsHandler {
-    private static final Pattern AMPERSAND_TIMESTAMP_PATTERN = Pattern.compile("(.*)&t=(\\d+)");
+    private static final Pattern AMPERSAND_TIMESTAMP_PATTERN = Pattern.compile("(.*)&t=(\\d{1,9})");
+    // \d{1,9} always fits in an int: a huge "&t=" in a description link crashed parseInt
 
     private InternalUrlsHandler() {
     }

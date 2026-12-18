@@ -1,7 +1,6 @@
 package us.shandian.giga.ui.adapter;
 
 import static android.content.Intent.FLAG_ACTIVITY_NEW_TASK;
-import static android.content.Intent.FLAG_GRANT_PREFIX_URI_PERMISSION;
 import static android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION;
 import static android.content.Intent.createChooser;
 import static us.shandian.giga.get.DownloadMission.ERROR_CONNECT_HOST;
@@ -354,12 +353,10 @@ public class MissionAdapter extends Adapter<ViewHolder> implements Handler.Callb
         Intent viewIntent = new Intent(Intent.ACTION_VIEW);
         viewIntent.setDataAndType(resolveShareableUri(mission), mimeType);
         viewIntent.addFlags(FLAG_GRANT_READ_URI_PERMISSION);
-        viewIntent.addFlags(FLAG_GRANT_PREFIX_URI_PERMISSION);
 
         Intent chooserIntent = createChooser(viewIntent, null);
         chooserIntent.addFlags(FLAG_ACTIVITY_NEW_TASK);
         chooserIntent.addFlags(FLAG_GRANT_READ_URI_PERMISSION);
-        chooserIntent.addFlags(FLAG_GRANT_PREFIX_URI_PERMISSION);
 
         ShareUtils.openIntentInApp(mContext, chooserIntent);
     }
@@ -710,6 +707,10 @@ public class MissionAdapter extends Adapter<ViewHolder> implements Handler.Callb
                             .subscribe(result -> {
                                 ShareUtils.copyToClipboard(mContext, result);
                                 notificationManager.cancel(HASH_NOTIFICATION_ID);
+                            }, throwable -> {
+                                // never leave the ongoing "calculating hash" notification behind
+                                notificationManager.cancel(HASH_NOTIFICATION_ID);
+                                Log.e(TAG, "Could not calculate the hash", throwable);
                             })
             );
             return true;

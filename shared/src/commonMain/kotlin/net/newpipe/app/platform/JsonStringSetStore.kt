@@ -16,7 +16,9 @@ internal class JsonStringSetStore(
     private val json: Json
 ) : StringSetStore {
 
-    override fun get(key: String, defaultValue: Set<String>): Set<String> = settings.getStringOrNull(key)?.let { stored -> json.decodeFromString<Set<String>>(stored) }
+    // a corrupt stored value must not crash the screens reading it
+    override fun get(key: String, defaultValue: Set<String>): Set<String> = settings.getStringOrNull(key)
+        ?.let { stored -> runCatching { json.decodeFromString<Set<String>>(stored) }.getOrNull() }
         ?: defaultValue
 
     override fun put(key: String, value: Set<String>) = settings.putString(key, json.encodeToString(value))

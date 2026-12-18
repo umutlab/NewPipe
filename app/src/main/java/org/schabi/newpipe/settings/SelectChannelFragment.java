@@ -32,10 +32,12 @@ import java.util.Vector;
 
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.core.Observer;
+import io.reactivex.rxjava3.disposables.CompositeDisposable;
 import io.reactivex.rxjava3.disposables.Disposable;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
 public class SelectChannelFragment extends DialogFragment {
+    private final CompositeDisposable disposables = new CompositeDisposable();
 
     private OnSelectedListener onSelectedListener = null;
     private OnCancelListener onCancelListener = null;
@@ -89,6 +91,12 @@ public class SelectChannelFragment extends DialogFragment {
         return v;
     }
 
+    @Override
+    public void onDestroyView() {
+        disposables.clear();
+        super.onDestroyView();
+    }
+
     /*//////////////////////////////////////////////////////////////////////////
     // Handle actions
     //////////////////////////////////////////////////////////////////////////*/
@@ -128,7 +136,10 @@ public class SelectChannelFragment extends DialogFragment {
     private Observer<List<SubscriptionEntity>> getSubscriptionObserver() {
         return new Observer<List<SubscriptionEntity>>() {
             @Override
-            public void onSubscribe(@NonNull final Disposable disposable) { }
+            public void onSubscribe(@NonNull final Disposable disposable) {
+                // Room observables never complete: dispose them with the view
+                disposables.add(disposable);
+            }
 
             @Override
             public void onNext(@NonNull final List<SubscriptionEntity> newSubscriptions) {

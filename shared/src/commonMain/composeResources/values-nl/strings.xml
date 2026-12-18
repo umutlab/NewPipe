@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="navigate_back">Terug</string>
-    <string name="title_activity_about">Over NewPipe</string>
+    <string name="title_activity_about">Over UMTTUBE</string>
     <string name="title_licenses">Licenties van derden</string>
     <string name="license">Door %1$s onder %2$s</string>
     <string name="tab_about">Over &amp; veel­gestelde vragen</string>
@@ -11,21 +11,21 @@
     <string name="website_title">Website</string>
     <string name="done">Klaar</string>
     <string name="give_back">Terug­geven</string>
-    <string name="app_license_title">De licentie van NewPipe</string>
+    <string name="app_license_title">De licentie van UMTTUBE</string>
     <string name="not_available">Niet beschik­baar</string>
     <string name="faq_title">Veelgestelde vragen</string>
     <string name="faq">Bekijken op website</string>
     <string name="open_in_browser">Openen in browser</string>
     <string name="app_description">Libre en lichtgewicht streamen op Android.</string>
     <string name="view_on_github">Bekijken op GitHub</string>
-    <string name="website_encouragement">Bezoek de NewPipe-website voor nieuws en meer informatie.</string>
-    <string name="privacy_policy_title">Privébeleid van NewPipe</string>
+    <string name="website_encouragement">Bezoek de UMTTUBE-website voor nieuws en meer informatie.</string>
+    <string name="privacy_policy_title">Privébeleid van UMTTUBE</string>
     <string name="read_privacy_policy">Privébeleid lezen</string>
     <string name="read_full_license">Licentie lezen</string>
     <string name="contribution_encouragement">Of je nu ideeën hebt voor vertalingen, ontwerpaanpassingen, het opschonen van code of ingrijpende codewijzigingen: alle hulp is welkom. Hoe meer er wordt gedaan, hoe beter het wordt!</string>
-    <string name="donation_encouragement">NewPipe wordt ontwikkeld door vrijwilligers die hun vrije tijd besteden aan het bieden van de best mogelijke gebruikerservaring. Draag je steentje bij en help de ontwikkelaars om NewPipe nog beter te maken, genietend van een kop koffie.</string>
-    <string name="privacy_policy_encouragement">Het NewPipe-project neemt je privacy zeer serieus. Daarom verzamelt de app geen gegevens zonder jouw toestemming.\nIn het privacybeleid van NewPipe wordt uitgebreid uitgelegd welke gegevens worden verzonden en opgeslagen wanneer je een crashrapport verstuurt.</string>
-    <string name="app_license">NewPipe is vrije software (copyleft): je mag de software naar eigen inzicht gebruiken, bestuderen, delen en verbeteren. Je mag de software in het bijzonder verspreiden en/of aanpassen onder de voorwaarden van de GNU General Public License, zoals gepubliceerd door de Free Software Foundation, versie 3 of (naar keuze) een latere versie.</string>
+    <string name="donation_encouragement">UMTTUBE wordt ontwikkeld door vrijwilligers die hun vrije tijd besteden aan het bieden van de best mogelijke gebruikerservaring. Draag je steentje bij en help de ontwikkelaars om UMTTUBE nog beter te maken, genietend van een kop koffie.</string>
+    <string name="privacy_policy_encouragement">Het UMTTUBE-project neemt je privacy zeer serieus. Daarom verzamelt de app geen gegevens zonder jouw toestemming.\nIn het privacybeleid van UMTTUBE wordt uitgebreid uitgelegd welke gegevens worden verzonden en opgeslagen wanneer je een crashrapport verstuurt.</string>
+    <string name="app_license">UMTTUBE is vrije software (copyleft): je mag de software naar eigen inzicht gebruiken, bestuderen, delen en verbeteren. Je mag de software in het bijzonder verspreiden en/of aanpassen onder de voorwaarden van de GNU General Public License, zoals gepubliceerd door de Free Software Foundation, versie 3 of (naar keuze) een latere versie.</string>
     <string name="faq_description">Als je tegen problemen aanloopt bij het gebruik van de app, bekijk dan zeker deze antwoorden op veelgestelde vragen!</string>
     <string name="settings">Instellingen</string>
     <string name="search">Zoeken</string>

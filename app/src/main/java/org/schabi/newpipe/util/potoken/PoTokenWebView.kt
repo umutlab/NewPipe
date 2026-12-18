@@ -11,6 +11,7 @@ import android.webkit.WebView
 import androidx.annotation.MainThread
 import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewFeature
+import com.grack.nanojson.JsonWriter
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Single
 import io.reactivex.rxjava3.core.SingleEmitter
@@ -156,7 +157,8 @@ class PoTokenWebView private constructor(
         }
         makeBotguardServiceRequest(
             "https://www.youtube.com/api/jnn/v1/GenerateIT",
-            "[ \"$REQUEST_KEY\", \"$botguardResponse\" ]"
+            // JSON-encode the value produced by the (remote) BotGuard script
+            JsonWriter.string(listOf(REQUEST_KEY, botguardResponse))
         ) { responseBody ->
             if (BuildConfig.DEBUG) {
                 Log.d(TAG, "GenerateIT response: $responseBody")
@@ -187,8 +189,11 @@ class PoTokenWebView private constructor(
             addPoTokenEmitter(identifier, emitter)
             val u8Identifier = stringToU8(identifier)
             webView.evaluateJavascript(
+                // UMTTUBE security: the identifier (visitorData / video id) comes from the network
+                // or from a shared link, so it is JSON-encoded instead of being pasted raw into
+                // JavaScript code (a '"' in it would otherwise allow script injection)
                 """try {
-                        identifier = "$identifier"
+                        identifier = ${JsonWriter.string(identifier)}
                         u8Identifier = $u8Identifier
                         poTokenU8 = obtainPoToken(webPoSignalOutput, integrityToken, u8Identifier)
                         poTokenU8String = ""
@@ -347,6 +352,10 @@ class PoTokenWebView private constructor(
      */
     @MainThread
     override fun close() {
+        // fail callers still waiting for a token, otherwise their blockingGet() hangs forever
+        popAllPoTokenEmitters().forEach { (_, emitter) ->
+            emitter.onError(PoTokenException("PoToken generator closed"))
+        }
         disposables.dispose()
 
         webView.clearHistory()

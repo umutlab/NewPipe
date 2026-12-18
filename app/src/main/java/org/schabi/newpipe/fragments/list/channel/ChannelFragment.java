@@ -442,7 +442,8 @@ public class ChannelFragment extends BaseStateFragment<ChannelInfo>
                                 isEnabled ? NotificationMode.ENABLED : NotificationMode.DISABLED)
                         .subscribeOn(Schedulers.io())
                         .observeOn(AndroidSchedulers.mainThread())
-                        .subscribe()
+                        .subscribe(() -> { }, throwable ->
+                                Log.e(TAG, "Could not update the notification mode", throwable))
         );
     }
 

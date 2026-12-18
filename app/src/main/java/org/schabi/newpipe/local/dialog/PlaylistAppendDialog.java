@@ -3,6 +3,7 @@ package org.schabi.newpipe.local.dialog;
 import static org.schabi.newpipe.database.playlist.model.PlaylistEntity.DEFAULT_THUMBNAIL_ID;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -82,10 +83,17 @@ public final class PlaylistAppendDialog extends PlaylistDialog {
         final View newPlaylistButton = view.findViewById(R.id.newPlaylist);
         newPlaylistButton.setOnClickListener(ignored -> openCreatePlaylistDialog());
 
+        final List<StreamEntity> entities = getStreamEntities();
+        if (entities == null || entities.isEmpty()) {
+            // e.g. state could not be restored after process death
+            dismissAllowingStateLoss();
+            return;
+        }
         playlistDisposables.add(playlistManager
-                .getPlaylistDuplicates(getStreamEntities().get(0).getUrl())
+                .getPlaylistDuplicates(entities.get(0).getUrl())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(this::onPlaylistsReceived));
+                .subscribe(this::onPlaylistsReceived,
+                        throwable -> Log.e(TAG, "Could not load playlists", throwable)));
     }
 
     /*//////////////////////////////////////////////////////////////////////////

@@ -215,13 +215,14 @@ public class BackupRestoreSettingsFragment extends BasePreferenceFragment {
                         .setTitle(R.string.import_settings)
                         .setMessage(hasJsonPrefs ? null : requireContext()
                                 .getString(R.string.import_settings_vulnerable_format))
+                        // the dismiss listener is the only place finishing the import (it
+                        // restarts the app): the buttons dismiss the dialog automatically AFTER
+                        // their click handler returned, so the preferences are loaded first.
+                        // Before, dismiss() was called first, restarting the app (twice)
+                        // possibly before the preferences were imported.
                         .setOnDismissListener(dialog -> finishImport(importDataUri))
-                        .setNegativeButton(R.string.cancel, (dialog, which) -> {
-                            dialog.dismiss();
-                            finishImport(importDataUri);
-                        })
+                        .setNegativeButton(R.string.cancel, null)
                         .setPositiveButton(R.string.ok, (dialog, which) -> {
-                            dialog.dismiss();
                             final Context context = requireContext();
                             final SharedPreferences prefs = PreferenceManager
                                     .getDefaultSharedPreferences(context);
@@ -236,7 +237,6 @@ public class BackupRestoreSettingsFragment extends BasePreferenceFragment {
                                 return;
                             }
                             cleanImport(context, prefs);
-                            finishImport(importDataUri);
                         })
                         .show();
             } else {
@@ -274,7 +274,7 @@ public class BackupRestoreSettingsFragment extends BasePreferenceFragment {
             prefs.edit()
                     .putInt(automaticTunnelingKey, -1)
                     .putBoolean(tunnelingKey, false)
-                    .apply();
+                    .commit(); // synchronous: the app is restarted right after the import
             NewPipeSettings.setMediaTunneling(context);
         }
     }
@@ -299,7 +299,8 @@ public class BackupRestoreSettingsFragment extends BasePreferenceFragment {
     private void saveLastImportExportDataUri(final Uri importExportDataUri) {
         final SharedPreferences.Editor editor = defaultPreferences.edit()
                 .putString(importExportDataPathKey, importExportDataUri.toString());
-        editor.apply();
+        // commit synchronously: the app is restarted right after this in finishImport()
+        editor.commit();
     }
 
     private void showErrorSnackbar(final Throwable e, final String request) {

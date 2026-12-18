@@ -196,7 +196,9 @@ public class DownloadManagerService extends Service {
 
         if (intent == null) return START_NOT_STICKY;
 
-        Log.i(TAG, "Got intent: " + intent);
+        if (DEBUG) {
+            Log.i(TAG, "Got intent: " + intent);
+        }
         String action = intent.getAction();
         if (action != null) {
             if (action.equals(Intent.ACTION_RUN)) {

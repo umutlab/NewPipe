@@ -57,6 +57,13 @@ public class HistorySettingsFragment extends BasePreferenceFragment {
     }
 
     @Override
+    public void onDestroy() {
+        // stop pending history deletions from holding on to (and toasting into) a dead screen
+        disposables.clear();
+        super.onDestroy();
+    }
+
+    @Override
     public boolean onPreferenceTreeClick(final Preference preference) {
         if (preference.getKey().equals(cacheWipeKey)) {
             InfoCache.getInstance().clearCache();

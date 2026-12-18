@@ -120,12 +120,11 @@ enum class Service(
  */
 @Composable
 fun currentService(settings: Settings = koinInject()): Service {
-    return Service.entries.find { service ->
-        service.serviceName == settings.getString(
-            KEY_STREAMING_SERVICE,
-            Service.YOUTUBE.serviceName
-        )
-    }!!
+    // an unknown / corrupt stored value (e.g. from a backup) must not crash every screen
+    val name = runCatching {
+        settings.getString(KEY_STREAMING_SERVICE, Service.YOUTUBE.serviceName)
+    }.getOrNull()
+    return Service.entries.find { it.serviceName == name } ?: Service.YOUTUBE
 }
 
 /**

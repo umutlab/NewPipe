@@ -12,8 +12,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
-import com.google.android.exoplayer2.util.Util;
-
 import org.schabi.newpipe.R;
 import org.schabi.newpipe.streams.io.SharpInputStream;
 import org.schabi.newpipe.streams.io.StoredFileHelper;
@@ -27,6 +25,8 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.net.HttpURLConnection;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.Locale;
 
 import okio.ByteString;
@@ -67,13 +67,73 @@ public class Utility {
     }
 
     public static void writeToFile(@NonNull File file, @NonNull Serializable serializable) {
-
-        try (ObjectOutputStream objectOutputStream = new ObjectOutputStream(new BufferedOutputStream(new FileOutputStream(file)))) {
+        // UMTTUBE: write to a temporary file and rename it, so that a crash / full storage in
+        // the middle of the write can never truncate (and thus lose) the existing mission file
+        final File tmp = new File(file.getPath() + ".tmp");
+        try (FileOutputStream fileOutputStream = new FileOutputStream(tmp);
+             ObjectOutputStream objectOutputStream =
+                     new ObjectOutputStream(new BufferedOutputStream(fileOutputStream))) {
             objectOutputStream.writeObject(serializable);
+            objectOutputStream.flush();
+            fileOutputStream.getFD().sync();
         } catch (Exception e) {
-            //nothing to do
+            Log.e("Utility", "Failed to serialize the object to " + file.getName(), e);
+            //noinspection ResultOfMethodCallIgnored
+            tmp.delete();
+            return;
         }
-        //nothing to do
+        if (!tmp.renameTo(file)) {
+            Log.e("Utility", "Failed to replace " + file.getName());
+            //noinspection ResultOfMethodCallIgnored
+            tmp.delete();
+        }
+    }
+
+    /**
+     * UMTTUBE security: package prefixes of the classes that may appear in a serialized
+     * download mission (the mission itself, its storage and recovery info, and the exception
+     * stored in errObject, which can come from the platform or the networking libraries).
+     * Mission files live in external app storage, which other apps can write to on old Android
+     * versions; anything else is rejected to prevent deserialization gadget chains.
+     */
+    private static final String[] ALLOWED_MISSION_CLASS_PREFIXES = {
+            "us.shandian.giga.", "org.schabi.newpipe.", "java.", "javax.", "android.",
+            "androidx.", "kotlin.", "libcore.", "dalvik.", "okhttp3.", "okio.", "org.jsoup.",
+            "org.conscrypt.", "com.android.org.conscrypt.", "com.grack.nanojson.",
+            "com.android.okhttp.", "org.json.", "org.bouncycastle.",
+            "com.android.org.bouncycastle."
+    };
+
+    private static final class MissionObjectInputStream extends ObjectInputStream {
+        MissionObjectInputStream(final java.io.InputStream in) throws java.io.IOException {
+            super(in);
+        }
+
+        @Override
+        protected Class<?> resolveClass(final java.io.ObjectStreamClass desc)
+                throws java.io.IOException, ClassNotFoundException {
+            String name = desc.getName();
+            // arrays: "[J", "[[I", "[Ljava.lang.String;"
+            while (name.startsWith("[")) {
+                name = name.substring(1);
+            }
+            if (name.startsWith("L") && name.endsWith(";")) {
+                name = name.substring(1, name.length() - 1);
+            }
+            final boolean primitiveArray = name.length() == 1;
+            boolean allowed = primitiveArray;
+            for (final String prefix : ALLOWED_MISSION_CLASS_PREFIXES) {
+                if (name.startsWith(prefix)) {
+                    allowed = true;
+                    break;
+                }
+            }
+            if (!allowed) {
+                throw new java.io.InvalidClassException(desc.getName(),
+                        "Class not allowed in a download mission");
+            }
+            return super.resolveClass(desc);
+        }
     }
 
     @Nullable
@@ -82,7 +142,7 @@ public class Utility {
         T object;
 
         try (ObjectInputStream objectInputStream =
-                     new ObjectInputStream(new FileInputStream(file))) {
+                     new MissionObjectInputStream(new FileInputStream(file))) {
             object = (T) objectInputStream.readObject();
         } catch (Exception e) {
             Log.e("Utility", "Failed to deserialize the object", e);
@@ -193,16 +253,22 @@ public class Utility {
 
     public static String checksum(final StoredFileHelper source, final int algorithmId)
             throws IOException {
-        ByteString byteString;
+        // UMTTUBE: stream the file through the digest; loading a whole (multi GB) video into
+        // memory crashed the app with an OutOfMemoryError
+        final MessageDigest digest;
+        try {
+            digest = MessageDigest.getInstance(algorithmId == R.id.md5 ? "MD5" : "SHA-1");
+        } catch (final NoSuchAlgorithmException e) {
+            throw new IOException(e);
+        }
         try (var inputStream = new SharpInputStream(source.getStream())) {
-            byteString = ByteString.of(Util.toByteArray(inputStream));
+            final byte[] buffer = new byte[64 * 1024];
+            int read;
+            while ((read = inputStream.read(buffer)) != -1) {
+                digest.update(buffer, 0, read);
+            }
         }
-        if (algorithmId == R.id.md5) {
-            byteString = byteString.md5();
-        } else if (algorithmId == R.id.sha1) {
-            byteString = byteString.sha1();
-        }
-        return byteString.hex();
+        return ByteString.of(digest.digest()).hex();
     }
 
     @SuppressWarnings("ResultOfMethodCallIgnored")

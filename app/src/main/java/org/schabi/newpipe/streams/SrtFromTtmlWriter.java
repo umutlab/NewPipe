@@ -22,6 +22,8 @@ import java.nio.charset.StandardCharsets;
  *  - SRT format: https://en.wikipedia.org/wiki/SubRip
  */
 public class SrtFromTtmlWriter {
+    private static final long MAX_TTML_SIZE = 32L * 1024 * 1024;
+
     private static final String NEW_LINE = "\r\n";
 
     private final SharpStream out;
@@ -294,8 +296,18 @@ public class SrtFromTtmlWriter {
          */
 
         // parse XML
-        final byte[] buffer = new byte[(int) ttml.available()];
-        ttml.read(buffer);
+        final long available = ttml.available();
+        if (available < 0 || available > MAX_TTML_SIZE) {
+            throw new IOException("Subtitle too large: " + available);
+        }
+        final byte[] buffer = new byte[(int) available];
+        // a single read() may return less than requested
+        int offset = 0;
+        int read;
+        while (offset < buffer.length
+                && (read = ttml.read(buffer, offset, buffer.length - offset)) > 0) {
+            offset += read;
+        }
         final Document doc = Jsoup.parse(new ByteArrayInputStream(buffer), "UTF-8", "",
                 Parser.xmlParser());
 

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="navigate_back">Tilbake</string>
-    <string name="title_activity_about">Om NewPipe</string>
+    <string name="title_activity_about">Om UMTTUBE</string>
     <string name="title_licenses">Tredjepartslisenser</string>
     <string name="license">Av %1$s under %2$s</string>
     <string name="tab_about">Om og ofte stilte spørsmål</string>
@@ -11,14 +11,14 @@
     <string name="contribution_encouragement">Uansett om du har idéer om: oversettelse, designendringer, kodeforbedring, eller virkelig tunge kodeendringer så er hjelp alltid velkommen. Jo mer som blir gjort, jo bedre blir det!</string>
     <string name="view_on_github">Se på GitHub</string>
     <string name="donation_title">Donér</string>
-    <string name="donation_encouragement">NewPipe utvikles av bidragsytere som bruker fritiden sin på å gi deg den beste brukeropplevelsen. Gi tilbake til miljøet for å hjelpe utviklerne med å gjøre NewPipe enda bedre mens de nyter en kopp kaffe.</string>
+    <string name="donation_encouragement">UMTTUBE utvikles av bidragsytere som bruker fritiden sin på å gi deg den beste brukeropplevelsen. Gi tilbake til miljøet for å hjelpe utviklerne med å gjøre UMTTUBE enda bedre mens de nyter en kopp kaffe.</string>
     <string name="give_back">Gi tilbake</string>
     <string name="website_title">Nettside</string>
-    <string name="website_encouragement">Besøk NewPipe-nettsiden for mer info og nyheter.</string>
-    <string name="privacy_policy_title">NewPipes personvernerklæring</string>
-    <string name="privacy_policy_encouragement">NewPipe-prosjektet tar personvernet ditt veldig seriøst. Derfor samler ikke appen inn noe data uten ditt samtykke.\nNewPipes personvernerklæring forklarer i detalj hvilke data som sendes og lagres når du sender en kræsjrapport.</string>
+    <string name="website_encouragement">Besøk UMTTUBE-nettsiden for mer info og nyheter.</string>
+    <string name="privacy_policy_title">UMTTUBEs personvernerklæring</string>
+    <string name="privacy_policy_encouragement">UMTTUBE-prosjektet tar personvernet ditt veldig seriøst. Derfor samler ikke appen inn noe data uten ditt samtykke.\nUMTTUBEs personvernerklæring forklarer i detalj hvilke data som sendes og lagres når du sender en kræsjrapport.</string>
     <string name="read_privacy_policy">Les personvernerklæring</string>
-    <string name="app_license_title">NewPipes lisens</string>
+    <string name="app_license_title">UMTTUBEs lisens</string>
     <string name="read_full_license">Les lisens</string>
     <string name="faq_title">Ofte stilte spørsmål</string>
     <string name="faq_description">Hvis du har problemer med å bruke appen, sørg for å sjekke ut disse svarene på vanlige spørsmål!</string>

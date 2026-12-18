@@ -372,7 +372,8 @@ public class StoredDirectoryHelper {
 
             while (cursor.moveToNext()) {
                 if (cursor.isNull(name)
-                        || !cursor.getString(name).toLowerCase().startsWith(lowerFilename)) {
+                        // exact name: a prefix match reused / overwrote e.g. "x.mp4.bak"
+                        || !cursor.getString(name).toLowerCase().equals(lowerFilename)) {
                     continue;
                 }
 

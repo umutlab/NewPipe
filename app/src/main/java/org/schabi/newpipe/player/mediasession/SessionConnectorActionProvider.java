@@ -33,7 +33,8 @@ public class SessionConnectorActionProvider implements MediaSessionConnector.Cus
                                @Nullable final Bundle extras) {
         final Context actualContext = context.get();
         if (actualContext != null) {
-            actualContext.sendBroadcast(new Intent(action));
+            actualContext.sendBroadcast(new Intent(action)
+                    .setPackage(actualContext.getPackageName()));
         }
     }
 

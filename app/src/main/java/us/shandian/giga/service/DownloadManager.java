@@ -149,6 +149,12 @@ public class DownloadManager {
         for (File sub : subs) {
             if (!sub.isFile()) continue;
             if (sub.getName().equals(".tmp")) continue;
+            if (sub.getName().endsWith(".tmp")) {
+                // leftover of an interrupted Utility.writeToFile(), the real file is intact
+                //noinspection ResultOfMethodCallIgnored
+                sub.delete();
+                continue;
+            }
 
             DownloadMission mis = Utility.readFromFile(sub);
             if (mis == null) {
@@ -157,35 +163,42 @@ public class DownloadManager {
                 continue;
             }
 
-            // DON'T delete missions that are truly finished - let them be moved to finished list
-            if (mis.isFinished()) {
-                // Move to finished missions instead of deleting
-                setFinished(mis);
+            // A mission without any storage can never be resumed nor shown as finished
+            // (and StoredFileHelper.deserialize() would throw a NullPointerException on it)
+            if (mis.storage == null) {
                 //noinspection ResultOfMethodCallIgnored
                 sub.delete();
                 continue;
             }
 
-            // DON'T delete missions with storage issues - try to recover them
-            if (mis.hasInvalidStorage() && mis.errCode != ERROR_PROGRESS_LOST) {
-                // Only delete if it's truly unrecoverable (not just progress lost)
-                if (mis.storage == null) {
-                    //noinspection ResultOfMethodCallIgnored
-                    sub.delete();
-                    continue;
-                }
-            }
-
             mis.threads = new Thread[0];
 
+            // Restore the transient fields (docFile/ioPath/context) of the storage BEFORE
+            // using it, otherwise getUri() in setFinished() throws a NullPointerException
             boolean exists;
             try {
                 mis.storage = StoredFileHelper.deserialize(mis.storage, ctx);
                 exists = !mis.storage.isInvalid() && mis.storage.existsAsFile();
             } catch (Exception ex) {
-                Log.e(TAG, "Failed to load the file source of " + mis.storage.toString(), ex);
+                Log.e(TAG, "Failed to load the file source of " + mis.storage, ex);
                 // Don't invalidate storage immediately - try to recover first
                 exists = false;
+            }
+
+            // DON'T delete missions that are truly finished - let them be moved to finished list
+            if (mis.isFinished()) {
+                try {
+                    if (!mis.storage.isInvalid()) {
+                        // Move to finished missions instead of deleting
+                        setFinished(mis);
+                    }
+                } catch (Exception ex) {
+                    // one broken mission must not crash the whole download service
+                    Log.e(TAG, "Failed to move finished mission " + sub.getName(), ex);
+                }
+                //noinspection ResultOfMethodCallIgnored
+                sub.delete();
+                continue;
             }
 
             if (mis.isPsRunning()) {

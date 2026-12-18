@@ -82,14 +82,16 @@ class SubscriptionManager(context: Context) {
     fun updateNotificationMode(serviceId: Int, url: String, @NotificationMode mode: Int): Completable {
         return subscriptionTable().getSubscription(serviceId, url)
             .flatMapCompletable { entity: SubscriptionEntity ->
-                Completable.fromAction {
+                val update = Completable.fromAction {
                     entity.notificationMode = mode
                     subscriptionTable().update(entity)
-                }.apply {
-                    if (mode != NotificationMode.DISABLED) {
-                        // notifications have just been enabled, mark all streams as "old"
-                        andThen(rememberAllStreams(entity))
-                    }
+                }
+                if (mode != NotificationMode.DISABLED) {
+                    // notifications have just been enabled, mark all streams as "old".
+                    // (andThen returns a NEW Completable: before, it was discarded by apply{})
+                    update.andThen(rememberAllStreams(entity))
+                } else {
+                    update
                 }
             }
     }

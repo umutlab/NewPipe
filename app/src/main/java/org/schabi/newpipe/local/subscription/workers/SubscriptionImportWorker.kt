@@ -44,7 +44,9 @@ class SubscriptionImportWorker(
     private val params: WorkerParameters
 ) : CoroutineWorker(context, params) {
 
-    private lateinit var subscriptions: List<SubscriptionItem>
+    // Not lateinit: on API < 31 WorkManager may call getForegroundInfo() (which reads the size)
+    // before doWork() has loaded the subscriptions.
+    private var subscriptions: List<SubscriptionItem> = emptyList()
 
     private val subscriptionManager = SubscriptionManager(context)
     private val mutex = Mutex()
@@ -59,7 +61,10 @@ class SubscriptionImportWorker(
     @OptIn(ExperimentalCoroutinesApi::class)
     override suspend fun doWork(): Result {
         subscriptions = try {
+            // UMTTUBE: a (hostile) import file must not trigger an unbounded number of
+            // network requests
             loadSubscriptionsFromInput(SubscriptionImportInput.fromData(inputData))
+                .take(MAX_IMPORTED_SUBSCRIPTIONS)
         } catch (exception: Exception) {
             Log.e(TAG, "Error while loading subscriptions from path", exception)
             withContext(Dispatchers.Main) {
@@ -197,6 +202,7 @@ class SubscriptionImportWorker(
     }
 
     companion object {
+        private const val MAX_IMPORTED_SUBSCRIPTIONS = 10_000
         // Log tag length is limited to 23 characters on API levels < 24.
         private const val TAG = "SubscriptionImport"
 

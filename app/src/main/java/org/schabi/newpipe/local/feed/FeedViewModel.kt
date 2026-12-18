@@ -90,7 +90,7 @@ class FeedViewModel(
             CombineResultDataHolder(event, streamItems, notLoadedCount, oldestUpdate)
         }
         .observeOn(AndroidSchedulers.mainThread())
-        .subscribe { (event, listFromDB, notLoadedCount, oldestUpdate) ->
+        .subscribe({ (event, listFromDB, notLoadedCount, oldestUpdate) ->
             mutableStateLiveData.postValue(
                 when (event) {
                     is IdleEvent -> FeedState.LoadedState(listFromDB.map { e -> StreamItem(e) }, oldestUpdate, notLoadedCount, listOf())
@@ -103,7 +103,7 @@ class FeedViewModel(
             if (event is ErrorResultEvent || event is SuccessResultEvent) {
                 FeedEventManager.reset()
             }
-        }
+        }, { error -> mutableStateLiveData.postValue(FeedState.ErrorState(error)) })
 
     override fun onCleared() {
         super.onCleared()

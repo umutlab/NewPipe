@@ -131,7 +131,8 @@ class ComposeBackupRestoreHost(private val context: Context) : BackupRestoreHost
     }
 
     override fun resetSettings() {
-        preferences.edit { clear() }
+        // commit synchronously: the process is killed right after by restartApp()
+        preferences.edit(commit = true) { clear() }
         restartApp()
     }
 
@@ -153,7 +154,8 @@ class ComposeBackupRestoreHost(private val context: Context) : BackupRestoreHost
         val disabledAutomatically = preferences.getInt(automaticTunnelingKey, -1) == 1 &&
             preferences.getBoolean(tunnelingKey, false)
         if (disabledAutomatically) {
-            preferences.edit {
+            // commit synchronously: the app is restarted right after the import
+            preferences.edit(commit = true) {
                 putInt(automaticTunnelingKey, -1)
                 putBoolean(tunnelingKey, false)
             }
@@ -172,7 +174,9 @@ class ComposeBackupRestoreHost(private val context: Context) : BackupRestoreHost
         ?.takeUnless { it.isBlank() }
         ?.toUri()
 
-    private fun saveLastBackupFile(file: String) = preferences.edit { putString(lastBackupFileKey, file) }
+    // commit synchronously: finishImport() restarts the app right after saving
+    private fun saveLastBackupFile(file: String) =
+        preferences.edit(commit = true) { putString(lastBackupFileKey, file) }
 
     private fun timestamp(pattern: String, locale: Locale) = SimpleDateFormat(pattern, locale).format(Date())
 

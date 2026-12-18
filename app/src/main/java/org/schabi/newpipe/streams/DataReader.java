@@ -84,7 +84,9 @@ public class DataReader {
         primitiveRead(LONG_SIZE);
         final long high =
                 primitive[0] << 24 | primitive[1] << 16 | primitive[2] << 8 | primitive[3];
-        final long low = primitive[4] << 24 | primitive[5] << 16 | primitive[6] << 8 | primitive[7];
+        // mask: the int expression is sign-extended when primitive[4] >= 0x80
+        final long low = (primitive[4] << 24 | primitive[5] << 16 | primitive[6] << 8
+                | primitive[7]) & 0xFFFFFFFFL;
         return high << 32 | low;
     }
 

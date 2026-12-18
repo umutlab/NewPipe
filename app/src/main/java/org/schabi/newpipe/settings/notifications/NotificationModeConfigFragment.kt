@@ -106,7 +106,10 @@ class NotificationModeConfigFragment : Fragment() {
         disposables.add(
             subscriptionManager.updateNotificationMode(item.serviceId, item.url, mode)
                 .subscribeOn(Schedulers.io())
-                .subscribe()
+                .subscribe(
+                    {},
+                    { error -> android.util.Log.e("NotifModeConfig", "Could not update mode", error) }
+                )
         )
     }
 }

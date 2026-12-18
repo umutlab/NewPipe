@@ -14,6 +14,8 @@ import java.util.NoSuchElementException;
  * @author kapodamy
  */
 public class WebMReader {
+    private static final long MAX_BLOB_SIZE = 16L * 1024 * 1024;
+
     private static final int ID_EMBL = 0x0A45DFA3;
     private static final int ID_EMBL_READ_VERSION = 0x02F7;
     private static final int ID_EMBL_DOC_TYPE = 0x0282;
@@ -128,6 +130,11 @@ public class WebMReader {
 
     private byte[] readBlob(final Element parent) throws IOException {
         final long length = parent.contentSize;
+        // UMTTUBE security: the size comes from the (remote) file, up to 2^56; never allocate
+        // a negative or huge buffer from it (NegativeArraySizeException / OutOfMemoryError)
+        if (length < 0 || length > MAX_BLOB_SIZE) {
+            throw new IOException("Invalid element size: " + length);
+        }
         final byte[] buffer = new byte[(int) length];
         final int read = stream.read(buffer);
         if (read < length) {

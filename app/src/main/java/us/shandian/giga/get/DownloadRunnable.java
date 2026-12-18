@@ -124,6 +124,13 @@ public class DownloadRunnable extends Thread {
                     }
                 }
 
+                // UMTTUBE: an empty (or short) 206 response left start <= end, and the block was
+                // released and fetched again forever without ever counting as a retry
+                if (start <= end && mMission.running) {
+                    throw new java.io.EOFException("Block ended early: " + start + "/" + end);
+                }
+                retryCount = 0; // only consecutive failures count towards maxRetry
+
                 if (DEBUG && mMission.running) {
                     Log.d(TAG, mId + ":position " + block.position + " stopped " + start + "/" + end);
                 }

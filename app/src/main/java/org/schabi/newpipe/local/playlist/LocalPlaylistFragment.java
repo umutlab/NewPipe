@@ -400,6 +400,8 @@ public class LocalPlaylistFragment extends BaseLocalListFragment<List<PlaylistSt
         final Context context = requireContext();
 
         disposables.add(playlistManager.getPlaylistStreams(playlistId)
+            // the Room Flowable re-emits on every DB change: share only once
+            .take(1)
             .flatMapSingle(playlist -> Single.just(export(
 
                 shareMode,

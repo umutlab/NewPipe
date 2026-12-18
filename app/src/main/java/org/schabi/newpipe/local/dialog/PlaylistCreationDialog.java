@@ -67,7 +67,9 @@ public final class PlaylistCreationDialog extends PlaylistDialog {
 
                     playlistManager.createPlaylist(name, getStreamEntities())
                             .observeOn(AndroidSchedulers.mainThread())
-                            .subscribe(longs -> successToast.show());
+                            .subscribe(longs -> successToast.show(), throwable ->
+                                    android.util.Log.e("PlaylistCreationDialog",
+                                            "Could not create the playlist", throwable));
                 });
         return dialogBuilder.create();
     }

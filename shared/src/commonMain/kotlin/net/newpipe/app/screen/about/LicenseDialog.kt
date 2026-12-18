@@ -47,11 +47,18 @@ fun LicenseDialog(
     onOpenWebsite: (website: String) -> Unit = {},
     onDismiss: () -> Unit = {}
 ) {
-    var licenseContent by remember { mutableStateOf<List<String>>(emptyList()) }
-    LaunchedEffect(key1 = Unit) {
-        licenseContent = Res.readBytes("files/LICENSES/${license.spdxID}.txt")
-            .decodeToString()
-            .lines()
+    var licenseContent by remember(license.spdxID) { mutableStateOf<List<String>>(emptyList()) }
+    LaunchedEffect(key1 = license.spdxID) {
+        licenseContent = try {
+            Res.readBytes("files/LICENSES/${license.spdxID}.txt")
+                .decodeToString()
+                .lines()
+        } catch (e: kotlin.coroutines.cancellation.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // no bundled text for this license (e.g. BSD-3-Clause): do not crash the app
+            listOf(license.name)
+        }
     }
 
     AlertDialog(
@@ -71,7 +78,7 @@ fun LicenseDialog(
         onDismissRequest = onDismiss,
         dismissButton = {
             TextButton(
-                onClick = { onOpenWebsite(license.website!!) },
+                onClick = { license.website?.let(onOpenWebsite) },
                 enabled = !license.website.isNullOrBlank()
             ) {
                 Text(text = stringResource(Res.string.website_title))

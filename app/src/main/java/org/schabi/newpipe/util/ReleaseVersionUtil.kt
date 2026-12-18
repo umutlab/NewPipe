@@ -11,12 +11,19 @@ import org.schabi.newpipe.error.ErrorUtil.Companion.createNotification
 import org.schabi.newpipe.error.UserAction
 
 object ReleaseVersionUtil {
-    // Public key of the certificate that is used in NewPipe release versions
-    private const val RELEASE_CERT_PUBLIC_KEY_SHA256 =
-        "cb84069bd68116bafae5ee4ee5b08a567aa6d898404e7cb12f9e756df5cf5cab"
+    // SHA-256 of the certificate used to sign UMTTUBE release versions.
+    // UMTTUBE: intentionally empty. NewPipe's certificate hash
+    // (cb84069b...) was removed so the update checker can never treat a build as an official
+    // NewPipe release and redirect users to the upstream APK. Put the SHA-256 of your own
+    // release signing certificate here (and set UPDATE_HOST in NewVersionWorker) to
+    // enable in-app update checks.
+    private const val RELEASE_CERT_PUBLIC_KEY_SHA256 = ""
 
     @OptIn(ExperimentalStdlibApi::class)
     val isReleaseApk by lazy {
+        if (RELEASE_CERT_PUBLIC_KEY_SHA256.isBlank()) {
+            return@lazy false
+        }
         @Suppress("NewApi")
         val certificates = mapOf(
             RELEASE_CERT_PUBLIC_KEY_SHA256.hexToByteArray() to PackageManager.CERT_INPUT_SHA256

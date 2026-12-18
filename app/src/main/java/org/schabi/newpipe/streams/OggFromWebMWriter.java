@@ -295,10 +295,12 @@ public class OggFromWebMWriter implements Closeable {
                 metadata.add(Pair.create("GENRE", streamInfo.getCategory()));
                 metadata.add(Pair.create("ARTIST", streamInfo.getUploaderName()));
                 metadata.add(Pair.create("TITLE", streamInfo.getName()));
-                metadata.add(Pair.create("DATE", streamInfo
-                        .getUploadDate()
-                        .getLocalDateTime()
-                        .format(DateTimeFormatter.ISO_DATE)));
+                if (streamInfo.getUploadDate() != null) {
+                    metadata.add(Pair.create("DATE", streamInfo
+                            .getUploadDate()
+                            .getLocalDateTime()
+                            .format(DateTimeFormatter.ISO_DATE)));
+                }
             }
 
             if (DEBUG) {
@@ -354,7 +356,7 @@ public class OggFromWebMWriter implements Closeable {
     private static byte[] makeOpusTagsHeader(final List<Pair<String, String>> keyValueLines) {
         final var tags = keyValueLines
                 .stream()
-                .filter(p -> !p.second.isBlank())
+                .filter(p -> p.second != null && !p.second.isBlank())
                 .map(OggFromWebMWriter::makeOpusMetadataTag)
                 .collect(Collectors.toUnmodifiableList());
 
@@ -448,8 +450,10 @@ public class OggFromWebMWriter implements Closeable {
     }
 
     private boolean addPacketSegment(final int size) {
-        if (size > 65025) {
-            throw new UnsupportedOperationException("page size cannot be larger than 65025");
+        // 65025 itself never fits either (it needs an extra zero-length entry): accepting it made
+        // build() write empty pages forever, filling the storage
+        if (size >= 65025) {
+            throw new UnsupportedOperationException("page size cannot be larger than 65024");
         }
 
         int available = (segmentTable.length - segmentTableSize) * 255;

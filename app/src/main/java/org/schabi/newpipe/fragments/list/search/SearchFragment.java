@@ -1140,9 +1140,9 @@ public class SearchFragment extends BaseListFragment<SearchInfo, ListExtractor.I
                         getOpenInBrowserUrlForErrors()));
             } else {
                 showSnackBarError(new ErrorInfo(result.getErrors(), UserAction.SEARCHED,
-                        "\"" + searchString + "\" → pageUrl: " + nextPage.getUrl() + ", "
-                                + "pageIds: " + nextPage.getIds() + ", "
-                                + "pageCookies: " + nextPage.getCookies(),
+                        // UMTTUBE privacy: never put the page cookies / ids (session data)
+                        // into an error report, which the user may copy, share or email
+                        "\"" + searchString + "\" → pageUrl: " + nextPage.getUrl(),
                         serviceId, getOpenInBrowserUrlForErrors()));
             }
         }

@@ -84,7 +84,9 @@ class ErrorUtil {
             if (rootView == null && fragment.activity != null) {
                 rootView = fragment.requireActivity().findViewById(android.R.id.content)
             }
-            showSnackbar(fragment.requireContext(), rootView, errorInfo)
+            // the fragment may already be detached when an async error arrives
+            val context = fragment.context ?: return
+            showSnackbar(context, rootView, errorInfo)
         }
 
         /**

@@ -31,7 +31,8 @@ public class FilePickerActivityHelper extends com.nononsenseapps.filepicker.File
         if (uri.getAuthority() == null) {
             return false;
         }
-        return uri.getAuthority().startsWith(context.getPackageName());
+        // exact match: another app can register an authority like "<our package>.evil"
+        return uri.getAuthority().equals(context.getPackageName() + ".provider");
     }
 
     @Override

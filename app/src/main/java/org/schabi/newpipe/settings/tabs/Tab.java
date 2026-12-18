@@ -1,6 +1,7 @@
 package org.schabi.newpipe.settings.tabs;
 
 import android.content.Context;
+import android.content.res.Resources;
 
 import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
@@ -345,11 +346,8 @@ public abstract class Tab {
         public int getTabIconRes(final Context context) {
             final int kioskIcon = KioskTranslator.getKioskIcon(kioskId);
 
-            if (kioskIcon <= 0) {
-                throw new IllegalStateException("Kiosk ID is not valid: \"" + kioskId + "\"");
-            }
-
-            return kioskIcon;
+            // an unknown kiosk id (e.g. from a backup) must not crash the tab layout
+            return kioskIcon <= 0 ? R.drawable.ic_whatshot : kioskIcon;
         }
 
         @Override
@@ -601,10 +599,14 @@ public abstract class Tab {
             playlistUrl = jsonObject.getString(JSON_PLAYLIST_URL_KEY, NO_URL);
             playlistName = jsonObject.getString(JSON_PLAYLIST_NAME_KEY, NO_NAME);
             playlistId = jsonObject.getInt(JSON_PLAYLIST_ID_KEY, -1);
-            playlistType = LocalItemType.valueOf(
-                    jsonObject.getString(JSON_PLAYLIST_TYPE_KEY,
-                            LocalItemType.PLAYLIST_LOCAL_ITEM.toString())
-            );
+            LocalItemType type;
+            try {
+                type = LocalItemType.valueOf(jsonObject.getString(JSON_PLAYLIST_TYPE_KEY,
+                        LocalItemType.PLAYLIST_LOCAL_ITEM.toString()));
+            } catch (final IllegalArgumentException | NullPointerException e) {
+                type = LocalItemType.PLAYLIST_LOCAL_ITEM;
+            }
+            playlistType = type;
         }
 
         @Override
@@ -693,7 +695,16 @@ public abstract class Tab {
         @DrawableRes
         @Override
         public int getTabIconRes(final Context context) {
-            return this.iconId;
+            // the icon is persisted as a raw resource id, which changes between builds (and can
+            // be anything in an imported backup): never hand an invalid id to setImageResource
+            try {
+                if ("drawable".equals(context.getResources().getResourceTypeName(iconId))) {
+                    return iconId;
+                }
+            } catch (final Resources.NotFoundException ignored) {
+                // fall through to the default icon
+            }
+            return R.drawable.ic_asterisk;
         }
 
         @Override

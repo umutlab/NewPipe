@@ -422,7 +422,16 @@ public final class PlayerHelper {
             return ProgressiveMediaSource.DEFAULT_LOADING_CHECK_INTERVAL_BYTES;
         }
         // Keeping the same KiB unit used by ProgressiveMediaSource
-        return Integer.parseInt(preferredIntervalBytes) * 1024;
+        // (a corrupt / imported value must not crash every playback)
+        try {
+            final int kib = Integer.parseInt(preferredIntervalBytes);
+            if (kib > 0 && kib <= Integer.MAX_VALUE / 1024) {
+                return kib * 1024;
+            }
+        } catch (final NumberFormatException ignored) {
+            // fall through to the default
+        }
+        return ProgressiveMediaSource.DEFAULT_LOADING_CHECK_INTERVAL_BYTES;
     }
 
     // endregion
@@ -503,9 +512,15 @@ public final class PlayerHelper {
     }
 
     public static int retrieveSeekDurationFromPreferences(final Player player) {
-        return Integer.parseInt(Objects.requireNonNull(player.getPrefs().getString(
-                player.getContext().getString(R.string.seek_duration_key),
-                player.getContext().getString(R.string.seek_duration_default_value))));
+        final String defaultValue =
+                player.getContext().getString(R.string.seek_duration_default_value);
+        try {
+            return Integer.parseInt(Objects.requireNonNull(player.getPrefs().getString(
+                    player.getContext().getString(R.string.seek_duration_key), defaultValue)));
+        } catch (final NumberFormatException | NullPointerException e) {
+            // corrupt / imported value: use the default instead of crashing the player
+            return Integer.parseInt(defaultValue);
+        }
     }
 
     // endregion

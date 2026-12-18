@@ -131,7 +131,8 @@ public final class ShareUtils {
                                              @NonNull final Intent intent) {
         try {
             context.startActivity(intent);
-        } catch (final ActivityNotFoundException e) {
+        } catch (final ActivityNotFoundException | SecurityException e) {
+            // SecurityException: the resolved activity is not exported / needs a permission
             return false;
         }
         return true;

@@ -64,7 +64,7 @@ public class PlayQueueTest {
             assertEquals(0, nonEmptyQueue.getIndex());
 
             emptyQueue.setIndex(-5);
-            assertEquals(0, nonEmptyQueue.getIndex());
+            assertEquals(0, emptyQueue.getIndex());
         }
 
         @Test

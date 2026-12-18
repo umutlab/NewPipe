@@ -2,7 +2,7 @@
 <resources>
     <string name="app_description">Android için özgür ve hafif bir akış uygulaması.</string>
     <string name="navigate_back">Geri</string>
-    <string name="title_activity_about">NewPipe Hakkında</string>
+    <string name="title_activity_about">UMTTUBE Hakkında</string>
     <string name="title_licenses">Üçüncü Taraf Lisansları</string>
     <string name="license">%1$s tarafından, %2$s altında</string>
     <string name="tab_about">Hakkında ve SSS</string>
@@ -11,15 +11,15 @@
     <string name="contribution_encouragement">Çeviri, tasarım değişiklikleri, kod temizliği ya da gerçekten büyük kod değişiklikleri; fikriniz ne olursa olsun yardımınıza her zaman açığız. Ne kadar çok şey yapılırsa o kadar iyi olur!</string>
     <string name="view_on_github">GitHub'da Görüntüle</string>
     <string name="donation_title">Bağışta bulunun</string>
-    <string name="donation_encouragement">NewPipe, boş zamanlarını size en iyi kullanıcı deneyimi sunmak için harcayan gönüllüler tarafından geliştirilmiştir. Geliştiricilerin bir fincan kahvenin tadını çıkarırken NewPipe'ı daha iyi hale getirmelerine yardımcı olun.</string>
+    <string name="donation_encouragement">UMTTUBE, boş zamanlarını size en iyi kullanıcı deneyimi sunmak için harcayan gönüllüler tarafından geliştirilmiştir. Geliştiricilerin bir fincan kahvenin tadını çıkarırken UMTTUBE'ı daha iyi hale getirmelerine yardımcı olun.</string>
     <string name="give_back">Bağışta bulunun</string>
     <string name="website_title">Web sitesi</string>
-    <string name="website_encouragement">Daha çok bilgi ve haber için NewPipe web sitesini ziyaret edin.</string>
-    <string name="privacy_policy_title">NewPipe'ın Gizlilik İlkesi</string>
-    <string name="privacy_policy_encouragement">NewPipe projesi gizliliğinizi çok ciddiye alır. Bu nedenle uygulama, izniniz olmadan hiçbir veri toplamaz.\nNewPipe'ın gizlilik ilkesi, bir çökme raporu gönderdiğinizde hangi verilerin gönderildiğini ve saklandığını ayrıntılı olarak açıklar.</string>
+    <string name="website_encouragement">Daha çok bilgi ve haber için UMTTUBE web sitesini ziyaret edin.</string>
+    <string name="privacy_policy_title">UMTTUBE'ın Gizlilik İlkesi</string>
+    <string name="privacy_policy_encouragement">UMTTUBE projesi gizliliğinizi çok ciddiye alır. Bu nedenle uygulama, izniniz olmadan hiçbir veri toplamaz.\nUMTTUBE'ın gizlilik ilkesi, bir çökme raporu gönderdiğinizde hangi verilerin gönderildiğini ve saklandığını ayrıntılı olarak açıklar.</string>
     <string name="read_privacy_policy">Gizlilik ilkesini oku</string>
-    <string name="app_license_title">NewPipe'ın Lisansı</string>
-    <string name="app_license">NewPipe, copyleft lisanslı özgür bir yazılımdır: Onu dilediğiniz gibi kullanabilir, inceleyebilir, paylaşabilir ve geliştirebilirsiniz. Özellikle, Özgür Yazılım Vakfı tarafından yayımlanan GNU Genel Kamu Lisansı'nın 3. sürümü veya (tercihinize bağlı olarak) daha sonraki herhangi bir sürümünün koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.</string>
+    <string name="app_license_title">UMTTUBE'ın Lisansı</string>
+    <string name="app_license">UMTTUBE, copyleft lisanslı özgür bir yazılımdır: Onu dilediğiniz gibi kullanabilir, inceleyebilir, paylaşabilir ve geliştirebilirsiniz. Özellikle, Özgür Yazılım Vakfı tarafından yayımlanan GNU Genel Kamu Lisansı'nın 3. sürümü veya (tercihinize bağlı olarak) daha sonraki herhangi bir sürümünün koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz.</string>
     <string name="read_full_license">Lisansı oku</string>
     <string name="faq_title">Sık Sorulan Sorular</string>
     <string name="faq_description">Uygulamayı kullanırken sorun yaşıyorsanız, sık sorulan sorulara verilen bu yanıtlara göz atmayı unutmayın!</string>
@@ -128,7 +128,7 @@
     <string name="reset_all_settings">Tüm ayarları sıfırlamak, tercih ettiğiniz tüm ayarları siler ve uygulamayı yeniden başlatır.\n\nDevam etmek istediğinizden emin misiniz?</string>
     <string name="reset_settings_summary">Tüm ayarları öntanımlı değerlerine sıfırla</string>
     <string name="import_data_summary">Mevcut geçmişinizin, aboneliklerinizin, oynatma listelerinizin ve (isteğe bağlı olarak) ayarlarınızın üzerine yazar</string>
-    <string name="import_settings_vulnerable_format">İçe aktarılan dışa aktarımdaki ayarlar, NewPipe 0.27.0'dan beri kullanımdan kaldırılmış ve güvenlik açığı bulunan bir biçim kullanıyor. İçe aktardığınız dosyanın güvenilir bir kaynaktan geldiğinden emin olun ve ileride yalnızca NewPipe 0.27.0 veya daha yeni sürümlerle alınmış dışa aktarımları kullanmayı tercih edin. Bu biçimdeki ayarları içe aktarma desteği yakında tamamen kaldırılacak; o zaman NewPipe'ın eski sürümleri, yeni sürümlerden alınan dışa aktarımların ayarlarını artık içe aktaramayacak.</string>
+    <string name="import_settings_vulnerable_format">İçe aktarılan dışa aktarımdaki ayarlar, NewPipe 0.27.0'dan beri kullanımdan kaldırılmış ve güvenlik açığı bulunan bir biçim kullanıyor. İçe aktardığınız dosyanın güvenilir bir kaynaktan geldiğinden emin olun ve ileride yalnızca NewPipe 0.27.0 veya daha yeni sürümlerle alınmış dışa aktarımları kullanmayı tercih edin. Bu biçimdeki ayarları içe aktarma desteği yakında tamamen kaldırılacak; o zaman UMTTUBE'ın eski sürümleri, yeni sürümlerden alınan dışa aktarımların ayarlarını artık içe aktaramayacak.</string>
     <string name="downloads_storage_use_saf_summary_api_29">Android 10'dan itibaren yalnızca 'Depolama Erişimi Çerçevesi' desteklenmektedir</string>
     <string name="downloads_storage_use_saf_summary">'Depolama Erişimi Çerçevesi' dış SD karta indirmeye olanak tanır</string>
     <string name="notification_colorize_summary">Android'in bildirim rengini küçük resimdeki ana renge göre özelleştirmesini sağlayın (bu özelliğin her aygıtta bulunmadığını unutmayın)</string>
@@ -250,7 +250,7 @@
     <string name="delete_search_history_alert">Tüm arama geçmişi silinsin mi?</string>
     <string name="search_history_deleted">Arama geçmişi silindi</string>
     <string name="clear_cookie_title">reCAPTCHA çerezlerini temizle</string>
-    <string name="clear_cookie_summary">reCAPTCHA çözdüğünüzde NewPipe'ın sakladığı çerezleri temizle</string>
+    <string name="clear_cookie_summary">reCAPTCHA çözdüğünüzde UMTTUBE'ın sakladığı çerezleri temizle</string>
     <string name="recaptcha_cookies_cleared">reCAPTCHA çerezleri temizlendi</string>
     <string name="app_language_title">Uygulama dili</string>
     <string name="systems_language">Sistem öntanımlısı</string>

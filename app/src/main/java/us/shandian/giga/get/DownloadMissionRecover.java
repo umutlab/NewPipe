@@ -51,7 +51,8 @@ public class DownloadMissionRecover extends Thread {
         Exception err = null;
         int attempt = 0;
 
-        while (attempt++ < mMission.maxRetry) {
+        // at least one attempt, also when the user chose "no retries"
+        while (attempt++ < Math.max(1, mMission.maxRetry)) {
             try {
                 tryRecover();
                 return;

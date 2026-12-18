@@ -41,7 +41,15 @@ class FeedGroupReorderDialogViewModel(application: Application) : AndroidViewMod
 
             actionProcessingDisposable = completable
                 .subscribeOn(Schedulers.io())
-                .subscribe { mutableDialogEventLiveData.postValue(DialogEvent.SuccessEvent) }
+                .subscribe(
+                    { mutableDialogEventLiveData.postValue(DialogEvent.SuccessEvent) },
+                    { error ->
+                        // close the dialog instead of leaving it stuck in ProcessingEvent
+                        android.util.Log.e("FeedGroupDialog", "Could not save the feed group", error)
+                        actionProcessingDisposable = null
+                        mutableDialogEventLiveData.postValue(DialogEvent.SuccessEvent)
+                    }
+                )
         }
     }
 

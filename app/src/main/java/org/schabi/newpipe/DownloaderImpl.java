@@ -15,16 +15,18 @@ import org.schabi.newpipe.util.InfoCache;
 
 import java.io.IOException;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import okhttp3.CompressionInterceptor;
 import okhttp3.Gzip;
+import okhttp3.HttpUrl;
 import okhttp3.OkHttpClient;
 import okhttp3.RequestBody;
 import okhttp3.ResponseBody;
@@ -37,6 +39,10 @@ public final class DownloaderImpl extends Downloader {
             "youtube_restricted_mode_key";
     public static final String YOUTUBE_RESTRICTED_MODE_COOKIE = "PREF=f2=8000000";
     public static final String YOUTUBE_DOMAIN = "youtube.com";
+    // Domains the YouTube restricted mode and reCAPTCHA cookies may be sent to
+    private static final String[] COOKIE_DOMAINS = {
+            YOUTUBE_DOMAIN, "youtube-nocookie.com", "youtu.be", "google.com", "googlevideo.com"
+    };
 
     private static DownloaderImpl instance;
     private final Map<String, String> mCookies;
@@ -50,8 +56,20 @@ public final class DownloaderImpl extends Downloader {
                 .addInterceptor(new CompressionInterceptor(
                         Brotli.INSTANCE,
                         Gzip.INSTANCE))
+                // UMTTUBE security: network interceptors run for every redirect hop, so the
+                // YouTube/Google cookies added in execute() are dropped if a redirect leaves
+                // the YouTube/Google domains.
+                .addNetworkInterceptor(chain -> {
+                    final okhttp3.Request req = chain.request();
+                    if (req.header("Cookie") != null
+                            && !isGoogleOrYoutubeHost(req.url().host())) {
+                        return chain.proceed(req.newBuilder().removeHeader("Cookie").build());
+                    }
+                    return chain.proceed(req);
+                })
                 .build();
-        this.mCookies = new HashMap<>();
+        // accessed from the main thread and from many background (io) threads
+        this.mCookies = new ConcurrentHashMap<>();
     }
 
     @NonNull
@@ -75,14 +93,38 @@ public final class DownloaderImpl extends Downloader {
         return instance;
     }
 
-    public String getCookies(final String url) {
-        final String youtubeCookie = url.contains(YOUTUBE_DOMAIN)
-                ? getCookie(YOUTUBE_RESTRICTED_MODE_COOKIE_KEY) : null;
+    /**
+     * UMTTUBE security: the reCAPTCHA cookies (e.g. GOOGLE_ABUSE_EXEMPTION) and the YouTube
+     * restricted mode cookie only belong to YouTube / Google. They used to be sent to every
+     * host (SoundCloud, user added PeerTube instances, ...), leaking them to third parties.
+     *
+     * @param host the request host
+     * @return whether YouTube/Google cookies may be sent to this host
+     */
+    public static boolean isGoogleOrYoutubeHost(@Nullable final String host) {
+        if (host == null) {
+            return false;
+        }
+        final String h = host.toLowerCase(Locale.ROOT);
+        for (final String domain : COOKIE_DOMAINS) {
+            if (h.equals(domain) || h.endsWith("." + domain)) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-        // Recaptcha cookie is always added TODO: not sure if this is necessary
-        return Stream.of(youtubeCookie, getCookie(ReCaptchaActivity.RECAPTCHA_COOKIES_KEY))
+    public String getCookies(final String url) {
+        final HttpUrl httpUrl = HttpUrl.parse(url);
+        if (httpUrl == null || !isGoogleOrYoutubeHost(httpUrl.host())) {
+            return "";
+        }
+
+        return Stream.of(getCookie(YOUTUBE_RESTRICTED_MODE_COOKIE_KEY),
+                        getCookie(ReCaptchaActivity.RECAPTCHA_COOKIES_KEY))
                 .filter(Objects::nonNull)
                 .flatMap(cookies -> Arrays.stream(cookies.split("; *")))
+                .filter(cookie -> !cookie.isEmpty())
                 .distinct()
                 .collect(Collectors.joining("; "));
     }
@@ -91,8 +133,13 @@ public final class DownloaderImpl extends Downloader {
         return mCookies.get(key);
     }
 
-    public void setCookie(final String key, final String cookie) {
-        mCookies.put(key, cookie);
+    public void setCookie(final String key, @Nullable final String cookie) {
+        // ConcurrentHashMap does not accept null values
+        if (cookie == null) {
+            mCookies.remove(key);
+        } else {
+            mCookies.put(key, cookie);
+        }
     }
 
     public void removeCookie(final String key) {

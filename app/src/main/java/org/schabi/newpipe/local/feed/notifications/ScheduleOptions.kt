@@ -24,7 +24,9 @@ data class ScheduleOptions(
                     preferences.getStringSafe(
                         context.getString(R.string.streams_notifications_interval_key),
                         context.getString(R.string.streams_notifications_interval_default)
-                    ).toLong()
+                    ).toLongOrNull()
+                        ?: context.getString(R.string.streams_notifications_interval_default)
+                            .toLong()
                 ),
                 isRequireNonMeteredNetwork = preferences.getString(
                     context.getString(R.string.streams_notifications_network_key),

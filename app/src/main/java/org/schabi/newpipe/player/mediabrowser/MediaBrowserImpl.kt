@@ -146,7 +146,7 @@ class MediaBrowserImpl(
                     }
                     if (path.size == 2) {
                         val localOrRemote = path[0]
-                        val playlistId = path[1].toLong()
+                        val playlistId = path[1].toLongOrNull() ?: throw parseError(parentId)
                         if (localOrRemote == ID_LOCAL) {
                             return populateLocalPlaylist(playlistId)
                         } else if (localOrRemote == ID_REMOTE) {

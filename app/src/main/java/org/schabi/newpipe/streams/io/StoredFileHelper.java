@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.io.Serializable;
 import java.net.URI;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
@@ -106,7 +107,17 @@ public class StoredFileHelper implements Serializable {
 
     StoredFileHelper(final Path location, final String filename, final String mime)
             throws IOException {
-        ioPath = location.resolve(filename);
+        // UMTTUBE security: the filename is derived from remote titles; make sure the resolved
+        // file stays inside the download directory before deleting/creating anything
+        final Path base = location.toAbsolutePath().normalize();
+        try {
+            ioPath = base.resolve(filename).normalize();
+        } catch (final InvalidPathException e) {
+            throw new IOException("Invalid filename", e);
+        }
+        if (!ioPath.startsWith(base) || ioPath.equals(base)) {
+            throw new IOException("Invalid filename (outside of the download directory)");
+        }
 
         Files.deleteIfExists(ioPath);
         Files.createFile(ioPath);

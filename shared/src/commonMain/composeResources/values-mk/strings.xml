@@ -4,7 +4,7 @@
     <string name="show_age_restricted_content_title">Прикажи содржини со возрасно ограничување</string>
     <string name="import_data_summary">Ги заменува вашите тековни историја, претплати, плејлисти и (по избор) поставки</string>
     <string name="export_data_summary">Извези историја, претплати, плејлисти и поставки</string>
-    <string name="donation_encouragement">NewPipe го развиваат волонтери што го трошат своето слободно време за да ви го дадат најдоброто корисничко искуство. Возвратете им за да им помогнете на програмерите да го направат NewPipe уште подобар додека пијат кафе.</string>
+    <string name="donation_encouragement">UMTTUBE го развиваат волонтери што го трошат своето слободно време за да ви го дадат најдоброто корисничко искуство. Возвратете им за да им помогнете на програмерите да го направат UMTTUBE уште подобар додека пијат кафе.</string>
     <string name="enable_disposed_exceptions_title">Пријави грешки надвор од животниот циклус</string>
     <string name="clear_views_history_summary">Ја брише историјата на пуштени стримови и позициите на репродукција</string>
     <string name="delete_view_history_alert">Да се избрише целата историја на гледање?</string>
@@ -26,7 +26,7 @@
     <string name="show_age_restricted_content_summary">Прикажи содржини што можеби не се соодветни за деца бидејќи имаат возрасно ограничување (на пр. 18+)</string>
     <string name="clear_cookie_title">Избриши ги колачињата од reCAPTCHA</string>
     <string name="recaptcha_cookies_cleared">Колачињата од reCAPTCHA се избришани</string>
-    <string name="clear_cookie_summary">Избриши ги колачињата што NewPipe ги зачувува кога решавате reCAPTCHA</string>
+    <string name="clear_cookie_summary">Избриши ги колачињата што UMTTUBE ги зачувува кога решавате reCAPTCHA</string>
     <string name="show_memory_leaks">Прикажи протекување меморија</string>
     <string name="crash_the_app">Сруши ја апликацијата</string>
     <string name="disable_media_tunneling_title">Оневозможи тунелирање на медиуми</string>
@@ -67,7 +67,7 @@
     <string name="channel_tab_podcasts">Подкасти</string>
     <string name="channel_tab_courses">Курсеви</string>
     <string name="navigate_back">Назад</string>
-    <string name="title_activity_about">За NewPipe</string>
+    <string name="title_activity_about">За UMTTUBE</string>
     <string name="title_licenses">Лиценци од трети страни</string>
     <string name="license">Од %1$s под %2$s</string>
     <string name="tab_about">За апликацијата и ЧПП</string>
@@ -79,12 +79,12 @@
     <string name="donation_title">Донирај</string>
     <string name="give_back">Возврати</string>
     <string name="website_title">Веб-страница</string>
-    <string name="website_encouragement">Посетете ја веб-страницата на NewPipe за повеќе информации и новости.</string>
-    <string name="privacy_policy_title">Политика за приватност на NewPipe</string>
-    <string name="privacy_policy_encouragement">Проектот NewPipe многу сериозно се однесува кон вашата приватност. Затоа апликацијата не собира никакви податоци без ваша согласност.\nПолитиката за приватност на NewPipe детално објаснува кои податоци се испраќаат и чуваат кога испраќате извештај за паѓање.</string>
+    <string name="website_encouragement">Посетете ја веб-страницата на UMTTUBE за повеќе информации и новости.</string>
+    <string name="privacy_policy_title">Политика за приватност на UMTTUBE</string>
+    <string name="privacy_policy_encouragement">Проектот UMTTUBE многу сериозно се однесува кон вашата приватност. Затоа апликацијата не собира никакви податоци без ваша согласност.\nПолитиката за приватност на UMTTUBE детално објаснува кои податоци се испраќаат и чуваат кога испраќате извештај за паѓање.</string>
     <string name="read_privacy_policy">Прочитај ја политиката за приватност</string>
-    <string name="app_license_title">Лиценца на NewPipe</string>
-    <string name="app_license">NewPipe е слободен софтвер со copyleft лиценца: можете по своја волја да го користите, проучувате, споделувате и подобрувате. Поточно, можете да го редистрибуирате и/или менувате според условите на GNU General Public License, објавена од Free Software Foundation, верзија 3 на лиценцата или (по ваш избор) која било подоцнежна верзија.</string>
+    <string name="app_license_title">Лиценца на UMTTUBE</string>
+    <string name="app_license">UMTTUBE е слободен софтвер со copyleft лиценца: можете по своја волја да го користите, проучувате, споделувате и подобрувате. Поточно, можете да го редистрибуирате и/или менувате според условите на GNU General Public License, објавена од Free Software Foundation, верзија 3 на лиценцата или (по ваш избор) која било подоцнежна верзија.</string>
     <string name="read_full_license">Прочитај ја лиценцата</string>
     <string name="faq_title">Често поставувани прашања</string>
     <string name="faq_description">Ако имате проблем со користењето на апликацијата, погледнете ги овие одговори на чести прашања!</string>
@@ -311,7 +311,7 @@
     <string name="reset_all_settings">Со ресетирање на сите поставки ќе се отфрлат сите ваши претпочитани поставки и апликацијата ќе се рестартира.\n\nДали сте сигурни дека сакате да продолжите?</string>
     <string name="import_network_expensive_warning">Имајте предвид дека оваа операција може да потроши многу мрежен сообраќај.\n\nДали сакате да продолжите?</string>
     <string name="import_settings">Дали сакате да ги увезете и поставките?</string>
-    <string name="import_settings_vulnerable_format">Поставките во извозот што се увезува користат ранлив формат што е застарен уште од NewPipe 0.27.0. Проверете дали извозот што се увезува е од доверлив извор и во иднина користете само извози од NewPipe 0.27.0 или понов. Поддршката за увоз на поставки во овој ранлив формат наскоро ќе биде целосно отстранета, и тогаш старите верзии на NewPipe повеќе нема да можат да увезуваат поставки од извози направени со нови верзии.</string>
+    <string name="import_settings_vulnerable_format">Поставките во извозот што се увезува користат ранлив формат што е застарен уште од NewPipe 0.27.0. Проверете дали извозот што се увезува е од доверлив извор и во иднина користете само извози од NewPipe 0.27.0 или понов. Поддршката за увоз на поставки во овој ранлив формат наскоро ќе биде целосно отстранета, и тогаш старите верзии на UMTTUBE повеќе нема да можат да увезуваат поставки од извози направени со нови верзии.</string>
     <string name="export_complete_toast">Извезено</string>
     <string name="no_valid_zip_file">Нема важечка ZIP датотека</string>
     <string name="could_not_import_all_files">Предупредување: не можеа да се увезат сите датотеки.</string>

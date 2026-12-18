@@ -229,6 +229,8 @@ public class DownloadMission extends Mission {
 
         // BUG workaround: switching between networks can freeze the download forever
         conn.setConnectTimeout(30000);
+        // without it a stalled socket blocks the download thread forever
+        conn.setReadTimeout(30000);
 
         if (rangeStart >= 0) {
             String req = "bytes=" + rangeStart + "-";
@@ -327,10 +329,12 @@ public class DownloadMission extends Mission {
         }
 
         if (err instanceof IOException) {
-            if (err.getMessage().contains("Permission denied")) {
+            // many IOExceptions (EOFException, SocketException, ...) have a null message
+            final String message = err.getMessage() == null ? "" : err.getMessage();
+            if (message.contains("Permission denied")) {
                 code = ERROR_PERMISSION_DENIED;
                 err = null;
-            } else if (err.getMessage().contains("ENOSPC")) {
+            } else if (message.contains("ENOSPC")) {
                 code = ERROR_INSUFFICIENT_STORAGE;
                 err = null;
             } else if (!storage.canWrite()) {
@@ -746,6 +750,9 @@ public class DownloadMission extends Mission {
 
     private boolean deleteThisFromFile() {
         synchronized (LOCK) {
+            if (metadata == null) {
+                return true; // already removed, e.g. by notifyFinished()
+            }
             boolean res = metadata.delete();
             metadata = null;
             return res;

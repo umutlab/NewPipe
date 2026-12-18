@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="navigate_back">Назад</string>
-    <string name="title_activity_about">Пра NewPipe</string>
+    <string name="title_activity_about">Пра UMTTUBE</string>
     <string name="tab_licenses">Ліцэнзіі</string>
     <string name="title_licenses">Староннія ліцэнзіі</string>
     <string name="license">Ад %1$s, ліцэнзія %2$s</string>
@@ -11,15 +11,15 @@
     <string name="contribution_encouragement">Вітаецца ўсё - ідэі, пераклад, змены дызайну, чыстка кода або велізарныя змены ў кодзе. Чым больш зроблена, тым лепш!</string>
     <string name="view_on_github">Старонка на GitHub</string>
     <string name="donation_title">Ахвяраванне</string>
-    <string name="donation_encouragement">NewPipe распрацаваны валанцёрамі, якія прысвячаюць свой вольны час, каб паляпшаць для вас праграму. Зрабіце і вы для іх добрае, хай распрацоўшчыкі пацешаць сябе кубачкам кавы пакуль працуюць над NewPipe.</string>
+    <string name="donation_encouragement">UMTTUBE распрацаваны валанцёрамі, якія прысвячаюць свой вольны час, каб паляпшаць для вас праграму. Зрабіце і вы для іх добрае, хай распрацоўшчыкі пацешаць сябе кубачкам кавы пакуль працуюць над UMTTUBE.</string>
     <string name="give_back">Падтрымаць грашыма</string>
     <string name="website_title">Вэб-сайт</string>
-    <string name="website_encouragement">Наведайце вэб-сайт, каб атрымаць больш інфармацыі і паглядзець апошнія навіны NewPipe.</string>
-    <string name="privacy_policy_title">Палітыка прыватнасці NewPipe</string>
-    <string name="privacy_policy_encouragement">Праект NewPipe вельмі адказна ставіцца да вашай прыватнасці. Таму праграма не збірае ніякіх даных без вашай згоды. \nПалітыка прыватнасці NewPipe падрабязна тлумачыць, якія даныя адпраўляюцца і захоўваюцца пры адпраўцы справаздачы пра збой.</string>
+    <string name="website_encouragement">Наведайце вэб-сайт, каб атрымаць больш інфармацыі і паглядзець апошнія навіны UMTTUBE.</string>
+    <string name="privacy_policy_title">Палітыка прыватнасці UMTTUBE</string>
+    <string name="privacy_policy_encouragement">Праект UMTTUBE вельмі адказна ставіцца да вашай прыватнасці. Таму праграма не збірае ніякіх даных без вашай згоды. \nПалітыка прыватнасці UMTTUBE падрабязна тлумачыць, якія даныя адпраўляюцца і захоўваюцца пры адпраўцы справаздачы пра збой.</string>
     <string name="read_privacy_policy">Прачытаць палітыку прыватнасці</string>
-    <string name="app_license_title">Ліцэнзія NewPipe</string>
-    <string name="app_license">NewPipe - гэта свабоднае праграмнае забеспячэнне (копілефт). Вы можаце выкарыстоўваць, вывучаць, дзяліцца і паляпшаць яго па жаданні. У прыватнасці, можаце распаўсюджваць і/ці змяняць яго згодна з умовамі, апублікаванай Фондам свабоднага праграмнага забеспячэння, Агульнай грамадскай ліцэнзіі GNU версіі 3 або любой пазнейшай (на ваш выбар).</string>
+    <string name="app_license_title">Ліцэнзія UMTTUBE</string>
+    <string name="app_license">UMTTUBE - гэта свабоднае праграмнае забеспячэнне (копілефт). Вы можаце выкарыстоўваць, вывучаць, дзяліцца і паляпшаць яго па жаданні. У прыватнасці, можаце распаўсюджваць і/ці змяняць яго згодна з умовамі, апублікаванай Фондам свабоднага праграмнага забеспячэння, Агульнай грамадскай ліцэнзіі GNU версіі 3 або любой пазнейшай (на ваш выбар).</string>
     <string name="read_full_license">Прачытаць ліцэнзію</string>
     <string name="faq_title">Частыя пытанні</string>
     <string name="faq_description">Калі ў вас узніклі праблемы з выкарыстаннем праграмы, абавязкова азнаёмцеся з адказамі на частыя пытанні!</string>
@@ -207,7 +207,7 @@
     <string name="delete_search_history_alert">Выдаліць усю гісторыю пошуку?</string>
     <string name="search_history_deleted">Гісторыя пошуку выдалена</string>
     <string name="clear_cookie_title">Ачысціць файлы cookie з reCAPTCHA</string>
-    <string name="clear_cookie_summary">Ачысціць файлы cookie, якія NewPipe захоўвае пры рашэнні reCAPTCHA</string>
+    <string name="clear_cookie_summary">Ачысціць файлы cookie, якія UMTTUBE захоўвае пры рашэнні reCAPTCHA</string>
     <string name="recaptcha_cookies_cleared">Файлы cookie з reCAPTCHA ачышчаны</string>
     <string name="leakcanary">LeakCanary</string>
     <string name="minimize_on_exit_summary">Дзеянне пры пераключэнні з асноўнага відэаплэера на іншую праграму — %1$s</string>

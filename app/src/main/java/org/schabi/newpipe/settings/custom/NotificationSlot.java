@@ -108,6 +108,10 @@ class NotificationSlot {
     }
 
     void updateInfo() {
+        if (selectedAction < 0 || selectedAction >= NotificationConstants.ACTION_ICONS.length) {
+            // corrupt / imported preference value
+            selectedAction = NotificationConstants.NOTHING;
+        }
         if (NotificationConstants.ACTION_ICONS[selectedAction] == 0) {
             icon.setImageDrawable(null);
         } else {

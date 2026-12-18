@@ -45,6 +45,7 @@ import org.schabi.newpipe.util.ThemeHelper;
 
 import java.lang.ref.WeakReference;
 import java.util.List;
+import java.util.UUID;
 import java.util.function.Consumer;
 
 
@@ -56,6 +57,35 @@ public final class PlayerService extends MediaBrowserServiceCompat {
     private static final boolean DEBUG = Player.DEBUG;
 
     public static final String SHOULD_START_FOREGROUND_EXTRA = "should_start_foreground_extra";
+
+    /*
+     * UMTTUBE security: this service has to be exported (media buttons, media browser clients),
+     * so any installed app could send it player commands (play arbitrary urls, change queue,
+     * crash it with missing extras). Intents built by this app carry a random per-process token;
+     * intents without it are only allowed to deliver media button events.
+     */
+    private static final String INTERNAL_TOKEN_EXTRA = "umttube_internal_token";
+    private static final String INTERNAL_TOKEN = UUID.randomUUID().toString();
+
+    /**
+     * Marks an intent built inside this app as trusted, see {@link #INTERNAL_TOKEN}.
+     *
+     * @param intent the intent addressed to this service
+     * @return the same intent, for chaining
+     */
+    @NonNull
+    public static Intent markInternal(@NonNull final Intent intent) {
+        return intent.putExtra(INTERNAL_TOKEN_EXTRA, INTERNAL_TOKEN);
+    }
+
+    private static boolean isInternal(@NonNull final Intent intent) {
+        try {
+            return INTERNAL_TOKEN.equals(intent.getStringExtra(INTERNAL_TOKEN_EXTRA));
+        } catch (final RuntimeException e) {
+            // malformed extras bundle sent by another app
+            return false;
+        }
+    }
     public static final String BIND_PLAYER_HOLDER_ACTION = "bind_player_holder_action";
 
     // These objects are used to cleanly separate the Service implementation (in this file) and the
@@ -132,7 +162,8 @@ public final class PlayerService extends MediaBrowserServiceCompat {
         // All internal NewPipe intents used to interact with the player, that are sent to the
         // PlayerService using startForegroundService(), will have SHOULD_START_FOREGROUND_EXTRA,
         // to ensure startForeground() is called (otherwise Android will force-crash the app).
-        if (intent.getBooleanExtra(SHOULD_START_FOREGROUND_EXTRA, false)) {
+        final boolean internal = isInternal(intent);
+        if (internal && intent.getBooleanExtra(SHOULD_START_FOREGROUND_EXTRA, false)) {
             final boolean playerWasNull = (player == null);
             if (playerWasNull) {
                 // make sure the player exists, in case the service was resumed
@@ -170,9 +201,11 @@ public final class PlayerService extends MediaBrowserServiceCompat {
             return START_NOT_STICKY;
         }
 
-        final PlayerType oldPlayerType = player.getPlayerType();
-        player.handleIntent(intent);
-        player.handleIntentPost(oldPlayerType);
+        if (internal) {
+            final PlayerType oldPlayerType = player.getPlayerType();
+            player.handleIntent(intent);
+            player.handleIntentPost(oldPlayerType);
+        }
         player.UIs().get(MediaSessionPlayerUi.class)
                 .ifPresent(ui -> ui.handleMediaButtonIntent(intent));
 

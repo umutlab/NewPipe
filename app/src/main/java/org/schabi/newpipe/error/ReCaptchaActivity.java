@@ -3,6 +3,7 @@ package org.schabi.newpipe.error;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
@@ -56,6 +57,10 @@ public class ReCaptchaActivity extends AppCompatActivity {
     public static String sanitizeRecaptchaUrl(@Nullable final String url) {
         if (url == null || url.trim().isEmpty()) {
             return YT_URL; // YouTube is the most likely service to have thrown a recaptcha
+        } else if (!url.trim().toLowerCase(java.util.Locale.ROOT).startsWith("https://")) {
+            // UMTTUBE security: never load non-HTTPS (http, file, javascript, content, ...)
+            // URLs in this JavaScript-enabled WebView
+            return YT_URL;
         } else {
             // remove "pbj=1" parameter from YouYube urls, as it makes the page JSON and not HTML
             return url.replace("&pbj=1", "").replace("pbj=1&", "").replace("?pbj=1", "");
@@ -92,14 +97,25 @@ public class ReCaptchaActivity extends AppCompatActivity {
                     Log.d(TAG, "shouldOverrideUrlLoading: url=" + request.getUrl().toString());
                 }
 
-                handleCookiesFromUrl(request.getUrl().toString());
+                // UMTTUBE security: this JavaScript-enabled WebView must only navigate to https
+                // YouTube / Google pages; anything else (http, other schemes, other sites) is
+                // blocked, and cookies are only taken from YouTube / Google pages
+                final Uri uri = request.getUrl();
+                if (!"https".equalsIgnoreCase(uri.getScheme())
+                        || !DownloaderImpl.isGoogleOrYoutubeHost(uri.getHost())) {
+                    return true;
+                }
+                handleCookiesFromUrl(uri.toString());
                 return false;
             }
 
             @Override
             public void onPageFinished(final WebView view, final String url) {
                 super.onPageFinished(view, url);
-                handleCookiesFromUrl(url);
+                if (url != null
+                        && DownloaderImpl.isGoogleOrYoutubeHost(Uri.parse(url).getHost())) {
+                    handleCookiesFromUrl(url);
+                }
             }
         });
 
@@ -144,7 +160,8 @@ public class ReCaptchaActivity extends AppCompatActivity {
         // try to get cookies of unclosed page
         handleCookiesFromUrl(recaptchaBinding.reCaptchaWebView.getUrl());
         if (MainActivity.DEBUG) {
-            Log.d(TAG, "saveCookiesAndFinish: foundCookies=" + foundCookies);
+            // do not log cookie values (session secrets), only their size
+            Log.d(TAG, "saveCookiesAndFinish: foundCookies.length=" + foundCookies.length());
         }
 
         if (!foundCookies.isEmpty()) {
@@ -198,7 +215,8 @@ public class ReCaptchaActivity extends AppCompatActivity {
 
     private void handleCookies(@Nullable final String cookies) {
         if (MainActivity.DEBUG) {
-            Log.d(TAG, "handleCookies: cookies=" + (cookies == null ? "null" : cookies));
+            Log.d(TAG, "handleCookies: cookies "
+                    + (cookies == null ? "null" : "length=" + cookies.length()));
         }
 
         if (cookies == null) {

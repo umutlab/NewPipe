@@ -115,7 +115,9 @@ public final class SparseItemUtil {
                                     ErrorUtil.createNotification(context,
                                             new ErrorInfo(throwable, UserAction.REQUESTED_STREAM,
                                                     "Saving stream info to database", result)))
-                            .subscribe();
+                            // already reported by doOnError above; without an error consumer
+                            // RxJava would also raise OnErrorNotImplementedException
+                            .subscribe(() -> { }, throwable -> { });
 
                     // call callback on main thread with the obtained result
                     callback.accept(result);

@@ -81,12 +81,14 @@ internal class PackageValidator(context: Context) {
          */
 
         // Build the caller info for the rest of the checks here.
-        val callerPackageInfo = buildCallerInfo(callingPackage)
-            ?: error("Caller wasn't found in the system?")
+        // UMTTUBE: an unknown or invisible caller (package visibility, uninstalled meanwhile)
+        // or a UID mismatch is simply not trusted, instead of crashing onGetRoot()
+        val callerPackageInfo = runCatching { buildCallerInfo(callingPackage) }.getOrNull()
+            ?: return false
 
         // Verify that things aren't ... broken. (This test should always pass.)
-        check(callerPackageInfo.uid == callingUid) {
-            "Caller's package UID doesn't match caller's actual UID?"
+        if (callerPackageInfo.uid != callingUid) {
+            return false
         }
 
         val callerSignature = callerPackageInfo.signature

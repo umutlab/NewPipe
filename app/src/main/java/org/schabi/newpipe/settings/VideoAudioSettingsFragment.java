@@ -162,7 +162,13 @@ public class VideoAudioSettingsFragment extends BasePreferenceFragment {
         final ListPreference durations = requirePreference(R.string.seek_duration_key);
         durations.setEntryValues(displayedDurationValues.toArray(new CharSequence[0]));
         durations.setEntries(displayedDescriptionValues.toArray(new CharSequence[0]));
-        final int selectedDuration = Integer.parseInt(durations.getValue());
+        int selectedDuration;
+        try {
+            selectedDuration = Integer.parseInt(String.valueOf(durations.getValue()));
+        } catch (final NumberFormatException e) {
+            // corrupt / imported value: fall back to the default seek duration
+            selectedDuration = Integer.parseInt(getString(R.string.seek_duration_default_value));
+        }
         if (inexactSeek && selectedDuration / (int) DateUtils.SECOND_IN_MILLIS % 10 == 5) {
             final int newDuration = selectedDuration / (int) DateUtils.SECOND_IN_MILLIS + 5;
             durations.setValue(Integer.toString(newDuration * (int) DateUtils.SECOND_IN_MILLIS));

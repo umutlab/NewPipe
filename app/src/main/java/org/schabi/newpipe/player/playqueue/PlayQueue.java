@@ -152,7 +152,8 @@ public abstract class PlayQueue implements Serializable {
 
         queueIndex.set(newIndex);
 
-        if (oldIndex != newIndex) {
+        // streams may be empty here (newIndex == 0)
+        if (oldIndex != newIndex && newIndex < streams.size()) {
             history.add(streams.get(newIndex));
         }
 
@@ -281,7 +282,9 @@ public abstract class PlayQueue implements Serializable {
             backup.addAll(itemList);
             Collections.shuffle(itemList);
         }
-        if (!streams.isEmpty() && streams.get(streams.size() - 1).isAutoQueued()
+        // itemList may be empty (e.g. a page without stream items)
+        if (!streams.isEmpty() && !itemList.isEmpty()
+                && streams.get(streams.size() - 1).isAutoQueued()
                 && !itemList.get(0).isAutoQueued()) {
             streams.remove(streams.size() - 1);
         }

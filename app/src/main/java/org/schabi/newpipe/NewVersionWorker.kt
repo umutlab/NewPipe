@@ -55,8 +55,18 @@ class NewVersionWorker(
             return
         }
 
+        // UMTTUBE security: only ever open an https link on the configured update host,
+        // never an arbitrary URL coming from the network response.
+        val apkUri = apkLocationUrl?.toUri()
+        if (apkUri == null || apkUri.scheme != "https" || apkUri.host != UPDATE_HOST) {
+            if (DEBUG) {
+                Log.w(TAG, "Ignoring update with untrusted apk url: $apkLocationUrl")
+            }
+            return
+        }
+
         // A pending intent to open the apk location url in the browser.
-        val intent = Intent(Intent.ACTION_VIEW, apkLocationUrl?.toUri())
+        val intent = Intent(Intent.ACTION_VIEW, apkUri)
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         val pendingIntent = PendingIntentCompat.getActivity(
             applicationContext,
@@ -90,7 +100,7 @@ class NewVersionWorker(
     @Throws(IOException::class, ReCaptchaException::class)
     private fun checkNewVersion() {
         // Check if the current apk is a github one or not.
-        if (!ReleaseVersionUtil.isReleaseApk) {
+        if (!ReleaseVersionUtil.isReleaseApk || UPDATE_HOST.isBlank()) {
             return
         }
 
@@ -159,7 +169,11 @@ class NewVersionWorker(
     companion object {
         private val DEBUG = MainActivity.DEBUG
         private val TAG = NewVersionWorker::class.java.simpleName
-        private const val NEWPIPE_API_URL = "https://newpipe.net/api/data.json"
+        // UMTTUBE: set your own update server here (e.g. "updates.example.com").
+        // While empty, no update request is ever made. The upstream newpipe.net endpoint
+        // was removed because it advertises NewPipe APKs, not UMTTUBE ones.
+        private const val UPDATE_HOST = ""
+        private const val NEWPIPE_API_URL = "https://$UPDATE_HOST/api/data.json"
         private const val IS_MANUAL = "isManual"
 
         /**

@@ -368,7 +368,8 @@ public final class VideoDetailFragment
             Log.d(TAG, "onResume() called");
         }
 
-        activity.sendBroadcast(new Intent(ACTION_VIDEO_FRAGMENT_RESUMED));
+        activity.sendBroadcast(new Intent(ACTION_VIDEO_FRAGMENT_RESUMED)
+                .setPackage(activity.getPackageName()));
 
         updateOverlayPlayQueueButtonVisibility();
 
@@ -393,7 +394,8 @@ public final class VideoDetailFragment
         super.onStop();
 
         if (!activity.isChangingConfigurations()) {
-            activity.sendBroadcast(new Intent(ACTION_VIDEO_FRAGMENT_STOPPED));
+            activity.sendBroadcast(new Intent(ACTION_VIDEO_FRAGMENT_STOPPED)
+                    .setPackage(activity.getPackageName()));
         }
     }
 
@@ -423,7 +425,9 @@ public final class VideoDetailFragment
         disposables.clear();
         positionSubscriber = null;
         currentWorker = null;
-        bottomSheetBehavior.removeBottomSheetCallback(bottomSheetCallback);
+        if (bottomSheetBehavior != null && bottomSheetCallback != null) {
+            bottomSheetBehavior.removeBottomSheetCallback(bottomSheetCallback);
+        }
 
         if (activity.isFinishing()) {
             playQueue = null;
@@ -1031,7 +1035,13 @@ public final class VideoDetailFragment
     }
 
     public void scrollToComment(final CommentsInfoItem comment) {
+        if (pageAdapter == null) {
+            return;
+        }
         final int commentsTabPos = pageAdapter.getItemPositionByTitle(COMMENTS_TAB_TAG);
+        if (commentsTabPos < 0) {
+            return; // comments tab disabled or not supported by the service
+        }
         final Fragment fragment = pageAdapter.getItem(commentsTabPos);
         if (!(fragment instanceof CommentsFragment)) {
             return;
@@ -1460,8 +1470,9 @@ public final class VideoDetailFragment
         intentFilter.addAction(ACTION_SHOW_MAIN_PLAYER);
         intentFilter.addAction(ACTION_HIDE_MAIN_PLAYER);
         intentFilter.addAction(ACTION_PLAYER_STARTED);
+        // UMTTUBE security: not exported, only this app / the system can send these
         ContextCompat.registerReceiver(activity, broadcastReceiver, intentFilter,
-                ContextCompat.RECEIVER_EXPORTED);
+                ContextCompat.RECEIVER_NOT_EXPORTED);
     }
 
 
@@ -1625,12 +1636,10 @@ public final class VideoDetailFragment
         if (!info.getErrors().isEmpty()) {
             // Bandcamp fan pages are not yet supported and thus a ContentNotAvailableException is
             // thrown. This is not an error and thus should not be shown to the user.
-            for (final Throwable throwable : info.getErrors()) {
-                if (throwable instanceof ContentNotSupportedException
-                        && "Fan pages are not supported".equals(throwable.getMessage())) {
-                    info.getErrors().remove(throwable);
-                }
-            }
+            // removeIf: removing inside a for-each threw ConcurrentModificationException
+            info.getErrors().removeIf(throwable ->
+                    throwable instanceof ContentNotSupportedException
+                            && "Fan pages are not supported".equals(throwable.getMessage()));
 
             if (!info.getErrors().isEmpty()) {
                 showSnackBarError(new ErrorInfo(info.getErrors(), UserAction.REQUESTED_STREAM,

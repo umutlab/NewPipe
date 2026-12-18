@@ -301,7 +301,9 @@ public class WebMWriter implements Closeable {
         seekTo(out, cueOffset);
 
         /* Cue */
-        short cueSize = 0;
+        // int, not short: a short overflowed after ~32 KiB of cues, letting the cues overwrite the
+        // first cluster (corrupted output for long videos)
+        int cueSize = 0;
         dump(new byte[]{0x1c, 0x53, (byte) 0xbb, 0x6b, 0x20, 0x00, 0x00}, out); // header size is 7
 
         for (final KeyFrame keyFrame : keyFrames) {
@@ -318,7 +320,7 @@ public class WebMWriter implements Closeable {
         makeEbmlVoid(out, CUE_RESERVE_SIZE - cueSize - 7, false);
 
         seekTo(out, cueOffset + 5);
-        outByteBuffer.putShort(0, cueSize);
+        outByteBuffer.putShort(0, (short) cueSize);
         dump(outBuffer, DataReader.SHORT_SIZE, out);
 
         /* seek head, seek for cues element */

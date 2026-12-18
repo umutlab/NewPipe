@@ -128,7 +128,6 @@ import org.schabi.newpipe.util.StreamTypeUtil;
 import org.schabi.newpipe.util.image.CoilHelper;
 
 import java.util.List;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.IntStream;
 
@@ -393,6 +392,9 @@ public final class Player implements PlaybackListener, Listener {
                     if (newQueue == null) {
                         return;
                     }
+                    if (newQueue.isEmpty()) {
+                        return;
+                    }
                     final PlayQueueItem newItem = newQueue.getStreams().get(0);
                     playQueue.enqueueNext(newItem, false);
                     return;
@@ -403,8 +405,12 @@ public final class Player implements PlaybackListener, Listener {
                 break;
             }
             case TimestampChange -> {
-                final var data = Objects.requireNonNull(IntentCompat.getParcelableExtra(intent,
-                        PLAYER_INTENT_DATA, TimestampChangeData.class));
+                final var data = IntentCompat.getParcelableExtra(intent,
+                        PLAYER_INTENT_DATA, TimestampChangeData.class);
+                if (data == null) {
+                    Log.w(TAG, "TimestampChange intent without data, ignoring");
+                    return;
+                }
                 final Single<StreamInfo> single =
                         ExtractorHelper.getStreamInfo(data.getServiceId(), data.getUrl(), false);
                 streamItemDisposable.add(single.subscribeOn(Schedulers.io())
@@ -585,6 +591,9 @@ public final class Player implements PlaybackListener, Listener {
                     }
                 });
 
+        if (playerType == null) {
+            playerType = PlayerType.MAIN; // missing / unreadable extra
+        }
         switch (playerType) {
             case MAIN:
                 UIs.destroyAll(PopupPlayerUi.class);
@@ -867,8 +876,9 @@ public final class Player implements PlaybackListener, Listener {
     private void registerBroadcastReceiver() {
         // Try to unregister current first
         unregisterBroadcastReceiver();
+        // UMTTUBE security: not exported, only this app / the system can send these
         ContextCompat.registerReceiver(context, broadcastReceiver, intentFilter,
-                ContextCompat.RECEIVER_EXPORTED);
+                ContextCompat.RECEIVER_NOT_EXPORTED);
     }
 
     private void unregisterBroadcastReceiver() {
