@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="title_activity_about">دەربارەی UMTTUBE</string>
+    <string name="title_activity_about">دەربارەی umttube</string>
     <string name="title_licenses">مۆڵەتەکانی لایەنی سێیەم</string>
     <string name="tab_about">دەربارە و پرسیارە دوپاتکراوەکان</string>
     <string name="tab_licenses">مۆڵەتەکان</string>

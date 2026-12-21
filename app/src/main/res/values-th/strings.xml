@@ -107,10 +107,10 @@
     <string name="always">เสมอ</string>
     <string name="just_once">เพียงครั้งเดียว</string>
     <string name="file">ไฟล์</string>
-    <string name="notification_channel_name">การแจ้งเตือน UMTTUBE</string>
-    <string name="notification_channel_description">การแจ้งเตือนของแอป UMTTUBE เมื่อเล่นสื่อในโหมดพื้นหลังและป๊อปอัพ</string>
+    <string name="notification_channel_name">การแจ้งเตือน umttube</string>
+    <string name="notification_channel_description">การแจ้งเตือนของแอป umttube เมื่อเล่นสื่อในโหมดพื้นหลังและป๊อปอัพ</string>
     <string name="app_update_notification_channel_name">การแจ้งเตือนการอัปเดตแอป</string>
-    <string name="app_update_notification_channel_description">การแจ้งเตือนสำหรับ UMTTUBE เวอร์ชั่นใหม่</string>
+    <string name="app_update_notification_channel_description">การแจ้งเตือนสำหรับ umttube เวอร์ชั่นใหม่</string>
     <string name="unknown_content">[ไม่ทราบ]</string>
     <string name="switch_to_background">สลับไปยังโหมดพื้นหลัง</string>
     <string name="switch_to_popup">สลับไปยังโหมดป๊อปอัพ</string>
@@ -183,7 +183,7 @@
     <string name="dismiss">ไม่สนใจ</string>
     <string name="rename">เปลี่ยนชื่อ</string>
     <string name="msg_name">ชื่อไฟล์</string>
-    <string name="msg_running">UMTTUBE กำลังดาวน์โหลด</string>
+    <string name="msg_running">umttube กำลังดาวน์โหลด</string>
     <string name="msg_running_detail">แตะเพื่อดูรายละเอียด</string>
     <string name="msg_wait">โปรดรอ…</string>
     <string name="msg_copied">คัดลอกไปที่คลิปบอร์ดแล้ว</string>
@@ -196,7 +196,7 @@
     <string name="settings_file_replacement_character_title">อักขระทดแทน</string>
     <string name="charset_letters_and_digits">ตัวอักษรและตัวเลข</string>
     <string name="charset_most_special_characters">อักขระพิเศษส่วนใหญ่</string>
-    <string name="title_activity_about">เกี่ยวกับ UMTTUBE</string>
+    <string name="title_activity_about">เกี่ยวกับ umttube</string>
     <string name="title_licenses">ใบอนุญาตบุคคลที่สาม</string>
     <string name="copyright" formatted="true">© %1$s โดย %2$s ภายใต้ %3$s</string>
     <string name="tab_about">เกี่ยวกับเรา &amp; คำถามที่พบบ่อย</string>
@@ -208,11 +208,11 @@
     <string name="donation_title">บริจาค</string>
     <string name="give_back">ตอบแทน</string>
     <string name="website_title">เว็บไซต์</string>
-    <string name="website_encouragement">เยี่ยมชมเว็บไซต์ UMTTUBE เพื่อดูข้อมูลและข่าวสารเพิ่มเติม</string>
-    <string name="privacy_policy_title">นโยบายความเป็นส่วนตัวของ UMTTUBE</string>
-    <string name="privacy_policy_encouragement">โครงการ UMTTUBE ให้ความสำคัญกับความเป็นส่วนตัวของคุณเป็นอย่างยิ่ง ดังนั้น แอปจึงไม่เก็บรวบรวมข้อมูลใดๆ โดยไม่ได้รับความยินยอมจากคุณ\nนโยบายความเป็นส่วนตัวของ UMTTUBE อธิบายรายละเอียดเกี่ยวกับข้อมูลต่างๆ ที่ถูกส่งและจัดเก็บเมื่อคุณส่งรายงานข้อผิดพลาด</string>
+    <string name="website_encouragement">เยี่ยมชมเว็บไซต์ umttube เพื่อดูข้อมูลและข่าวสารเพิ่มเติม</string>
+    <string name="privacy_policy_title">นโยบายความเป็นส่วนตัวของ NewPipe</string>
+    <string name="privacy_policy_encouragement">โครงการ NewPipe ให้ความสำคัญกับความเป็นส่วนตัวของคุณเป็นอย่างยิ่ง ดังนั้น แอปจึงไม่เก็บรวบรวมข้อมูลใดๆ โดยไม่ได้รับความยินยอมจากคุณ\nนโยบายความเป็นส่วนตัวของ NewPipe อธิบายรายละเอียดเกี่ยวกับข้อมูลต่างๆ ที่ถูกส่งและจัดเก็บเมื่อคุณส่งรายงานข้อผิดพลาด</string>
     <string name="read_privacy_policy">อ่านนโยบายความเป็นส่วนตัว</string>
-    <string name="app_license_title">ใบอนุญาตของ UMTTUBE</string>
+    <string name="app_license_title">ใบอนุญาตของ umttube</string>
     <string name="read_full_license">อ่านใบอนุญาต</string>
     <string name="title_activity_history">ประวัติ</string>
     <string name="action_history">ประวัติ</string>
@@ -290,7 +290,7 @@
     <string name="skip_silence_checkbox">กรอไปข้างหน้าระหว่างความเงียบ</string>
     <string name="playback_step">ทีละ</string>
     <string name="playback_reset">รีเซ็ต</string>
-    <string name="start_accept_privacy_policy">เพื่อให้สอดคล้องกับระเบียบข้อบังคับว่าด้วยการป้องกันข้อมูลทั่วไปของยุโรป (GDPR) เราขอแนะนำให้คุณอ่านนโยบายความเป็นส่วนตัวของ UMTTUBE อย่างระมัดระวังและถี่ถ้วน \nคุณต้องยอมรับข้อตกลงเพื่ออนุญาตให้ส่งรายงานข้อผิดพลาดถึงเรา</string>
+    <string name="start_accept_privacy_policy">เพื่อให้สอดคล้องกับระเบียบข้อบังคับว่าด้วยการป้องกันข้อมูลทั่วไปของยุโรป (GDPR) เราขอแนะนำให้คุณอ่านนโยบายความเป็นส่วนตัวของ NewPipe อย่างระมัดระวังและถี่ถ้วน \nคุณต้องยอมรับข้อตกลงเพื่ออนุญาตให้ส่งรายงานข้อผิดพลาดถึงเรา</string>
     <string name="accept">ยอมรับ</string>
     <string name="decline">ปฏิเสธ</string>
     <string name="limit_data_usage_none_description">ไม่จำกัด</string>
@@ -306,7 +306,7 @@
     <string name="list">รายการ</string>
     <string name="grid">ตาราง</string>
     <string name="auto">อัตโนมัติ</string>
-    <string name="app_update_available_notification_title">UMTTUBE พร้อมให้อัพเดทแล้ว!</string>
+    <string name="app_update_available_notification_title">umttube พร้อมให้อัพเดทแล้ว!</string>
     <string name="missions_header_finished">เสร็จแล้ว</string>
     <string name="missions_header_pending">อยู่ในคิว</string>
     <string name="paused">หยุดชั่วคราว</string>
@@ -415,8 +415,8 @@
     <string name="card">การ์ด</string>
     <string name="feed_show_upcoming">กำลังจะมา</string>
     <string name="search_with_service_name">ค้นหา %1$s</string>
-    <string name="donation_encouragement">UMTTUBE พัฒนาโดยอาสาสมัครที่ใช้เวลาว่างในการมอบประสบการณ์การใช้งานที่ดีที่สุดให้กับคุณ ร่วมสนับสนุนนักพัฒนาให้สร้าง UMTTUBE ให้ดียิ่งขึ้นไปพร้อมกับการจิบกาแฟไป</string>
-    <string name="app_license">UMTTUBE เป็นซอฟต์แวร์เสรีแบบ copyleft: คุณสามารถใช้งาน ศึกษา แบ่งปัน และปรับปรุงได้ตามต้องการ โดยเฉพาะอย่างยิ่ง คุณสามารถแจกจ่ายซ้ำและ/หรือแก้ไขได้ภายใต้เงื่อนไขของ GNU General Public License ที่เผยแพร่โดย Free Software Foundation ไม่ว่าจะเป็นเวอร์ชัน 3 ของ License หรือ (ตามที่คุณเลือก) เวอร์ชันใด ๆ ที่ใหม่กว่า</string>
+    <string name="donation_encouragement">NewPipe พัฒนาโดยอาสาสมัครที่ใช้เวลาว่างในการมอบประสบการณ์การใช้งานที่ดีที่สุดให้กับคุณ ร่วมสนับสนุนนักพัฒนาให้สร้าง NewPipe ให้ดียิ่งขึ้นไปพร้อมกับการจิบกาแฟไป</string>
+    <string name="app_license">umttube เป็นซอฟต์แวร์เสรีแบบ copyleft: คุณสามารถใช้งาน ศึกษา แบ่งปัน และปรับปรุงได้ตามต้องการ โดยเฉพาะอย่างยิ่ง คุณสามารถแจกจ่ายซ้ำและ/หรือแก้ไขได้ภายใต้เงื่อนไขของ GNU General Public License ที่เผยแพร่โดย Free Software Foundation ไม่ว่าจะเป็นเวอร์ชัน 3 ของ License หรือ (ตามที่คุณเลือก) เวอร์ชันใด ๆ ที่ใหม่กว่า</string>
     <string name="faq_title">คำถามที่พบบ่อย</string>
     <string name="faq_description">หากคุณประสบปัญหาในการใช้งานแอป โปรดตรวจสอบคำตอบสำหรับคำถามที่พบบ่อยเหล่านี้!</string>
     <string name="faq">ดูรายละเอียดเพิ่มเติมได้ที่เว็บไซต์</string>

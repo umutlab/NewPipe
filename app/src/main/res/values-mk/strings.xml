@@ -99,8 +99,8 @@
     <string name="always">Секогаш</string>
     <string name="just_once">Само еднаш</string>
     <string name="file">Датотека</string>
-    <string name="notification_channel_name">Известување од UMTTUBE</string>
-    <string name="notification_channel_description">Известувања за плеерот на UMTTUBE</string>
+    <string name="notification_channel_name">Известување од umttube</string>
+    <string name="notification_channel_description">Известувања за плеерот на umttube</string>
     <string name="unknown_content">[Непознато]</string>
     <string name="switch_to_background">Пушти во позадина</string>
     <string name="switch_to_popup">Пушти во подпрозорче</string>
@@ -172,7 +172,7 @@
     <string name="msg_name">Име на датотека</string>
     <string name="msg_threads">Нишки</string>
     <string name="msg_error">Грешка</string>
-    <string name="msg_running">UMTTUBE Превземање</string>
+    <string name="msg_running">umttube Превземање</string>
     <string name="msg_running_detail">Притисни за детали</string>
     <string name="msg_wait">Почекајте…</string>
     <string name="msg_copied">Копирано во привремена меморија</string>
@@ -186,7 +186,7 @@
     <string name="settings_file_replacement_character_title">Знак за замена</string>
     <string name="charset_letters_and_digits">Букви и бројки</string>
     <string name="charset_most_special_characters">Повеќето посебни знаци</string>
-    <string name="title_activity_about">За UMTTUBE</string>
+    <string name="title_activity_about">За umttube</string>
     <string name="title_licenses">Лиценци од трети страни</string>
     <string name="copyright" formatted="true">© %1$s од %2$s под %3$s</string>
     <string name="tab_about">За апликацијата и ЧПП</string>
@@ -196,11 +196,11 @@
     <string name="contribution_encouragement">Без разлика дали имате идеи за превод, промени во дизајнот, чистење на кодот или навистина големи промени во кодот, помошта е секогаш добредојдена. Колку повеќе се направи, толку подобро станува!</string>
     <string name="view_on_github">Види на GitHub</string>
     <string name="donation_title">Донирај</string>
-    <string name="donation_encouragement">UMTTUBE го развиваат волонтери што го трошат своето слободно време за да ви го дадат најдоброто корисничко искуство. Возвратете им за да им помогнете на програмерите да го направат UMTTUBE уште подобар додека пијат кафе.</string>
+    <string name="donation_encouragement">NewPipe го развиваат волонтери што го трошат своето слободно време за да ви го дадат најдоброто корисничко искуство. Возвратете им за да им помогнете на програмерите да го направат NewPipe уште подобар додека пијат кафе.</string>
     <string name="give_back">Возврати</string>
     <string name="website_title">Веб-страница</string>
-    <string name="website_encouragement">Посетете ја веб-страницата на UMTTUBE за повеќе информации и новости.</string>
-    <string name="app_license_title">Лиценца на UMTTUBE</string>
+    <string name="website_encouragement">Посетете ја веб-страницата на umttube за повеќе информации и новости.</string>
+    <string name="app_license_title">Лиценца на umttube</string>
     <string name="read_full_license">Прочитај ја лиценцата</string>
     <string name="title_activity_history">Историја</string>
     <string name="action_history">Историја</string>
@@ -282,16 +282,16 @@
     <string name="search_history_deleted">Историјата на пребарување е избришана</string>
     <string name="no_streams_available_download">Нема стримови за симнување</string>
     <string name="one_item_deleted">1 ставка избришана.</string>
-    <string name="app_license">UMTTUBE е слободен софтвер со copyleft лиценца: можете по своја волја да го користите, проучувате, споделувате и подобрувате. Поточно, можете да го редистрибуирате и/или менувате според условите на GNU General Public License, објавена од Free Software Foundation, верзија 3 на лиценцата или (по ваш избор) која било подоцнежна верзија.</string>
+    <string name="app_license">umttube е слободен софтвер со copyleft лиценца: можете по своја волја да го користите, проучувате, споделувате и подобрувате. Поточно, можете да го редистрибуирате и/или менувате според условите на GNU General Public License, објавена од Free Software Foundation, верзија 3 на лиценцата или (по ваш избор) која било подоцнежна верзија.</string>
     <string name="import_settings">Дали сакате да ги увезете и поставките?</string>
     <string name="preferred_open_action_settings_title">Претпочитано дејство за „отвори“</string>
     <string name="preferred_open_action_settings_summary">Стандардна акција при отворање видеа — %s</string>
     <string name="caption_setting_title">Титлови</string>
     <string name="caption_setting_description">Променете ја големината на текстот и стилот на позадината на титловите во плеерот. Промената важи по рестартирање на апликацијата</string>
-    <string name="privacy_policy_title">Политика за приватност на UMTTUBE</string>
-    <string name="privacy_policy_encouragement">Проектот UMTTUBE многу сериозно се однесува кон вашата приватност. Затоа апликацијата не собира никакви податоци без ваша согласност.\nПолитиката за приватност на UMTTUBE детално објаснува кои податоци се испраќаат и чуваат кога испраќате извештај за паѓање.</string>
+    <string name="privacy_policy_title">Политика за приватност на NewPipe</string>
+    <string name="privacy_policy_encouragement">Проектот NewPipe многу сериозно се однесува кон вашата приватност. Затоа апликацијата не собира никакви податоци без ваша согласност.\nПолитиката за приватност на NewPipe детално објаснува кои податоци се испраќаат и чуваат кога испраќате извештај за паѓање.</string>
     <string name="read_privacy_policy">Прочитај ја политиката за приватност</string>
-    <string name="start_accept_privacy_policy">За да постапуваме соодветно со регулацијата за заштита на податоци (GDPR) на ЕУ, вараме да обрнете внимание на политиката за приватност на UMTTUBE. \nВе молиме прочитајте ја внимателно. Мора да ја прифатите за да ни го испратите извештајот за грешка во апликацијата.</string>
+    <string name="start_accept_privacy_policy">За да постапуваме соодветно со регулацијата за заштита на податоци (GDPR) на ЕУ, вараме да обрнете внимание на политиката за приватност на NewPipe. \nВе молиме прочитајте ја внимателно. Мора да ја прифатите за да ни го испратите извештајот за грешка во апликацијата.</string>
     <string name="accept">Прифати</string>
     <string name="decline">Отфрли</string>
     <string name="limit_data_usage_none_description">Без ограничување</string>
@@ -313,7 +313,7 @@
     <string name="settings_category_updates_title">Ажурирања</string>
     <string name="file_deleted">Дадотеката е избришана</string>
     <string name="app_update_notification_channel_name">Известување за ажурирање на апликацијата</string>
-    <string name="app_update_notification_channel_description">Известувања за нови верзии на UMTTUBE</string>
+    <string name="app_update_notification_channel_description">Известувања за нови верзии на umttube</string>
     <string name="download_to_sdcard_error_title">Надворешната меморија е недостапна</string>
     <string name="download_to_sdcard_error_message">Не може да се презема на надворешна SD картичка. Да се ресетира локацијата на папката за преземања?</string>
     <string name="subscribers_count_not_available">Бројот на претплатници не е достапен</string>
@@ -324,7 +324,7 @@
     <string name="list">Листа</string>
     <string name="grid">Решетка</string>
     <string name="auto">Автоматски</string>
-    <string name="app_update_available_notification_title">UMTTUBE ажурирање е достапно!</string>
+    <string name="app_update_available_notification_title">umttube ажурирање е достапно!</string>
     <string name="missions_header_finished">Завршени</string>
     <string name="missions_header_pending">Во исчекување</string>
     <string name="paused">Паузирано</string>
@@ -361,7 +361,7 @@
     <string name="missing_file">Дадотеката е преместена или избришана</string>
     <string name="overwrite_unrelated_warning">Ддотека со ова име веќе постои</string>
     <string name="overwrite_finished_warning">Преземената дадотека со ова име веќе постои</string>
-    <string name="error_postprocessing_stopped">UMTTUBE беше затворен додека го обработуваше фајлот</string>
+    <string name="error_postprocessing_stopped">umttube беше затворен додека го обработуваше фајлот</string>
     <string name="error_insufficient_storage_left">Не останува простор на уредот</string>
     <string name="error_timeout">Истечено време за поврзување</string>
     <string name="confirm_prompt">Сакате да ја исчистите историјата на преземања или да ги избришете сите преземени фајлови?</string>
@@ -415,7 +415,7 @@
     <string name="feed_create_new_group_button_title">Нова</string>
     <string name="feed_load_error_account_info">Неуспешно вчитување на новинска лента за „%s“.</string>
     <string name="feed_show_hide_streams">Прикажи / скриј стримови</string>
-    <string name="private_content">Оваа содржина е приватна, така што не може да биде емитувана или преземена од страна на UMTTUBE.</string>
+    <string name="private_content">Оваа содржина е приватна, така што не може да биде емитувана или преземена од страна на umttube.</string>
     <string name="featured">Истакнато</string>
     <string name="radio">Радио</string>
     <string name="auto_device_theme_title">Автоматски (тема на уредот)</string>
@@ -444,7 +444,7 @@
     <string name="notification_scale_to_square_image_title">Исечи ја сликичката на сооднос 1:1</string>
     <string name="saved_tabs_invalid_json">Зачуваните јазичиња не можеа да се прочитаат, па се користат стандардните</string>
     <string name="permission_display_over_apps">Дај дозвола за прикажување врз други апликации</string>
-    <string name="error_report_notification_title">UMTTUBE откри грешка, допрете за да ја пријавите</string>
+    <string name="error_report_notification_title">umttube откри грешка, допрете за да ја пријавите</string>
     <string name="drawer_header_description">Вклучување на услуги, тековно избрани:</string>
     <string name="recaptcha_solve">Решете</string>
     <string name="select_a_playlist">Изберете плејлиста</string>
@@ -488,9 +488,9 @@
     <string name="notification_colorize_title">Обој го известувањето</string>
     <string name="notification_action_repeat">Повтори</string>
     <string name="notification_action_shuffle">Измешај</string>
-    <string name="paid_content">Оваа содржина е достапна само за оние корисници кои платиле, така што не може да биде емитувана или преземена од страна на UMTTUBE.</string>
+    <string name="paid_content">Оваа содржина е достапна само за оние корисници кои платиле, така што не може да биде емитувана или преземена од страна на umttube.</string>
     <string name="georestricted_content">Оваа содржина не е достапна во Вашата држава.</string>
-    <string name="youtube_music_premium_content">Ова видео е достапно само за претплатници на YouTube Music Premium, така што не може да биде емитувано или преземено од страна на UMTTUBE.</string>
+    <string name="youtube_music_premium_content">Ова видео е достапно само за претплатници на YouTube Music Premium, така што не може да биде емитувано или преземено од страна на umttube.</string>
     <string name="metadata_thumbnails">Сликички</string>
     <string name="description_select_enable">Овозможи го селектирањето на текст во описот</string>
     <string name="account_terminated">Акаунтот е укинат</string>
@@ -533,7 +533,7 @@
     <string name="enqueued_next">Додадено следно во редослед</string>
     <string name="faq_title">Често поставувани прашања</string>
     <string name="faq">Види на веб-страницата</string>
-    <string name="content_not_supported">Оваа содржина сѐ не е поддржана од UMTTUBE.\n\nСе надеваме дека ќе биде поддржана во некоја идна верзија.</string>
+    <string name="content_not_supported">Оваа содржина сѐ не е поддржана од umttube.\n\nСе надеваме дека ќе биде поддржана во некоја идна верзија.</string>
     <string name="right_gesture_control_title">Гест од десната страна</string>
     <string name="settings_category_player_notification_title">Известување од плеерот</string>
     <string name="downloads_storage_ask_title">Прашај каде да се преземе</string>
@@ -574,7 +574,7 @@
     <string name="playlist_page_summary">Страница на плејлиста</string>
     <string name="channel_created_by">Создаден од %s</string>
     <string name="video_detail_by">Од %s</string>
-    <string name="soundcloud_go_plus_content">Ова е песна на SoundCloud Go+ (барем во Вашата држава), така што не може да биде емитувана или преземена од страна на UMTTUBE.</string>
+    <string name="soundcloud_go_plus_content">Ова е песна на SoundCloud Go+ (барем во Вашата држава), така што не може да биде емитувана или преземена од страна на umttube.</string>
     <string name="night_theme_summary">Изберете го Вашиот омилен ноќен режим — %s</string>
     <string name="select_night_theme_toast">Омилената ноќна тема можете да ја изберете подолу</string>
     <string name="metadata_tags">Ознаки</string>
@@ -676,13 +676,13 @@
     <string name="reset_all_settings">Со ресетирање на сите поставки ќе се отфрлат сите ваши претпочитани поставки и апликацијата ќе се рестартира.\n\nДали сте сигурни дека сакате да продолжите?</string>
     <string name="new_seek_duration_toast">Поради ограничувањата на ExoPlayer, времетраењето на премотувањето е поставено на %d секунди</string>
     <string name="feed_group_show_only_ungrouped_subscriptions">Прикажи ги само негрупираните претплати</string>
-    <string name="feed_load_error_terminated">Акаунтот на авторот е укинат.\nUMTTUBE нема да може да ги вчитува овие видеа во иднина.\nСакате ли да ја откажете претплатата на овој канал?</string>
+    <string name="feed_load_error_terminated">Акаунтот на авторот е укинат.\numttube нема да може да ги вчитува овие видеа во иднина.\nСакате ли да ја откажете претплатата на овој канал?</string>
     <string name="feed_update_threshold_summary">Време по последното ажурирање пред една претплата да се смета за застарена — %s</string>
     <string name="feed_use_dedicated_fetch_method_title">Преземај од посебна лента кога е достапна</string>
     <string name="feed_hide_streams_title">Прикажи ги следните стримови</string>
     <string name="detail_sub_channel_thumbnail_view_description">Сликичка на аватарот на каналот</string>
     <string name="metadata_privacy_internal">Внатрешно</string>
-    <string name="feed_use_dedicated_fetch_method_help_text">Сметате дека лентата со новости (новинската лента, анг. News Feed) се вчитува премногу бавно? Ако сметате така, можете да пробате да го вклучите режимот за брзо вчитување (може да го промените во поставките или со притискање на копчето подолу).\n \nUMTTUBE нуди два режима за вчитување на новинската лента:\n• Извлекување на целата страница на претплати, што е бавно но и целосно.\n• Користење на специјален клиент (анг. endpoint), овозможен од услугата, што е брзо, но обично е нецелосно.\n\nРазликата помеѓу двете е во тоа што брзиот режим најчесто дава нецелесни информации, како времетраењето и видот на видеото (не прави разлика помеѓу нормални видеа и преноси во живо) и можно е да врати помалку видеа.\n\nYouTube е пример за услуга која го овозможува овој брз режим со RSS новинската лента.\n\nНакратко, изборот се сведува на тоа што Вие претпочитате: брзина или точни информации.</string>
+    <string name="feed_use_dedicated_fetch_method_help_text">Сметате дека лентата со новости (новинската лента, анг. News Feed) се вчитува премногу бавно? Ако сметате така, можете да пробате да го вклучите режимот за брзо вчитување (може да го промените во поставките или со притискање на копчето подолу).\n \numttube нуди два режима за вчитување на новинската лента:\n• Извлекување на целата страница на претплати, што е бавно но и целосно.\n• Користење на специјален клиент (анг. endpoint), овозможен од услугата, што е брзо, но обично е нецелосно.\n\nРазликата помеѓу двете е во тоа што брзиот режим најчесто дава нецелесни информации, како времетраењето и видот на видеото (не прави разлика помеѓу нормални видеа и преноси во живо) и можно е да врати помалку видеа.\n\nYouTube е пример за услуга која го овозможува овој брз режим со RSS новинската лента.\n\nНакратко, изборот се сведува на тоа што Вие претпочитате: брзина или точни информации.</string>
     <string name="no_appropriate_file_manager_message_android_10">Не е пронајден соодветен менаџер за фајлови за ова дејствие.\nВе молиме инталирајте менаџер за фајлови компатибилен со Storage Access Framework</string>
     <string name="description_select_note">Режимот на селектирање е вклучен. Сега можете да селектирате текст во описот на видеото. Имајте предвид дека страницата може да трепка и линковите може да не можат да се кликнат, додека сте во режим на селектирање.</string>
     <string name="streams_not_yet_supported_removed">Стримовите кои сѐ уште не се поддржани од програмата за преземање не се прикажани</string>
@@ -694,7 +694,7 @@
     <string name="image_quality_summary">Изберете го квалитетот на сликите и дали воопшто да се вчитуваат слики, за да го намалите користењето на интернет и меморија. Промените го чистат кешот на сликите (анг. image cache), како и во меморијата, така и на дискот — %s</string>
     <string name="video_details_list_item">- %1$s: %2$s</string>
     <string name="none">Ништо</string>
-    <string name="import_settings_vulnerable_format">Поставките во извозот што се увезува користат ранлив формат што е застарен уште од NewPipe 0.27.0. Проверете дали извозот што се увезува е од доверлив извор и во иднина користете само извози од NewPipe 0.27.0 или понов. Поддршката за увоз на поставки во овој ранлив формат наскоро ќе биде целосно отстранета, и тогаш старите верзии на UMTTUBE повеќе нема да можат да увезуваат поставки од извози направени со нови верзии.</string>
+    <string name="import_settings_vulnerable_format">Поставките во извозот што се увезува користат ранлив формат што е застарен уште од NewPipe 0.27.0. Проверете дали извозот што се увезува е од доверлив извор и во иднина користете само извози од NewPipe 0.27.0 или понов. Поддршката за увоз на поставки во овој ранлив формат наскоро ќе биде целосно отстранета, и тогаш старите верзии на umttube повеќе нема да можат да увезуваат поставки од извози направени со нови верзии.</string>
     <string name="clear_queue_confirmation_title">Побарај потврда пред бришење на редоследот</string>
     <string name="left_gesture_control_title">Гест од левата страна</string>
     <string name="show_meta_info_summary">Исклучете за да ги скриете полињата со дополнителни информации за авторот на стримот, содржината на стримот или пребарувањето</string>
@@ -728,13 +728,13 @@
     <string name="youtube_restricted_mode_enabled_summary">YouTube нуди „Ограничен режим“ што ги крие содржините што можеби се за возрасни</string>
     <string name="clear_cookie_title">Избриши ги колачињата од reCAPTCHA</string>
     <string name="recaptcha_cookies_cleared">Колачињата од reCAPTCHA се избришани</string>
-    <string name="clear_cookie_summary">Избриши ги колачињата што UMTTUBE ги зачувува кога решавате reCAPTCHA</string>
+    <string name="clear_cookie_summary">Избриши ги колачињата што umttube ги зачувува кога решавате reCAPTCHA</string>
     <string name="show_memory_leaks">Прикажи протекување меморија</string>
     <string name="hash_channel_name">Известување за хеш на видео</string>
     <string name="hash_channel_description">Известувања за напредокот на пресметување хеш на видео</string>
     <string name="msg_calculating_hash">Се пресметува хеш</string>
     <string name="crash_the_app">Сруши ја апликацијата</string>
-    <string name="restricted_video_no_stream">Ова видео има возрасно ограничување. \nПоради новите правила на YouTube за видеа со возрасно ограничување, UMTTUBE не може да пристапи до ниеден негов видео стрим и затоа не може да го пушти.</string>
+    <string name="restricted_video_no_stream">Ова видео има возрасно ограничување. \nПоради новите правила на YouTube за видеа со возрасно ограничување, umttube не може да пристапи до ниеден негов видео стрим и затоа не може да го пушти.</string>
     <string name="disable_media_tunneling_title">Оневозможи тунелирање на медиуми</string>
     <string name="disable_media_tunneling_summary">Оневозможете го тунелирањето на медиуми ако при пуштање видео добивате црн екран или сецкање.</string>
     <string name="seekbar_preview_thumbnail_title">Преглед на сликички на лентата за премотување</string>
@@ -763,7 +763,7 @@
     <string name="any_network">Која било мрежа</string>
     <string name="percent">Процент</string>
     <string name="semitone">Полутон</string>
-    <string name="app_update_unavailable_toast">Ја користите најновата верзија на UMTTUBE</string>
+    <string name="app_update_unavailable_toast">Ја користите најновата верзија на umttube</string>
     <string name="app_update_available_notification_text">Допрете за да го преземете %s</string>
     <string name="unset_playlist_thumbnail">Отстрани ја трајната сликичка</string>
     <string name="card">Картичка</string>
@@ -775,7 +775,7 @@
     <string name="loading_metadata_title">Се вчитуваат метаподатоците…</string>
     <string name="settings_category_backup_restore_title">Резервна копија и враќање</string>
     <string name="check_for_updates">Провери за ажурирања</string>
-    <string name="auto_update_check_description">UMTTUBE може повремено автоматски да проверува за нови верзии и да ве извести кога ќе станат достапни.\nДали сакате да го овозможите ова?</string>
+    <string name="auto_update_check_description">umttube може повремено автоматски да проверува за нови верзии и да ве извести кога ќе станат достапни.\nДали сакате да го овозможите ова?</string>
     <string name="share_playlist_as_youtube_temporary_playlist">Сподели како привремена плејлиста на YouTube</string>
     <string name="tab_bookmarks_short">Плејлисти</string>
     <string name="select_a_feed_group">Изберете група на лента</string>
@@ -787,7 +787,7 @@
     <string name="migration_info_6_7_title">Страницата Топ 50 на SoundCloud е отстранета</string>
     <string name="migration_info_6_7_message">SoundCloud ги укина оригиналните листи Топ 50. Соодветното јазиче е отстрането од вашата главна страница.</string>
     <string name="migration_info_7_8_title">Збирните популарни на YouTube се отстранети</string>
-    <string name="migration_info_7_8_message">YouTube ја укина збирната страница со популарни содржини на 21 јули 2025. UMTTUBE ја замени стандардната страница со популарни со популарните преноси во живо.\n\nМожете да изберете и други страници со популарни во „Поставки &gt; Содржина &gt; Содржина на главната страница“.</string>
+    <string name="migration_info_7_8_message">YouTube ја укина збирната страница со популарни содржини на 21 јули 2025. umttube ја замени стандардната страница со популарни со популарните преноси во живо.\n\nМожете да изберете и други страници со популарни во „Поставки &gt; Содржина &gt; Содржина на главната страница“.</string>
     <string name="trending_gaming">Популарно во игри</string>
     <string name="trending_podcasts">Популарни подкасти</string>
     <string name="trending_movies">Популарни филмови и серии</string>
@@ -803,7 +803,7 @@
     <string name="youtube_player_http_403">При пуштањето, од серверот е добиена HTTP грешка 403, најверојатно поради блокирана IP адреса или проблеми со деобфускација на URL за стримот</string>
     <string name="sign_in_confirm_not_bot_error">%1$s одби да даде податоци и бара најава за да потврди дека барателот не е бот.\n\nМожно е %1$s привремено да ја блокирал вашата IP адреса. Можете да почекате малку или да се префрлите на друга IP адреса (на пример со вклучување или исклучување VPN, или со префрлање од Wi-Fi на мобилен интернет).\n\nЗа повеќе информации погледнете го <a href="%2$s">овој одговор од ЧПП</a>.</string>
     <string name="unsupported_content_in_country">Оваа содржина не е достапна за тековно избраната земја на содржина.\n\nПроменете го изборот во „Поставки &gt; Содржина &gt; Земја на прикажани видеа“.</string>
-    <string name="kao_dialog_warning">Google почна да спроведува ново барање за верификација на програмерите за Android, со кое UMTTUBE потешко се инсталира во Бразил, Индонезија, Сингапур и Тајланд, а глобалното воведување е планирано за 2027.\n\nАко барањата не се променат, наскоро UMTTUBE може да стане потежок или невозможен за инсталирање на сертифицирани уреди со Android.</string>
+    <string name="kao_dialog_warning">Google почна да спроведува ново барање за верификација на програмерите за Android, со кое umttube потешко се инсталира во Бразил, Индонезија, Сингапур и Тајланд, а глобалното воведување е планирано за 2027.\n\nАко барањата не се променат, наскоро umttube може да стане потежок или невозможен за инсталирање на сертифицирани уреди со Android.</string>
     <string name="kao_dialog_more_info">Детали</string>
     <string name="kao_solution">Решение</string>
     <plurals name="export_subscriptions">
@@ -823,8 +823,8 @@
     <string name="import_subscriptions_summary">Увезете претплати од претходен .json извоз</string>
     <string name="export_subscriptions_summary">Извезете ги вашите претплати во .json датотека</string>
     <string name="import_from_previous_export">Увези од претходен извоз</string>
-    <string name="api23_requirement_dialog_title">UMTTUBE престанува да го поддржува Android 5</string>
-    <string name="api23_requirement_dialog_message">За жал, UMTTUBE зависи од неколку библиотеки што престанаа да ги поддржуваат Android 5.0 и 5.1. Затоа следното издание на UMTTUBE ќе работи само на уреди со Android 6 или понов. Прочитајте повеќе во објавата на блогот.</string>
+    <string name="api23_requirement_dialog_title">umttube престанува да го поддржува Android 5</string>
+    <string name="api23_requirement_dialog_message">За жал, umttube зависи од неколку библиотеки што престанаа да ги поддржуваат Android 5.0 и 5.1. Затоа следното издание на umttube ќе работи само на уреди со Android 6 или понов. Прочитајте повеќе во објавата на блогот.</string>
     <string name="api23_requirement_dialog_blogpost">Објава на блогот</string>
     <string name="channel_tab_podcasts">Подкасти</string>
     <string name="channel_tab_courses">Курсеви</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="navigate_back">Înapoi</string>
-    <string name="title_activity_about">Despre UMTTUBE</string>
+    <string name="title_activity_about">Despre umttube</string>
     <string name="title_licenses">Licențe terță-parte</string>
     <string name="license">De %1$s sub %2$s</string>
     <string name="tab_about">Despre și întrebări frecvente</string>
@@ -11,15 +11,15 @@
     <string name="contribution_encouragement">Indiferent dacă ai idei legate de traduceri, modificări de design, curățarea codului sau modificări majore ale codului — ajutorul tău este întotdeauna binevenit. Cu cât se face mai mult, cu atât rezultatul este mai bun!</string>
     <string name="view_on_github">Vezi pe GitHub</string>
     <string name="donation_title">Donează</string>
-    <string name="donation_encouragement">UMTTUBE este dezvoltat de voluntari care își petrec timpul liber pentru a îți oferi cea mai bună experiență de utilizare. Contribuie și tu pentru a ajuta dezvoltatorii să facă UMTTUBE și mai bun, în timp ce aceștia se bucură de o ceașcă de cafea.</string>
+    <string name="donation_encouragement">NewPipe este dezvoltat de voluntari care își petrec timpul liber pentru a îți oferi cea mai bună experiență de utilizare. Contribuie și tu pentru a ajuta dezvoltatorii să facă NewPipe și mai bun, în timp ce aceștia se bucură de o ceașcă de cafea.</string>
     <string name="give_back">Oferă Înapoi</string>
     <string name="website_title">Site Web</string>
-    <string name="website_encouragement">Vizitează site-ul UMTTUBE pentru mai multe informații si noutăți.</string>
-    <string name="privacy_policy_title">Politica de Confidențialitate UMTTUBE</string>
-    <string name="privacy_policy_encouragement">Proiectul UMTTUBE acordă o importanță deosebită confidențialității datelor tale. Prin urmare, aplicația nu colectează nicio informație fără consimțământul tău.\nPolitica de confidențialitate a UMTTUBE explică în detaliu ce date sunt transmise și stocate atunci când trimiți un raport de eroare.</string>
+    <string name="website_encouragement">Vizitează site-ul umttube pentru mai multe informații si noutăți.</string>
+    <string name="privacy_policy_title">Politica de Confidențialitate NewPipe</string>
+    <string name="privacy_policy_encouragement">Proiectul NewPipe acordă o importanță deosebită confidențialității datelor tale. Prin urmare, aplicația nu colectează nicio informație fără consimțământul tău.\nPolitica de confidențialitate a NewPipe explică în detaliu ce date sunt transmise și stocate atunci când trimiți un raport de eroare.</string>
     <string name="read_privacy_policy">Citește politica de confidențialitate</string>
-    <string name="app_license_title">Licența UMTTUBE</string>
-    <string name="app_license">UMTTUBE este un software liber de tip copyleft: Îl poți utiliza, studia, distribui și îmbunătăți după bunul plac. Mai precis, îl poți redistribui și/sau modifica în conformitate cu termenii GNU General Public License, așa cum a fost publicat de Free Software Foundation, fie versiunea 3 a licenței, fie (la alegerea ta) orice versiune ulterioară.</string>
+    <string name="app_license_title">Licența umttube</string>
+    <string name="app_license">umttube este un software liber de tip copyleft: Îl poți utiliza, studia, distribui și îmbunătăți după bunul plac. Mai precis, îl poți redistribui și/sau modifica în conformitate cu termenii GNU General Public License, așa cum a fost publicat de Free Software Foundation, fie versiunea 3 a licenței, fie (la alegerea ta) orice versiune ulterioară.</string>
     <string name="read_full_license">Citește licența</string>
     <string name="faq_title">Întrebări frecvente</string>
     <string name="faq_description">Dacă ai probleme utilizând aplicația, fii sigur că poți verifica aceste răspunsuri pentru întrebările comune!</string>
@@ -209,7 +209,7 @@
     <string name="delete_search_history_alert">Ștergeți întregul istoric de căutare?</string>
     <string name="search_history_deleted">Istoricul căutărilor a fost șters</string>
     <string name="clear_cookie_title">Curăță cookie-urile reCAPTCHA</string>
-    <string name="clear_cookie_summary">Curăță cookie-urile pe care UMTTUBE le stochează când rezolvați un reCAPTCHA</string>
+    <string name="clear_cookie_summary">Curăță cookie-urile pe care umttube le stochează când rezolvați un reCAPTCHA</string>
     <string name="recaptcha_cookies_cleared">Cookie-urile reCAPTCHA au fost curățate</string>
     <string name="enable_leak_canary_summary">Monitorizarea scurgerilor de memorie poate determina aplicația să nu mai răspundă când se descarcă memoria dinamică</string>
     <string name="enable_disposed_exceptions_summary">Forțează raportarea excepțiilor Rx care nu pot fi livrate, în afara ciclului de viață al fragmentului sau al activității, după eliminarea acestora</string>
@@ -314,7 +314,7 @@
     <string name="export_complete_toast">Exportat</string>
     <string name="no_valid_zip_file">Niciun fișier ZIP valid</string>
     <string name="could_not_import_all_files">Avertisment: Nu s-au putut importa toate fișierele.</string>
-    <string name="import_settings_vulnerable_format">Setările din fișierul de export importat utilizează un format vulnerabil, care a fost scos din uz începând cu versiunea NewPipe 0.27.0. Asigurați-vă că fișierul de export importat provine dintr-o sursă de încredere și, pe viitor, preferați să utilizați numai fișiere de export obținute din NewPipe 0.27.0 sau versiuni mai recente. Suportul pentru importul setărilor în acest format vulnerabil va fi eliminat complet în curând, iar atunci versiunile vechi ale UMTTUBE nu vor mai putea importa setările din fișierele de export ale versiunilor noi.</string>
+    <string name="import_settings_vulnerable_format">Setările din fișierul de export importat utilizează un format vulnerabil, care a fost scos din uz începând cu versiunea NewPipe 0.27.0. Asigurați-vă că fișierul de export importat provine dintr-o sursă de încredere și, pe viitor, preferați să utilizați numai fișiere de export obținute din NewPipe 0.27.0 sau versiuni mai recente. Suportul pentru importul setărilor în acest format vulnerabil va fi eliminat complet în curând, iar atunci versiunile vechi ale umttube nu vor mai putea importa setările din fișierele de export ale versiunilor noi.</string>
     <string name="show_crash_the_player_title">Afișează Blochează playerul</string>
     <string name="show_crash_the_player_summary">Afișează o opțiune de blocare când folosești playerul</string>
     <string name="crash_the_app">Blochează aplicația</string>

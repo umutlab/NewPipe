@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="navigate_back">Geri</string>
-    <string name="title_activity_about">UMTTUBE Haqqında</string>
+    <string name="title_activity_about">umttube Haqqında</string>
     <string name="title_licenses">Üçüncü tərəf Lisenziyaları</string>
     <string name="license">%1$s tərəfindən %2$s altında</string>
     <string name="tab_about">Haqqında &amp; FAQ</string>
@@ -11,21 +11,21 @@
     <string name="contribution_encouragement">Fikirlərinizin olub-olmaması; tərcümə, dizayn dəyişiklikləri, kod təmizlənməsi və ya ciddi kod dəyişiklikləri - kömək həmişə xoşdur. Nə qədər çox edilsə, bir o qədər yaxşı olar!</string>
     <string name="view_on_github">GitHub-da Bax</string>
     <string name="donation_title">İanə et</string>
-    <string name="donation_encouragement">UMTTUBE, sizə ən yaxşı istifadəçi təcrübəsini göstərmək üçün boş vaxtını sərf edən könüllülər tərəfindən hazırlanmışdır. Tərtibatçıların bir fincan qəhvə ilə ləzzət alarkən UMTTUBE-ı daha da yaxşılaşdırmasına ianə etməklə kömək edin.</string>
+    <string name="donation_encouragement">NewPipe, sizə ən yaxşı istifadəçi təcrübəsini göstərmək üçün boş vaxtını sərf edən könüllülər tərəfindən hazırlanmışdır. Tərtibatçıların bir fincan qəhvə ilə ləzzət alarkən NewPipe-ı daha da yaxşılaşdırmasına ianə etməklə kömək edin.</string>
     <string name="give_back">İanə et</string>
     <string name="website_title">Veb sayt</string>
-    <string name="website_encouragement">Əlavə məlumat və xəbərlər üçün UMTTUBE Veb saytını ziyarət et.</string>
-    <string name="privacy_policy_title">UMTTUBE-ın Məxfilik Siyasəti</string>
+    <string name="website_encouragement">Əlavə məlumat və xəbərlər üçün umttube Veb saytını ziyarət et.</string>
+    <string name="privacy_policy_title">NewPipe-ın Məxfilik Siyasəti</string>
     <string name="read_privacy_policy">Məxfilik siyasətini oxu</string>
-    <string name="app_license_title">UMTTUBE-ın Lisenziyası</string>
+    <string name="app_license_title">umttube-ın Lisenziyası</string>
     <string name="read_full_license">Lisenziyanı oxu</string>
     <string name="faq_title">Tez-tez soruşulan suallar</string>
     <string name="faq">Veb saytda bax</string>
     <string name="open_in_browser">Brauzerdə aç</string>
     <string name="done">Bitdi</string>
     <string name="not_available">Əlçatan deyil</string>
-    <string name="privacy_policy_encouragement">UMTTUBE layihəsi məxfiliyinizə çox ciddi yanaşır. Nəticə etibarı ilə, tətbiq sizin razılığınız olmadan heç bir məlumat toplamır. \nUMTTUBE məxfilik siyasəti xəta məlumatı göndərdiyiniz zaman hansı məlumatların göndərildiyini və saxlanıldığını ətraflı izah edir.</string>
-    <string name="app_license">UMTTUBE müəllif hüquqlu sərbəst tətbiqdir: Siz onu istədiyiniz zaman istifadə edə, öyrənə, paylaşa və təkmilləşdirə bilərsiniz. Xüsusilə, siz Lisenziyanın 3-cü versiyası və ya (seçiminizə görə) hər hansı sonrakı versiyada Azad Proqram Təminatı Fondu tərəfindən dərc edilən GNU Ümumi İctimai Lisenziya şərtlərinə uyğun olaraq onu yenidən paylaya və/yaxud dəyişdirə bilərsiniz.</string>
+    <string name="privacy_policy_encouragement">NewPipe layihəsi məxfiliyinizə çox ciddi yanaşır. Nəticə etibarı ilə, tətbiq sizin razılığınız olmadan heç bir məlumat toplamır. \nNewPipe məxfilik siyasəti xəta məlumatı göndərdiyiniz zaman hansı məlumatların göndərildiyini və saxlanıldığını ətraflı izah edir.</string>
+    <string name="app_license">umttube müəllif hüquqlu sərbəst tətbiqdir: Siz onu istədiyiniz zaman istifadə edə, öyrənə, paylaşa və təkmilləşdirə bilərsiniz. Xüsusilə, siz Lisenziyanın 3-cü versiyası və ya (seçiminizə görə) hər hansı sonrakı versiyada Azad Proqram Təminatı Fondu tərəfindən dərc edilən GNU Ümumi İctimai Lisenziya şərtlərinə uyğun olaraq onu yenidən paylaya və/yaxud dəyişdirə bilərsiniz.</string>
     <string name="faq_description">Tətbiqi istifadə etməkdə çətinlik çəkirsinizsə, ümumi suallara bu cavabları yoxladığınıza əmin olun!</string>
     <string name="settings">Tənzimləmələr</string>
     <string name="search">Axtarış</string>
@@ -217,7 +217,7 @@
     <string name="delete_search_history_alert">Bütün axtarış tarixçəsi silinsin?</string>
     <string name="search_history_deleted">Axtarış tarixçəsi silindi</string>
     <string name="clear_cookie_title">reCAPTCHA bazalarını təmizlə</string>
-    <string name="clear_cookie_summary">reCAPTCHA həll edərkən UMTTUBE saxladığı bazaları sil</string>
+    <string name="clear_cookie_summary">reCAPTCHA həll edərkən umttube saxladığı bazaları sil</string>
     <string name="recaptcha_cookies_cleared">reCAPTCHA bazaları təmizləndi</string>
     <string name="app_language_title">Tətbiq dili</string>
     <string name="systems_language">Sistem standartı</string>
@@ -310,7 +310,7 @@
     <string name="reset_all_settings">Bütün tənzimləmələri sıfırlama üstünlük verdiyiniz seçimlərin hamısın ləğv edəcək və tətbiq yenidən açılacaq. \n \nDavam etmək istədiyinizə əminsiniz?</string>
     <string name="import_network_expensive_warning">Unutmayın ki, bu əməliyyat şəbəkəyə ağır yük ola bilər. \n \nDavam etmək istəyirsiniz?</string>
     <string name="import_settings">Tənzimləmələri də idxal etmək istəyirsiniz?</string>
-    <string name="import_settings_vulnerable_format">İdxal edilən ixracdakı tənzimləmələr NewPipe 0.27.0-dan bəri köhnəlmiş zəif formatı işlədir. İdxal edilən ixracın etibarlı mənbədən olduğuna əmin olun və gələcəkdə yalnız NewPipe 0.27.0 və ya daha yeni versiyadan əldə edilmiş ixracları istifadə etməyə üstünlük verin. Bu zəif formatda tənzimləmələrin idxalına dəstək tezliklə tamamilə silinəcək və sonra UMTTUBE-in köhnə versiyaları daha yeni versiyalardan ixrac tənzimləmələrin idxal edə bilməyəcək.</string>
+    <string name="import_settings_vulnerable_format">İdxal edilən ixracdakı tənzimləmələr NewPipe 0.27.0-dan bəri köhnəlmiş zəif formatı işlədir. İdxal edilən ixracın etibarlı mənbədən olduğuna əmin olun və gələcəkdə yalnız NewPipe 0.27.0 və ya daha yeni versiyadan əldə edilmiş ixracları istifadə etməyə üstünlük verin. Bu zəif formatda tənzimləmələrin idxalına dəstək tezliklə tamamilə silinəcək və sonra umttube-in köhnə versiyaları daha yeni versiyalardan ixrac tənzimləmələrin idxal edə bilməyəcək.</string>
     <string name="export_complete_toast">İxrac edildi</string>
     <string name="no_valid_zip_file">Etibarlı ZIP faylı yoxdur</string>
     <string name="could_not_import_all_files">Xəbərdarlıq: Bütün faylları idxal etmək mümkün olmadı.</string>

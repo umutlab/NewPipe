@@ -72,7 +72,7 @@
     <string name="msg_name">Numele fișierului</string>
     <string name="msg_threads">Fire</string>
     <string name="msg_error">Eroare</string>
-    <string name="msg_running">UMTTUBE descarcă</string>
+    <string name="msg_running">umttube descarcă</string>
     <string name="msg_running_detail">Atingeți pentru detalii</string>
     <string name="msg_wait">Vă rugăm așteptați…</string>
     <string name="msg_copied">Copiat în clipboard</string>
@@ -117,8 +117,8 @@
     <string name="settings_category_player_behavior_title">Comportament</string>
     <string name="settings_category_history_title">Istoric și cache</string>
     <string name="undo">Anulare</string>
-    <string name="notification_channel_name">Notificare UMTTUBE</string>
-    <string name="notification_channel_description">Notificări pentru playerul UMTTUBE</string>
+    <string name="notification_channel_name">Notificare umttube</string>
+    <string name="notification_channel_description">Notificări pentru playerul umttube</string>
     <string name="search_no_results">Fără rezultate</string>
     <string name="empty_list_subtitle">Nimic aici în afară de sunetul greierilor</string>
     <string name="no_subscribers">Fără abonați</string>
@@ -145,14 +145,14 @@
     <string name="settings_file_replacement_character_title">Caracter de înlocuire</string>
     <string name="charset_letters_and_digits">Litere și cifre</string>
     <string name="charset_most_special_characters">Cele mai multe caractere speciale</string>
-    <string name="title_activity_about">Despre UMTTUBE</string>
+    <string name="title_activity_about">Despre umttube</string>
     <string name="title_licenses">Licențe terță-parte</string>
     <string name="copyright" formatted="true">© %1$s de %2$s sub %3$s</string>
     <string name="tab_about">Despre și întrebări frecvente</string>
     <string name="tab_licenses">Licențe</string>
     <string name="app_description">Streaming liber și ușor pe Android.</string>
     <string name="view_on_github">Vezi pe GitHub</string>
-    <string name="app_license_title">Licența UMTTUBE</string>
+    <string name="app_license_title">Licența umttube</string>
     <string name="contribution_encouragement">Indiferent dacă ai idei legate de traduceri, modificări de design, curățarea codului sau modificări majore ale codului — ajutorul tău este întotdeauna binevenit. Cu cât se face mai mult, cu atât rezultatul este mai bun!</string>
     <string name="read_full_license">Citește licența</string>
     <string name="contribution_title">Contribuie</string>
@@ -209,10 +209,10 @@
     <string name="invalid_file">Fișierul nu există sau lipsește permisiunea de a citi sau scrie în el</string>
     <string name="file_name_empty_error">Numele fișierului nu poate fi gol</string>
     <string name="error_occurred_detail">A survenit o eroare: %1$s</string>
-    <string name="donation_encouragement">UMTTUBE este dezvoltat de voluntari care își petrec timpul liber pentru a îți oferi cea mai bună experiență de utilizare. Contribuie și tu pentru a ajuta dezvoltatorii să facă UMTTUBE și mai bun, în timp ce aceștia se bucură de o ceașcă de cafea.</string>
+    <string name="donation_encouragement">NewPipe este dezvoltat de voluntari care își petrec timpul liber pentru a îți oferi cea mai bună experiență de utilizare. Contribuie și tu pentru a ajuta dezvoltatorii să facă NewPipe și mai bun, în timp ce aceștia se bucură de o ceașcă de cafea.</string>
     <string name="give_back">Oferă Înapoi</string>
     <string name="website_title">Site Web</string>
-    <string name="website_encouragement">Vizitează site-ul UMTTUBE pentru mai multe informații si noutăți.</string>
+    <string name="website_encouragement">Vizitează site-ul umttube pentru mai multe informații si noutăți.</string>
     <string name="title_last_played">Ultimele vizionări</string>
     <string name="title_most_played">Cele mai multe vizionări</string>
     <string name="export_complete_toast">Exportat</string>
@@ -274,7 +274,7 @@
     <string name="events">Evenimente</string>
     <string name="file_deleted">Fișier șters</string>
     <string name="app_update_notification_channel_name">Notificare de actualizare a aplicației</string>
-    <string name="app_update_notification_channel_description">Notificări pentru noi versiuni UMTTUBE</string>
+    <string name="app_update_notification_channel_description">Notificări pentru noi versiuni umttube</string>
     <string name="watch_history_deleted">Istoricul vizionărilor a fost șters</string>
     <string name="clear_search_history_title">Elimină istoricul de căutări</string>
     <string name="clear_search_history_summary">Șterge istoricul cuvintelor cheie pentru căutare</string>
@@ -294,9 +294,9 @@
     <string name="resize_zoom">Mărire</string>
     <string name="caption_setting_title">Subtitrări</string>
     <string name="caption_setting_description">Modifică dimensiunea textului și stilul fundalului subtitrărilor din player. Necesită repornirea aplicației pentru a funcționa</string>
-    <string name="app_license">UMTTUBE este un software liber de tip copyleft: Îl poți utiliza, studia, distribui și îmbunătăți după bunul plac. Mai precis, îl poți redistribui și/sau modifica în conformitate cu termenii GNU General Public License, așa cum a fost publicat de Free Software Foundation, fie versiunea 3 a licenței, fie (la alegerea ta) orice versiune ulterioară.</string>
-    <string name="privacy_policy_title">Politica de Confidențialitate UMTTUBE</string>
-    <string name="privacy_policy_encouragement">Proiectul UMTTUBE acordă o importanță deosebită confidențialității datelor tale. Prin urmare, aplicația nu colectează nicio informație fără consimțământul tău.\nPolitica de confidențialitate a UMTTUBE explică în detaliu ce date sunt transmise și stocate atunci când trimiți un raport de eroare.</string>
+    <string name="app_license">umttube este un software liber de tip copyleft: Îl poți utiliza, studia, distribui și îmbunătăți după bunul plac. Mai precis, îl poți redistribui și/sau modifica în conformitate cu termenii GNU General Public License, așa cum a fost publicat de Free Software Foundation, fie versiunea 3 a licenței, fie (la alegerea ta) orice versiune ulterioară.</string>
+    <string name="privacy_policy_title">Politica de Confidențialitate NewPipe</string>
+    <string name="privacy_policy_encouragement">Proiectul NewPipe acordă o importanță deosebită confidențialității datelor tale. Prin urmare, aplicația nu colectează nicio informație fără consimțământul tău.\nPolitica de confidențialitate a NewPipe explică în detaliu ce date sunt transmise și stocate atunci când trimiți un raport de eroare.</string>
     <string name="read_privacy_policy">Citește politica de confidențialitate</string>
     <string name="saved_tabs_invalid_json">Nu s-au putut citi filele salvate, așa că se folosesc cele implicite</string>
     <string name="restore_defaults">Restabilește valorile implicite</string>
@@ -335,7 +335,7 @@
     <string name="done">Gata</string>
     <string name="subtitle_activity_recaptcha">Apăsați „Gata” după ce ați rezolvat problema</string>
     <string name="error_report_open_issue_button_text">Raportați pe GitHub</string>
-    <string name="clear_cookie_summary">Curăță cookie-urile pe care UMTTUBE le stochează când rezolvați un reCAPTCHA</string>
+    <string name="clear_cookie_summary">Curăță cookie-urile pe care umttube le stochează când rezolvați un reCAPTCHA</string>
     <string name="recaptcha_cookies_cleared">Cookie-urile reCAPTCHA au fost curățate</string>
     <string name="clear_cookie_title">Curăță cookie-urile reCAPTCHA</string>
     <string name="hash_channel_description">Notificări pentru progresul hashing-ului video</string>
@@ -374,8 +374,8 @@
     <string name="video_detail_by">De %s</string>
     <string name="channel_created_by">Creat de %s</string>
     <string name="detail_sub_channel_thumbnail_view_description">Miniatura de avatar a canalului</string>
-    <string name="content_not_supported">Acest conținut nu este încă acceptat de UMTTUBE. \n \nSperăm că va fi acceptat într-o versiune viitoare.</string>
-    <string name="feed_use_dedicated_fetch_method_help_text">Credeți că încărcarea fluxului este prea lentă? Dacă da, încercați să activați încărcarea rapidă (puteți schimba acest lucru în setări sau apăsând butonul de mai jos). \n \nUMTTUBE oferă două strategii de încărcare a fluxului: \n• Preluarea întregului canal de abonament, care este lent, dar complet. \n• Utilizarea unui punct final de serviciu dedicat, care este rapid, dar de obicei nu este complet. \n \nDiferența dintre cele două este că în cazul celei rapide lipsesc de obicei unele informații, cum ar fi durata sau tipul articolului (nu poate face distincția între videoclipurile live și cele normale) și poate returna mai puține articole. \n \nYouTube este un exemplu de serviciu care oferă această metodă rapidă prin intermediul fluxului său RSS. \n \nAșadar, alegerea se reduce la ceea ce preferați: rapiditate sau informații precise.</string>
+    <string name="content_not_supported">Acest conținut nu este încă acceptat de umttube. \n \nSperăm că va fi acceptat într-o versiune viitoare.</string>
+    <string name="feed_use_dedicated_fetch_method_help_text">Credeți că încărcarea fluxului este prea lentă? Dacă da, încercați să activați încărcarea rapidă (puteți schimba acest lucru în setări sau apăsând butonul de mai jos). \n \numttube oferă două strategii de încărcare a fluxului: \n• Preluarea întregului canal de abonament, care este lent, dar complet. \n• Utilizarea unui punct final de serviciu dedicat, care este rapid, dar de obicei nu este complet. \n \nDiferența dintre cele două este că în cazul celei rapide lipsesc de obicei unele informații, cum ar fi durata sau tipul articolului (nu poate face distincția între videoclipurile live și cele normale) și poate returna mai puține articole. \n \nYouTube este un exemplu de serviciu care oferă această metodă rapidă prin intermediul fluxului său RSS. \n \nAșadar, alegerea se reduce la ceea ce preferați: rapiditate sau informații precise.</string>
     <string name="feed_use_dedicated_fetch_method_disable_button">Dezactivați modul rapid</string>
     <string name="feed_use_dedicated_fetch_method_enable_button">Activați modul rapid</string>
     <string name="feed_use_dedicated_fetch_method_summary">Disponibil în unele servicii, este de obicei mult mai rapid, dar poate returna un număr limitat de elemente și adesea informații incomplete (de exemplu, fără durată, tipul elementului, starea transmisiunii în direct)</string>
@@ -455,7 +455,7 @@
     <string name="error_timeout">Conexiunea a expirat</string>
     <string name="error_progress_lost">Progres pierdut, deoarece fișierul a fost șters</string>
     <string name="error_insufficient_storage_left">Nu a mai rămas spațiu pe dispozitiv</string>
-    <string name="error_postprocessing_stopped">UMTTUBE a fost închis în timp ce lucra la fișier</string>
+    <string name="error_postprocessing_stopped">umttube a fost închis în timp ce lucra la fișier</string>
     <string name="error_postprocessing_failed">Post-procesarea a eșuat</string>
     <string name="error_http_not_found">Nu a fost găsit</string>
     <string name="error_http_unsupported_range">Serverul nu acceptă descărcări cu mai multe fire, încercați din nou cu @string/msg_threads = 1</string>
@@ -482,7 +482,7 @@
     <string name="paused">Întrerupt</string>
     <string name="missions_header_pending">În așteptare</string>
     <string name="missions_header_finished">Finalizat</string>
-    <string name="app_update_available_notification_title">Actualizare UMTTUBE disponibilă!</string>
+    <string name="app_update_available_notification_title">Actualizare umttube disponibilă!</string>
     <string name="auto">Automat</string>
     <string name="grid">Grilă</string>
     <string name="list">Listă</string>
@@ -498,7 +498,7 @@
     <string name="updates_setting_description">Afișează o notificare pentru a solicita actualizarea aplicației când o versiune nouă este disponibilă</string>
     <string name="updates_setting_title">Actualizări</string>
     <string name="limit_data_usage_none_description">Fără limită</string>
-    <string name="start_accept_privacy_policy">Pentru a respecta Regulamentul general european privind protecția datelor (GDPR), vă atragem atenția asupra politicii de confidențialitate a UMTTUBE. Vă rugăm să o citiți cu atenție. \nTrebuie să o acceptați pentru a ne trimite raportul de eroare.</string>
+    <string name="start_accept_privacy_policy">Pentru a respecta Regulamentul general european privind protecția datelor (GDPR), vă atragem atenția asupra politicii de confidențialitate a NewPipe. Vă rugăm să o citiți cu atenție. \nTrebuie să o acceptați pentru a ne trimite raportul de eroare.</string>
     <string name="playback_reset">Resetare</string>
     <string name="playback_step">Etapă</string>
     <string name="skip_silence_checkbox">Înaintare rapidă în timpul tăcerii</string>
@@ -554,15 +554,15 @@
     <string name="recaptcha_solve">Rezolvați</string>
     <string name="featured">Evidențiate</string>
     <string name="select_night_theme_toast">Poți selecta tema ta de noapte preferată mai jos</string>
-    <string name="restricted_video_no_stream">Acest videoclip este restricționat în funcție de vârstă. \nDin cauza noilor politici YouTube privind videoclipurile cu restricții de vârstă, UMTTUBE nu poate accesa niciunul dintre fluxurile sale video și, prin urmare, nu îl poate reda.</string>
+    <string name="restricted_video_no_stream">Acest videoclip este restricționat în funcție de vârstă. \nDin cauza noilor politici YouTube privind videoclipurile cu restricții de vârstă, umttube nu poate accesa niciunul dintre fluxurile sale video și, prin urmare, nu îl poate reda.</string>
     <string name="download_has_started">Descărcarea a început</string>
     <string name="night_theme_summary">Selectați tema de noapte preferată — %s</string>
     <string name="auto_device_theme_title">Automată (tema dispozitivului)</string>
     <string name="radio">Radio</string>
-    <string name="paid_content">Acest conținut este disponibil doar pentru utilizatorii care au plătit, ca atare nu poate fi difuzat sau descărcat de UMTTUBE.</string>
-    <string name="youtube_music_premium_content">Acest videoclip este disponibil doar pentru membrii YouTube Music Premium, ca atare nu poate fi difuzat sau descărcat de UMTTUBE.</string>
-    <string name="private_content">Acest conținut este privat, ca atare nu poate fi difuzat sau descărcat de UMTTUBE.</string>
-    <string name="soundcloud_go_plus_content">Aceasta este o piesă SoundCloud Go+, cel puțin în țara dvs., deci nu poate fi difuzată sau descărcată de UMTTUBE.</string>
+    <string name="paid_content">Acest conținut este disponibil doar pentru utilizatorii care au plătit, ca atare nu poate fi difuzat sau descărcat de umttube.</string>
+    <string name="youtube_music_premium_content">Acest videoclip este disponibil doar pentru membrii YouTube Music Premium, ca atare nu poate fi difuzat sau descărcat de umttube.</string>
+    <string name="private_content">Acest conținut este privat, ca atare nu poate fi difuzat sau descărcat de umttube.</string>
+    <string name="soundcloud_go_plus_content">Aceasta este o piesă SoundCloud Go+, cel puțin în țara dvs., deci nu poate fi difuzată sau descărcată de umttube.</string>
     <string name="georestricted_content">Acest conținut nu este disponibil în țara dumneavoastră.</string>
     <string name="show_channel_details">Afișați detaliile canalului</string>
     <string name="night_theme_title">Temă de noapte</string>
@@ -591,7 +591,7 @@
     <string name="description_select_note">Acum puteți selecta text în interiorul descrierii. Rețineți că este posibil ca pagina să pâlpâie, iar linkurile să nu poată fi accesate în modul de selecție.</string>
     <string name="account_terminated">Contul a fost închis</string>
     <string name="feed_load_error_fast_unknown">Modul rapid nu furnizează mai multe informații în acest sens.</string>
-    <string name="feed_load_error_terminated">Contul autorului a fost închis. \nUMTTUBE nu va mai putea încărca acest flux în viitor. \nDoriți să vă dezabonați de la acest canal?</string>
+    <string name="feed_load_error_terminated">Contul autorului a fost închis. \numttube nu va mai putea încărca acest flux în viitor. \nDoriți să vă dezabonați de la acest canal?</string>
     <string name="feed_load_error_account_info">Nu s-a putut încărca fluxul pentru „%s”.</string>
     <string name="feed_load_error">Eroare la încărcarea fluxului</string>
     <string name="downloads_storage_use_saf_summary_api_29">Începând cu Android 10, doar „Framework-ul pentru Acces la Stocare” este acceptat</string>
@@ -626,7 +626,7 @@
     <string name="error_report_channel_name">Notificare cu raport de eroare</string>
     <string name="show_crash_the_player_summary">Afișează o opțiune de blocare când folosești playerul</string>
     <string name="error_report_notification_toast">A apărut o eroare, consultați notificarea</string>
-    <string name="error_report_notification_title">UMTTUBE a întămpinat o eroare, apăsați ca să raportați</string>
+    <string name="error_report_notification_title">umttube a întămpinat o eroare, apăsați ca să raportați</string>
     <string name="checking_updates_toast">Se caută actualizări…</string>
     <string name="error_report_channel_description">Notificări pentru a raporta erori</string>
     <string name="create_error_notification">Creează o notificare de eroare</string>
@@ -677,7 +677,7 @@
     <string name="sort">Sortare</string>
     <string name="fast_mode">Modul rapid</string>
     <string name="import_subscriptions_hint">Importați sau exportați abonamente din meniul cu 3 puncte</string>
-    <string name="app_update_unavailable_toast">Folosiți cea mai recentă versiune UMTTUBE</string>
+    <string name="app_update_unavailable_toast">Folosiți cea mai recentă versiune umttube</string>
     <string name="app_update_available_notification_text">Atingeți pentru a descărca %s</string>
     <string name="night_theme_available">Această opțiune este disponibilă numai dacă %s este selectată ca temă</string>
     <string name="card">Cartelă</string>
@@ -779,13 +779,13 @@
     <string name="channel_tab_tracks">Piese</string>
     <string name="error_insufficient_storage">Nu este suficient spațiu liber pe dispozitiv</string>
     <string name="settings_category_backup_restore_title">Copiere de rezervă și restaurare</string>
-    <string name="auto_update_check_description">UMTTUBE poate verifica automat din când în când dacă există versiuni noi și vă poate anunța când acestea sunt disponibile.\nDoriți să activați această opțiune?</string>
+    <string name="auto_update_check_description">umttube poate verifica automat din când în când dacă există versiuni noi și vă poate anunța când acestea sunt disponibile.\nDoriți să activați această opțiune?</string>
     <string name="reset_settings_summary">Resetează toate setările la valorile implicite</string>
     <string name="yes">Da</string>
     <string name="no">Nu</string>
     <string name="reset_settings_title">Resetare setări</string>
     <string name="reset_all_settings">Resetarea tuturor setărilor va elimina toate setările dvs. preferate și va reporni aplicația.\n\nSigur doriți să continuați?</string>
-    <string name="import_settings_vulnerable_format">Setările din fișierul de export importat utilizează un format vulnerabil, care a fost scos din uz începând cu versiunea NewPipe 0.27.0. Asigurați-vă că fișierul de export importat provine dintr-o sursă de încredere și, pe viitor, preferați să utilizați numai fișiere de export obținute din NewPipe 0.27.0 sau versiuni mai recente. Suportul pentru importul setărilor în acest format vulnerabil va fi eliminat complet în curând, iar atunci versiunile vechi ale UMTTUBE nu vor mai putea importa setările din fișierele de export ale versiunilor noi.</string>
+    <string name="import_settings_vulnerable_format">Setările din fișierul de export importat utilizează un format vulnerabil, care a fost scos din uz începând cu versiunea NewPipe 0.27.0. Asigurați-vă că fișierul de export importat provine dintr-o sursă de încredere și, pe viitor, preferați să utilizați numai fișiere de export obținute din NewPipe 0.27.0 sau versiuni mai recente. Suportul pentru importul setărilor în acest format vulnerabil va fi eliminat complet în curând, iar atunci versiunile vechi ale umttube nu vor mai putea importa setările din fișierele de export ale versiunilor noi.</string>
     <string name="audio_track_type_secondary">secundar</string>
     <string name="share_playlist_as_youtube_temporary_playlist">Distribuiți ca listă de redare temporară YouTube</string>
     <string name="tab_bookmarks_short">Liste de redare</string>
@@ -813,7 +813,7 @@
     <string name="trending_movies">Filme și seriale în tendințe</string>
     <string name="trending_podcasts">Podcasturi în tendințe</string>
     <string name="trending_gaming">Jocuri în tendințe</string>
-    <string name="migration_info_7_8_message">YouTube a desființat pagina combinată de tendințe începând cu 21 iulie 2025. UMTTUBE a înlocuit pagina implicită de tendințe cu secțiunea de transmisiuni live în tendințe.\n\nDe asemenea, puteți selecta diferite pagini de tendințe din „Setări &gt; Conținut &gt; Conținutul paginii principale”.</string>
+    <string name="migration_info_7_8_message">YouTube a desființat pagina combinată de tendințe începând cu 21 iulie 2025. umttube a înlocuit pagina implicită de tendințe cu secțiunea de transmisiuni live în tendințe.\n\nDe asemenea, puteți selecta diferite pagini de tendințe din „Setări &gt; Conținut &gt; Conținutul paginii principale”.</string>
     <string name="migration_info_7_8_title">Youtube a desființat pagina combinată de tendințe</string>
     <string name="permission_display_over_apps_message">Pentru a utiliza playerul în fereastră pop-up, te rog selectează %1$s în următorul meniu din setările Android și activează %2$s.</string>
     <string name="delete_file">Ștergeți fișierul</string>
@@ -839,10 +839,10 @@
     <string name="export_subscriptions_summary">Exportă abonamentele într-un fișier .json</string>
     <string name="import_from_previous_export">Importați dintr-un export anterior</string>
     <string name="account_terminated_service_provides_reason">Cont închis.\n\n%1$s oferă acest motiv: %2$s</string>
-    <string name="api23_requirement_dialog_title">UMTTUBE nu va mai fi compatibil cu Android 5</string>
+    <string name="api23_requirement_dialog_title">umttube nu va mai fi compatibil cu Android 5</string>
     <string name="api23_requirement_dialog_blogpost">Postare blog</string>
-    <string name="api23_requirement_dialog_message">Din păcate, UMTTUBE depinde de câteva biblioteci care nu mai sunt compatibile cu Android 5.0 și 5.1. Prin urmare, următoarea versiune a UMTTUBE va funcționa doar pe dispozitive cu Android 6 sau o versiune ulterioară. Aflați mai multe în articolul de pe blog.</string>
+    <string name="api23_requirement_dialog_message">Din păcate, umttube depinde de câteva biblioteci care nu mai sunt compatibile cu Android 5.0 și 5.1. Prin urmare, următoarea versiune a umttube va funcționa doar pe dispozitive cu Android 6 sau o versiune ulterioară. Aflați mai multe în articolul de pe blog.</string>
     <string name="channel_tab_podcasts">Podcasturi</string>
     <string name="channel_tab_courses">Cursuri</string>
-    <string name="kao_dialog_warning">Google a început să aplice o nouă cerință de verificare a dezvoltatorilor Android, care îngreunează instalarea aplicației UMTTUBE în Brazilia, Indonezia, Singapore și Thailanda, urmând ca această măsură să fie extinsă la nivel global în 2027.\n\nDacă cerințele nu vor fi modificate, instalarea aplicației UMTTUBE pe dispozitivele Android certificate ar putea deveni mai dificilă sau chiar imposibilă în viitorul apropiat.</string>
+    <string name="kao_dialog_warning">Google a început să aplice o nouă cerință de verificare a dezvoltatorilor Android, care îngreunează instalarea aplicației umttube în Brazilia, Indonezia, Singapore și Thailanda, urmând ca această măsură să fie extinsă la nivel global în 2027.\n\nDacă cerințele nu vor fi modificate, instalarea aplicației umttube pe dispozitivele Android certificate ar putea deveni mai dificilă sau chiar imposibilă în viitorul apropiat.</string>
 </resources>

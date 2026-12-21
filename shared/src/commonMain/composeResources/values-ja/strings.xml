@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="navigate_back">戻る</string>
-    <string name="title_activity_about">UMTTUBEについて</string>
+    <string name="title_activity_about">umttubeについて</string>
     <string name="title_licenses">サードパーティライセンス</string>
     <string name="license">%1$s作、%2$sライセンス</string>
     <string name="tab_about">概要とよくある質問</string>
@@ -11,15 +11,15 @@
     <string name="contribution_encouragement">翻訳、デザインの変更、コードの整理、大規模なコード変更など、どんな形の協力もいつでも歓迎します。手を加えるほど、より良いものになります！</string>
     <string name="view_on_github">GitHubで見る</string>
     <string name="donation_title">寄付する</string>
-    <string name="donation_encouragement">UMTTUBEは、最高のユーザー体験を届けるために、ボランティアが自由時間を使って開発しています。開発者がコーヒーを楽しみながらUMTTUBEをさらに良くできるよう、ぜひ支援してください。</string>
+    <string name="donation_encouragement">NewPipeは、最高のユーザー体験を届けるために、ボランティアが自由時間を使って開発しています。開発者がコーヒーを楽しみながらNewPipeをさらに良くできるよう、ぜひ支援してください。</string>
     <string name="give_back">支援する</string>
     <string name="website_title">ウェブサイト</string>
-    <string name="website_encouragement">詳しい情報や最新ニュースについては、UMTTUBEのウェブサイトをご覧ください。</string>
-    <string name="privacy_policy_title">UMTTUBEのプライバシーポリシー</string>
-    <string name="privacy_policy_encouragement">UMTTUBEプロジェクトは、ユーザーのプライバシーを非常に重視しています。そのため、このアプリがユーザーの同意なくデータを収集することはありません。\nUMTTUBEのプライバシーポリシーでは、クラッシュレポートを送信した際に、どのようなデータが送信および保存されるかを詳しく説明しています。</string>
+    <string name="website_encouragement">詳しい情報や最新ニュースについては、umttubeのウェブサイトをご覧ください。</string>
+    <string name="privacy_policy_title">NewPipeのプライバシーポリシー</string>
+    <string name="privacy_policy_encouragement">NewPipeプロジェクトは、ユーザーのプライバシーを非常に重視しています。そのため、このアプリがユーザーの同意なくデータを収集することはありません。\nNewPipeのプライバシーポリシーでは、クラッシュレポートを送信した際に、どのようなデータが送信および保存されるかを詳しく説明しています。</string>
     <string name="read_privacy_policy">プライバシーポリシーを読む</string>
-    <string name="app_license_title">UMTTUBEのライセンス</string>
-    <string name="app_license">UMTTUBEは、コピーレフトの自由ソフトウェアです。自由に使用、研究、共有、改良できます。具体的には、フリーソフトウェア財団が公開しているGNU General Public Licenseのバージョン3、またはそれ以降の任意のバージョンの条件に従って、再配布や改変を行えます。</string>
+    <string name="app_license_title">umttubeのライセンス</string>
+    <string name="app_license">umttubeは、コピーレフトの自由ソフトウェアです。自由に使用、研究、共有、改良できます。具体的には、フリーソフトウェア財団が公開しているGNU General Public Licenseのバージョン3、またはそれ以降の任意のバージョンの条件に従って、再配布や改変を行えます。</string>
     <string name="read_full_license">ライセンスを読む</string>
     <string name="faq_title">よくある質問</string>
     <string name="faq_description">アプリの使用中に問題が発生した場合は、よくある質問への回答をご確認ください！</string>
@@ -220,7 +220,7 @@
     <string name="delete_search_history_alert">すべての検索履歴を削除しますか？</string>
     <string name="search_history_deleted">検索履歴を削除しました</string>
     <string name="clear_cookie_title">reCAPTCHAのCookieを消去</string>
-    <string name="clear_cookie_summary">reCAPTCHA認証を完了した際にUMTTUBEが保存したCookieを消去します</string>
+    <string name="clear_cookie_summary">reCAPTCHA認証を完了した際にumttubeが保存したCookieを消去します</string>
     <string name="recaptcha_cookies_cleared">reCAPTCHAのCookieを消去しました</string>
     <string name="app_language_title">アプリの言語</string>
     <string name="systems_language">システムのデフォルト</string>
@@ -348,7 +348,7 @@
     <string name="reset_all_settings">すべての設定をリセットすると、カスタマイズした設定がすべて破棄され、アプリが再起動します。\n\n本当に続行しますか？</string>
     <string name="import_network_expensive_warning">この操作は大量のデータ通信を行う可能性があることに注意してください。\n\n続行しますか？</string>
     <string name="import_settings">設定もインポートしますか？</string>
-    <string name="import_settings_vulnerable_format">インポートしようとしているエクスポートファイルの設定には、NewPipe 0.27.0以降で非推奨となった脆弱性のある形式が使用されています。インポートするファイルが信頼できる配布元から入手したものであることを確認し、今後はできる限りNewPipe 0.27.0以降でエクスポートしたファイルのみを使用してください。この脆弱性のある形式での設定のインポートは、近いうちに完全にサポートされなくなります。それ以降、古いバージョンのUMTTUBEでは、新しいバージョンでエクスポートしたファイルから設定をインポートできなくなります。</string>
+    <string name="import_settings_vulnerable_format">インポートしようとしているエクスポートファイルの設定には、NewPipe 0.27.0以降で非推奨となった脆弱性のある形式が使用されています。インポートするファイルが信頼できる配布元から入手したものであることを確認し、今後はできる限りNewPipe 0.27.0以降でエクスポートしたファイルのみを使用してください。この脆弱性のある形式での設定のインポートは、近いうちに完全にサポートされなくなります。それ以降、古いバージョンのumttubeでは、新しいバージョンでエクスポートしたファイルから設定をインポートできなくなります。</string>
     <string name="export_complete_toast">エクスポートしました</string>
     <string name="no_valid_zip_file">有効なZIPファイルではありません</string>
     <string name="could_not_import_all_files">警告: すべてのファイルをインポートできませんでした。</string>

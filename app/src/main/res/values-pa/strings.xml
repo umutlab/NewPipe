@@ -793,7 +793,7 @@
     <string name="migration_info_6_7_title">SoundCloud ਟੌਪ 50 ਪੰਨਾ ਹਟਾ ਦਿੱਤਾ ਗਿਆ</string>
     <string name="migration_info_6_7_message">SoundCloud ਨੇ ਮੂਲ ਟੌਪ 50 ਚਾਰਟਾਂ ਨੂੰ ਬੰਦ ਕਰ ਦਿੱਤਾ ਹੈ। ਸੰਬੰਧਿਤ ਟੈਬ ਨੂੰ ਤੁਹਾਡੇ ਮੁੱਖ ਪੰਨੇ ਤੋਂ ਹਟਾ ਦਿੱਤਾ ਗਿਆ ਹੈ।</string>
     <string name="migration_info_7_8_title">YouTube ਸੰਯੁਕਤ ਰੁਝਾਨ ਹਟਾਇਆ ਗਿਆ</string>
-    <string name="migration_info_7_8_message">YouTube ਨੇ 21 ਜੁਲਾਈ 2025 ਤੋਂ ਸੰਯੁਕਤ \"ਰੁਝਾਨ ਵਿੱਚ\" ਪੰਨੇ ਨੂੰ ਬੰਦ ਕਰ ਦਿੱਤਾ ਹੈ। UMTTUBE ਨੇ ਡਿਫ਼ਾਲਟ \"ਰੁਝਾਨ ਵਿੱਚ\" ਪੰਨੇ ਨੂੰ ਟ੍ਰੈਂਡਿੰਗ ਲਾਈਵਸਟ੍ਰੀਮਾਂ ਨਾਲ ਬਦਲ ਦਿੱਤਾ ਹੈ।\n\nਤੁਸੀਂ \"ਸੈਟਿੰਗਾਂ &gt; ਸਮੱਗਰੀ &gt; ਮੁੱਖ ਪੰਨੇ ਦੀ ਸਮੱਗਰੀ\" ਵਿੱਚ ਵੱਖ-ਵੱਖ ਟ੍ਰੈਂਡਿੰਗ ਪੰਨਿਆਂ ਨੂੰ ਵੀ ਚੁਣ ਸਕਦੇ ਹੋ।</string>
+    <string name="migration_info_7_8_message">YouTube ਨੇ 21 ਜੁਲਾਈ 2025 ਤੋਂ ਸੰਯੁਕਤ \"ਰੁਝਾਨ ਵਿੱਚ\" ਪੰਨੇ ਨੂੰ ਬੰਦ ਕਰ ਦਿੱਤਾ ਹੈ। umttube ਨੇ ਡਿਫ਼ਾਲਟ \"ਰੁਝਾਨ ਵਿੱਚ\" ਪੰਨੇ ਨੂੰ ਟ੍ਰੈਂਡਿੰਗ ਲਾਈਵਸਟ੍ਰੀਮਾਂ ਨਾਲ ਬਦਲ ਦਿੱਤਾ ਹੈ।\n\nਤੁਸੀਂ \"ਸੈਟਿੰਗਾਂ &gt; ਸਮੱਗਰੀ &gt; ਮੁੱਖ ਪੰਨੇ ਦੀ ਸਮੱਗਰੀ\" ਵਿੱਚ ਵੱਖ-ਵੱਖ ਟ੍ਰੈਂਡਿੰਗ ਪੰਨਿਆਂ ਨੂੰ ਵੀ ਚੁਣ ਸਕਦੇ ਹੋ।</string>
     <string name="trending_gaming">ਗੇਮਿੰਗ ਟ੍ਰੈਂਡਸ</string>
     <string name="trending_podcasts">ਟ੍ਰੈਂਡਿੰਗ ਪੌਡਕਾਸਟ</string>
     <string name="trending_movies">ਟਰੈਂਡਿੰਗ ਫ਼ਿਲਮਾਂ ਅਤੇ ਸ਼ੋਅ</string>
@@ -823,9 +823,9 @@
     <string name="export_subscriptions_summary">ਆਪਣੀਆਂ ਸਬਸਕ੍ਰਿਪਸ਼ਨਾਂ ਨੂੰ .json ਫਾਈਲ ਵਿੱਚ ਐਕਸਪੋਰਟ ਕਰੋ</string>
     <string name="import_from_previous_export">ਪਹਿਲਾਂ ਕੀਤੇ ਐਕਸਪੋਰਟ ਤੋਂ ਇੰਪੋਰਟ ਕਰੋ</string>
     <string name="api23_requirement_dialog_title">ਨਿਊਪਾਈਪ ਐਂਡਰਾਇਡ 5 ਲਈ ਸਮਰਥਨ ਬੰਦ ਕਰ ਰਿਹਾ ਹੈ</string>
-    <string name="api23_requirement_dialog_message">ਬਦਕਿਸਮਤੀ ਨਾਲ UMTTUBE ਕੁਝ ਲਾਇਬ੍ਰੇਰੀਆਂ \'ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ ਜਿਨ੍ਹਾਂ ਨੇ Android 5.0 ਅਤੇ 5.1 ਲਈ ਸਮਰਥਨ ਛੱਡ ਦਿੱਤਾ ਹੈ। ਇਸ ਲਈ, ਅਗਲੀ UMTTUBE ਰੀਲੀਜ਼ ਸਿਰਫ਼ Android 6 ਜਾਂ ਇਸ ਤੋਂ ਉੱਚੇ ਵਰਜਨ ਵਾਲੇ ਡਿਵਾਈਸਾਂ \'ਤੇ ਕੰਮ ਕਰੇਗੀ। ਬਲੌਗਪੋਸਟ ਵਿੱਚ ਹੋਰ ਪੜ੍ਹੋ।</string>
+    <string name="api23_requirement_dialog_message">ਬਦਕਿਸਮਤੀ ਨਾਲ umttube ਕੁਝ ਲਾਇਬ੍ਰੇਰੀਆਂ \'ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ ਜਿਨ੍ਹਾਂ ਨੇ Android 5.0 ਅਤੇ 5.1 ਲਈ ਸਮਰਥਨ ਛੱਡ ਦਿੱਤਾ ਹੈ। ਇਸ ਲਈ, ਅਗਲੀ umttube ਰੀਲੀਜ਼ ਸਿਰਫ਼ Android 6 ਜਾਂ ਇਸ ਤੋਂ ਉੱਚੇ ਵਰਜਨ ਵਾਲੇ ਡਿਵਾਈਸਾਂ \'ਤੇ ਕੰਮ ਕਰੇਗੀ। ਬਲੌਗਪੋਸਟ ਵਿੱਚ ਹੋਰ ਪੜ੍ਹੋ।</string>
     <string name="api23_requirement_dialog_blogpost">ਬਲੌਗਪੋਸਟ</string>
     <string name="channel_tab_podcasts">ਪੌਡਕਾਸਟ</string>
     <string name="channel_tab_courses">ਪਾਠਕ੍ਰਮ</string>
-    <string name="kao_dialog_warning">ਗੂਗਲ ਨੇ ਐਂਡਰਾਇਡ ਡਿਵੈਲਪਰਾਂ ਲਈ ਤਸਦੀਕ (verification) ਦੀ ਇੱਕ ਨਵੀਂ ਲੋੜ ਲਾਗੂ ਕਰਨੀ ਸ਼ੁਰੂ ਕਰ ਦਿੱਤੀ ਹੈ, ਜਿਸ ਕਾਰਨ ਬ੍ਰਾਜ਼ੀਲ, ਇੰਡੋਨੇਸ਼ੀਆ, ਸਿੰਗਾਪੁਰ ਅਤੇ ਥਾਈਲੈਂਡ ਵਿੱਚ \'UMTTUBE\' ਨੂੰ ਇੰਸਟਾਲ ਕਰਨਾ ਔਖਾ ਹੋ ਗਿਆ ਹੈ। 2027 ਤੱਕ ਇਸਨੂੰ ਵਿਸ਼ਵ ਪੱਧਰ \'ਤੇ ਲਾਗੂ ਕਰਨ ਦੀ ਯੋਜਨਾ ਹੈ।\n\nਜੇਕਰ ਇਹਨਾਂ ਲੋੜਾਂ ਵਿੱਚ ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ ਕੀਤਾ ਜਾਂਦਾ, ਤਾਂ ਨੇੜਲੇ ਭਵਿੱਖ ਵਿੱਚ ਪ੍ਰਮਾਣਿਤ (certified) ਐਂਡਰਾਇਡ ਡਿਵਾਈਸਾਂ \'ਤੇ \'UMTTUBE\' ਨੂੰ ਇੰਸਟਾਲ ਕਰਨਾ ਹੋਰ ਵੀ ਮੁਸ਼ਕਲ, ਜਾਂ ਇੱਥੋਂ ਤੱਕ ਕਿ ਅਸੰਭਵ ਵੀ ਹੋ ਸਕਦਾ ਹੈ।</string>
+    <string name="kao_dialog_warning">ਗੂਗਲ ਨੇ ਐਂਡਰਾਇਡ ਡਿਵੈਲਪਰਾਂ ਲਈ ਤਸਦੀਕ (verification) ਦੀ ਇੱਕ ਨਵੀਂ ਲੋੜ ਲਾਗੂ ਕਰਨੀ ਸ਼ੁਰੂ ਕਰ ਦਿੱਤੀ ਹੈ, ਜਿਸ ਕਾਰਨ ਬ੍ਰਾਜ਼ੀਲ, ਇੰਡੋਨੇਸ਼ੀਆ, ਸਿੰਗਾਪੁਰ ਅਤੇ ਥਾਈਲੈਂਡ ਵਿੱਚ \'umttube\' ਨੂੰ ਇੰਸਟਾਲ ਕਰਨਾ ਔਖਾ ਹੋ ਗਿਆ ਹੈ। 2027 ਤੱਕ ਇਸਨੂੰ ਵਿਸ਼ਵ ਪੱਧਰ \'ਤੇ ਲਾਗੂ ਕਰਨ ਦੀ ਯੋਜਨਾ ਹੈ।\n\nਜੇਕਰ ਇਹਨਾਂ ਲੋੜਾਂ ਵਿੱਚ ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ ਕੀਤਾ ਜਾਂਦਾ, ਤਾਂ ਨੇੜਲੇ ਭਵਿੱਖ ਵਿੱਚ ਪ੍ਰਮਾਣਿਤ (certified) ਐਂਡਰਾਇਡ ਡਿਵਾਈਸਾਂ \'ਤੇ \'umttube\' ਨੂੰ ਇੰਸਟਾਲ ਕਰਨਾ ਹੋਰ ਵੀ ਮੁਸ਼ਕਲ, ਜਾਂ ਇੱਥੋਂ ਤੱਕ ਕਿ ਅਸੰਭਵ ਵੀ ਹੋ ਸਕਦਾ ਹੈ।</string>
 </resources>

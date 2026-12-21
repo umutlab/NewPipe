@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="navigate_back">Voltar</string>
-    <string name="title_activity_about">Sobre o UMTTUBE</string>
+    <string name="title_activity_about">Sobre o umttube</string>
     <string name="title_licenses">Licenças de terceiros</string>
     <string name="license">Por %1$s sob %2$s</string>
     <string name="tab_about">Sobre &amp; Perguntas Frequentes</string>
@@ -11,15 +11,15 @@
     <string name="contribution_encouragement">Caso tenha ideias; tradução, alterações de design, limpeza de código ou alterações realmente pesadas de código, a ajuda é sempre bem-vinda. Quanto mais for feito, melhor será!</string>
     <string name="view_on_github">Ver no GitHub</string>
     <string name="donation_title">Doar</string>
-    <string name="donation_encouragement">O UMTTUBE é desenvolvido por voluntários que passam o seu tempo livre a trazer-lhe a melhor experiência de utilizador. Retribua para ajudar os programadores a fazer o UMTTUBE ainda melhor enquanto tomam uma chávena de café.</string>
+    <string name="donation_encouragement">O NewPipe é desenvolvido por voluntários que passam o seu tempo livre a trazer-lhe a melhor experiência de utilizador. Retribua para ajudar os programadores a fazer o NewPipe ainda melhor enquanto tomam uma chávena de café.</string>
     <string name="give_back">Retribuir</string>
     <string name="website_title">Site</string>
-    <string name="website_encouragement">Visite o site do UMTTUBE para mais informações e novidades.</string>
-    <string name="privacy_policy_title">Política de Privacidade do UMTTUBE</string>
-    <string name="privacy_policy_encouragement">O projeto UMTTUBE leva a sua privacidade muito a sério. Portanto, a app não coleta nenhum dado sem o seu consentimento.\nA política de privacidade do UMTTUBE explica detalhadamente quais dados são enviados e armazenados ao enviar um relatório de erro.</string>
+    <string name="website_encouragement">Visite o site do umttube para mais informações e novidades.</string>
+    <string name="privacy_policy_title">Política de Privacidade do NewPipe</string>
+    <string name="privacy_policy_encouragement">O projeto NewPipe leva a sua privacidade muito a sério. Portanto, a app não coleta nenhum dado sem o seu consentimento.\nA política de privacidade do NewPipe explica detalhadamente quais dados são enviados e armazenados ao enviar um relatório de erro.</string>
     <string name="read_privacy_policy">Leia a política de privacidade</string>
-    <string name="app_license_title">Licença do UMTTUBE</string>
-    <string name="app_license">UMTTUBE é um software copyleft libre: pode usá-lo, estudá-lo, partilhá-lo e melhorá-lo à vontade. Especificamente, pode redistribuí-lo e/ou modificá-lo sob os termos da Licença Pública Geral GNU conforme publicada pela Free Software Foundation, seja a versão 3 da Licença ou (ao seu critério) qualquer versão posterior.</string>
+    <string name="app_license_title">Licença do umttube</string>
+    <string name="app_license">umttube é um software copyleft libre: pode usá-lo, estudá-lo, partilhá-lo e melhorá-lo à vontade. Especificamente, pode redistribuí-lo e/ou modificá-lo sob os termos da Licença Pública Geral GNU conforme publicada pela Free Software Foundation, seja a versão 3 da Licença ou (ao seu critério) qualquer versão posterior.</string>
     <string name="read_full_license">Ler licença</string>
     <string name="faq_title">Perguntas frequentes</string>
     <string name="faq_description">Se tem problemas a usar a app, verifique estas respostas para perguntas comuns!</string>
@@ -218,7 +218,7 @@
     <string name="delete_search_history_alert">Apagar todo o histórico de pesquisas?</string>
     <string name="search_history_deleted">Histórico de pesquisa apagado</string>
     <string name="clear_cookie_title">Limpar cookies reCAPTCHA</string>
-    <string name="clear_cookie_summary">Limpar os cookies que o UMTTUBE guarda quando resolve um reCAPTCHA</string>
+    <string name="clear_cookie_summary">Limpar os cookies que o umttube guarda quando resolve um reCAPTCHA</string>
     <string name="recaptcha_cookies_cleared">Os cookies reCAPTCHA foram limpos</string>
     <string name="app_language_title">Idioma da aplicação</string>
     <string name="systems_language">Predefinição do sistema</string>
@@ -341,7 +341,7 @@
     <string name="reset_all_settings">Repor todas as definições irá descartar todas as suas preferências e reiniciar a aplicação.\n\nTem a certeza que pretende continuar?</string>
     <string name="import_network_expensive_warning">Tenha em atenção que esta operação pode consumir muitos dados de rede.\n\nDeseja continuar?</string>
     <string name="import_settings">Também deseja importar as definições?</string>
-    <string name="import_settings_vulnerable_format">As definições da exportação que está a ser importada usam um formato vulnerável, descontinuado desde o NewPipe 0.27.0. Certifique-se de que a exportação provém de uma fonte fidedigna e, no futuro, prefira utilizar apenas exportações obtidas a partir do NewPipe 0.27.0 ou mais recente. O apoio para importar definições neste formato vulnerável será brevemente removido por completo e, a partir daí, as versões antigas do UMTTUBE deixarão de conseguir importar definições de exportações de versões novas.</string>
+    <string name="import_settings_vulnerable_format">As definições da exportação que está a ser importada usam um formato vulnerável, descontinuado desde o NewPipe 0.27.0. Certifique-se de que a exportação provém de uma fonte fidedigna e, no futuro, prefira utilizar apenas exportações obtidas a partir do NewPipe 0.27.0 ou mais recente. O apoio para importar definições neste formato vulnerável será brevemente removido por completo e, a partir daí, as versões antigas do umttube deixarão de conseguir importar definições de exportações de versões novas.</string>
     <string name="export_complete_toast">Exportado</string>
     <string name="no_valid_zip_file">Ficheiro ZIP inválido</string>
     <string name="could_not_import_all_files">Aviso: não foi possível importar todos os ficheiros.</string>
