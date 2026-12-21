@@ -8,12 +8,12 @@ const val NEWPIPE_VERSION_SDK_COMPILE_MINOR = 0
 const val NEWPIPE_VERSION_SDK_MIN = 23
 const val NEWPIPE_VERSION_SDK_TARGET = 35
 
-const val NEWPIPE_VERSION_CODE = 1017
-const val NEWPIPE_VERSION_NAME = "0.29.3"
+const val NEWPIPE_VERSION_CODE = 1018
+const val NEWPIPE_VERSION_NAME = "0.29.4"
 
 const val NEWPIPE_APPLICATION_ID_OLD = "org.schabi.newpipe"
 const val NEWPIPE_APPLICATION_ID_NEW = "net.newpipe.app"
 
 // UMTTUBE: separate application id so it can be installed next to NewPipe
 const val UMTTUBE_APPLICATION_ID = "com.umttube.app"
-const val UMTTUBE_APP_NAME = "UMTTUBE"
+const val UMTTUBE_APP_NAME = "umttube"

@@ -1,3 +1,13 @@
+# umttube
+
+[Android APK ve sürüm notları](https://github.com/umutlab/umttube/releases/latest)
+
+umttube, [NewPipe](https://github.com/TeamNewPipe/NewPipe) tabanlı bağımsız bir Android uygulamasıdır. Paket adı `com.umttube.app` olduğu için NewPipe ile birlikte kurulabilir. Güncellemeler bu deponun sürümlerinden elle yüklenir.
+
+## NewPipe upstream documentation
+
+The links and installation instructions below refer to the original NewPipe project.
+
 <p align="center"><a href="https://newpipe.net"><img src="/assets/new_pipe_icon_5.png" width="150"></a></p> 
 <h2 align="center"><b>NewPipe</b></h2>
 <h4 align="center">A libre lightweight streaming front-end for Android.</h4>
