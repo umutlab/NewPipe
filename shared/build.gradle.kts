@@ -32,6 +32,11 @@ val buildConfigGenerator by tasks.registering(Sync::class) {
     into(layout.buildDirectory.dir("generated/kotlin/"))
 }
 
+compose.resources {
+    // Keep existing resource imports independent of the root project name.
+    packageOfResClass = "newpipe.shared.generated.resources"
+}
+
 kotlin {
     jvmToolchain(21)
 
