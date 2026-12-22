@@ -30,8 +30,21 @@ on:
       - '.github/ISSUE_TEMPLATE/**'
 
 jobs:
+  # The build, lint and unit tests do not depend on each other, so they run in parallel
   build-and-test-jvm:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: build
+            tasks: assembleContinuous
+          - name: lint
+            tasks: lintContinuous
+          - name: unit-tests
+            tasks: testDebugUnitTest
+
+    name: jvm (${{ matrix.name }})
 
     permissions:
       contents: read
@@ -54,14 +67,25 @@ jobs:
           distribution: "temurin"
           cache: 'gradle'
 
-      - name: Build debug APK and run jvm tests
-        run: ./gradlew assembleContinuous lintContinuous testDebugUnitTest --stacktrace -DskipFormatKtlint
+      - name: Run ${{ matrix.name }}
+        run: ./gradlew ${{ matrix.tasks }} --stacktrace -DskipFormatKtlint
 
       - name: Upload APK
+        if: matrix.name == 'build'
         uses: actions/upload-artifact@v7
         with:
           name: app
           path: app/build/outputs/apk/continuous/*.apk
+
+      - name: Upload reports
+        if: always() && matrix.name != 'build'
+        uses: actions/upload-artifact@v7
+        with:
+          name: reports-${{ matrix.name }}
+          path: |
+            app/build/reports/lint-results-*
+            app/build/reports/tests/**
+            app/build/test-results/**
 
   test-android:
     runs-on: ubuntu-latest
