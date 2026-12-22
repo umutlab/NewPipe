@@ -86,7 +86,8 @@ public class StoredDirectoryHelper {
 
         if (docTree == null) {
             try (Stream<Path> stream = Files.list(ioTree)) {
-                matches.addAll(stream.map(path -> path.getFileName().toString().toLowerCase(Locale.ROOT))
+                matches.addAll(stream
+                        .map(path -> path.getFileName().toString().toLowerCase(Locale.ROOT))
                         .filter(fileName -> fileName.startsWith(lcFileName))
                         .collect(Collectors.toList()));
             } catch (final IOException e) {

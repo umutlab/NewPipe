@@ -205,7 +205,7 @@ public class PlayerDataSource {
                 .setRnParameterEnabled(rnParameterEnabled);
     }
 
-    /** Frees the space used by the cache of app versions which kept it on external storage. */
+    // frees the space used by the cache of app versions which kept it on external storage
     private static void deleteOldExternalCache(final Context context) {
         final File externalCacheDir = context.getExternalCacheDir();
         if (externalCacheDir == null) {
