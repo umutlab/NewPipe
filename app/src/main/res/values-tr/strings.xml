@@ -255,6 +255,8 @@
     <string name="import_file_title">Dosyayı içe aktar</string>
     <string name="previous_export">Önceki dışa aktarım</string>
     <string name="subscriptions_import_unsuccessful">Abonelikler içe aktarılamadı</string>
+    <string name="subscriptions_import_partial">%2$d abonelikten %1$d tanesi içe aktarılamadı</string>
+    <string name="feed_group_not_saved">Kanal grubu kaydedilemedi</string>
     <string name="subscriptions_export_unsuccessful">Abonelikler dışa aktarılamadı</string>
     <string name="import_youtube_instructions">Google Takeout\'tan YouTube aboneliklerini içe aktarın: \n \n1. Şu adrese gidin: %1$s \n2. İstendiğinde hesabınıza giriş yapın \n3. \"Tüm veriler dahil\"e ve ardından \"Hiçbirini seçme\"ye tıklayın, sonra yalnızca \"abonelikler\"i seçip \"Tamam\"a tıklayın \n4. \"Sonraki adım\"a ve ardından \"Dışa aktar\"a tıklayın \n5. Göründüğünde \"İndir\" düğmesine tıklayın \n6. Aşağıdaki DOSYAYI İÇE AKTAR düğmesine tıklayın ve indirilen .zip dosyasını seçin \n7. [.zip içe aktarma başarısız olursa] .csv dosyasını çıkarın (genellikle \"YouTube and YouTube Music/subscriptions/subscriptions.csv\"), aşağıdaki DOSYAYI İÇE AKTAR düğmesine tıklayın ve çıkarılan csv dosyasını seçin</string>
     <string name="import_soundcloud_instructions">URL\'yi veya kimliğinizi yazarak bir SoundCloud profilini içe aktarın:\n\n1. Web tarayıcısında \"masaüstü kipi\"ni etkinleştirin (site mobil aygıtlarda kullanılamaz)\n2. Şu adrese gidin: %1$s\n3. İstendiğinde giriş yapın\n4. Yönlendirildiğiniz profil URL\'sini kopyalayın.</string>

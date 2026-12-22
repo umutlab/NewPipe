@@ -23,7 +23,7 @@ module.exports = async ({github, context}) => {
         console.log('Aborting: No body found');
         return;
     }
-    console.log(`Found body: \n${initialBody}\n`);
+    // do not log the body: lines starting with "::" would be run as workflow commands
 
     // Check if we should ignore the currently processing element
     if (initialBody.includes(IGNORE_KEY)) {

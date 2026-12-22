@@ -214,6 +214,8 @@ public final class VideoDetailFragment
     private final CompositeDisposable disposables = new CompositeDisposable();
     @Nullable
     private Disposable positionSubscriber = null;
+    @Nullable
+    private Disposable queueEventsSubscriber = null;
 
     private BottomSheetBehavior<FrameLayout> bottomSheetBehavior;
     private BottomSheetBehavior.BottomSheetCallback bottomSheetCallback;
@@ -421,6 +423,10 @@ public final class VideoDetailFragment
         }
         if (currentWorker != null) {
             currentWorker.dispose();
+        }
+        if (queueEventsSubscriber != null) {
+            queueEventsSubscriber.dispose();
+            queueEventsSubscriber = null;
         }
         disposables.clear();
         positionSubscriber = null;
@@ -800,7 +806,7 @@ public final class VideoDetailFragment
                                                         final boolean scrollToTop,
                                                         final long delay) {
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            if (activity == null) {
+            if (activity == null || binding == null) {
                 return;
             }
             // Data can already be drawn, don't spend time twice
@@ -1802,8 +1808,12 @@ public final class VideoDetailFragment
 
         // Register broadcast receiver to listen to playQueue changes
         // and hide the overlayPlayQueueButton when the playQueue is empty / destroyed.
+        if (queueEventsSubscriber != null) {
+            queueEventsSubscriber.dispose();
+            queueEventsSubscriber = null;
+        }
         if (playQueue != null && playQueue.getBroadcastReceiver() != null) {
-            playQueue.getBroadcastReceiver().subscribe(
+            queueEventsSubscriber = playQueue.getBroadcastReceiver().subscribe(
                     event -> updateOverlayPlayQueueButtonVisibility()
             );
         }

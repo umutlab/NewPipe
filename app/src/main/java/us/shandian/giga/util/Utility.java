@@ -16,6 +16,8 @@ import org.schabi.newpipe.R;
 import org.schabi.newpipe.streams.io.SharpInputStream;
 import org.schabi.newpipe.streams.io.StoredFileHelper;
 
+import us.shandian.giga.get.DownloadMission;
+
 import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -93,8 +95,8 @@ public class Utility {
      * UMTTUBE security: package prefixes of the classes that may appear in a serialized
      * download mission (the mission itself, its storage and recovery info, and the exception
      * stored in errObject, which can come from the platform or the networking libraries).
-     * Mission files live in external app storage, which other apps can write to on old Android
-     * versions; anything else is rejected to prevent deserialization gadget chains.
+     * Older app versions kept the mission files in external app storage, which other apps can write
+     * to on old Android versions; anything else is rejected to prevent deserialization gadget chains.
      */
     private static final String[] ALLOWED_MISSION_CLASS_PREFIXES = {
             "us.shandian.giga.", "org.schabi.newpipe.", "java.", "javax.", "android.",
@@ -136,13 +138,33 @@ public class Utility {
         }
     }
 
+    /**
+     * Reads a mission file from a directory other apps may be able to write to.
+     *
+     * @param file the file to read
+     * @return the mission, or {@code null} if it is invalid or contains unexpected classes
+     */
+    @Nullable
+    public static DownloadMission readUntrustedMission(@NonNull final File file) {
+        try (ObjectInputStream objectInputStream =
+                     new MissionObjectInputStream(new FileInputStream(file))) {
+            return (DownloadMission) objectInputStream.readObject();
+        } catch (Exception e) {
+            Log.e("Utility", "Failed to deserialize the mission", e);
+            return null;
+        }
+    }
+
+    /**
+     * Reads an object written by {@link #writeToFile}. Only for files in private storage.
+     */
     @Nullable
     @SuppressWarnings("unchecked")
     public static <T> T readFromFile(File file) {
         T object;
 
         try (ObjectInputStream objectInputStream =
-                     new MissionObjectInputStream(new FileInputStream(file))) {
+                     new ObjectInputStream(new FileInputStream(file))) {
             object = (T) objectInputStream.readObject();
         } catch (Exception e) {
             Log.e("Utility", "Failed to deserialize the object", e);

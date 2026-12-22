@@ -106,6 +106,17 @@ class FeedLoadService : Service() {
         return START_NOT_STICKY
     }
 
+    /**
+     * Android 15+ limits dataSync foreground services to 6 hours per day and crashes the app if the
+     * service does not leave the foreground when this is called.
+     */
+    override fun onTimeout(startId: Int, fgsType: Int) {
+        Log.w(TAG, "Foreground time limit reached, cancelling the feed update")
+        // the service stops itself once the already loaded results are stored
+        feedLoadManager.cancel()
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+    }
+
     private fun disposeAll() {
         unregisterReceiver(broadcastReceiver)
         loadingDisposable?.dispose()

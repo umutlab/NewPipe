@@ -27,6 +27,7 @@ import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Locale;
 
 import us.shandian.giga.io.FileStream;
 import us.shandian.giga.io.FileStreamSAF;
@@ -226,6 +227,33 @@ public class StoredFileHelper implements Serializable {
 
     public boolean isInvalid() {
         return source == null;
+    }
+
+    /**
+     * @param ctx the app context
+     * @return whether this is a file in the private data directory of the app, where downloads are
+     * never saved. Works on deserialized instances, too.
+     */
+    public boolean isInsideAppData(@NonNull final Context ctx) {
+        if (source == null) {
+            return false;
+        }
+        final Uri uri = Uri.parse(source);
+        if (uri.getScheme() != null
+                && !ContentResolver.SCHEME_FILE.equalsIgnoreCase(uri.getScheme())) {
+            return false;
+        }
+        if (uri.getPath() == null) {
+            return true;
+        }
+        try {
+            // canonical: resolves "..", and /data/data being a link to /data/user/0
+            final Path dataDir = new File(ctx.getApplicationInfo().dataDir)
+                    .getCanonicalFile().toPath();
+            return new File(uri.getPath()).getCanonicalFile().toPath().startsWith(dataDir);
+        } catch (final IOException e) {
+            return true;
+        }
     }
 
     public Uri getUri() {
@@ -478,7 +506,7 @@ public class StoredFileHelper implements Serializable {
     }
 
     private String getLowerCase(final String str) {
-        return str == null ? null : str.toLowerCase();
+        return str == null ? null : str.toLowerCase(Locale.ROOT);
     }
 
     private boolean stringMismatch(final String str1, final String str2) {

@@ -14,6 +14,7 @@ import org.schabi.newpipe.extractor.stream.VideoStream;
 import java.io.IOException;
 import java.io.InterruptedIOException;
 import java.net.HttpURLConnection;
+import java.net.SocketTimeoutException;
 import java.nio.channels.ClosedByInterruptException;
 import java.util.List;
 import java.util.Objects;
@@ -56,9 +57,15 @@ public class DownloadMissionRecover extends Thread {
             try {
                 tryRecover();
                 return;
-            } catch (InterruptedIOException | ClosedByInterruptException e) {
-                return;
             } catch (Exception e) {
+                // a SocketTimeoutException is also an InterruptedIOException, but it is a network
+                // error: returning silently would leave the mission "running" forever
+                if (e instanceof ClosedByInterruptException
+                        || (e instanceof InterruptedIOException
+                        && !(e instanceof SocketTimeoutException))) {
+                    return;
+                }
+
                 if (!mMission.running || super.isInterrupted()) return;
                 err = e;
             }

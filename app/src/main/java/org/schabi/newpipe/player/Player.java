@@ -55,6 +55,7 @@ import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.media.AudioManager;
+import android.provider.Settings;
 import android.support.v4.media.session.MediaSessionCompat;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -361,6 +362,9 @@ public final class Player implements PlaybackListener, Listener {
         // when playing from a timestamp, keep the current player as-is.
         if (playerIntentType != PlayerIntentType.TimestampChange) {
             playerType = IntentCompat.getSerializableExtra(intent, PLAYER_TYPE, PlayerType.class);
+        } else if (playQueue == null) {
+            // nothing is playing yet: the main player would have no view to be shown in
+            playerType = Settings.canDrawOverlays(context) ? PlayerType.POPUP : PlayerType.AUDIO;
         }
         initUIsForCurrentPlayerType();
         isAudioOnly = audioPlayerSelected();
@@ -458,6 +462,10 @@ public final class Player implements PlaybackListener, Listener {
                             final var info = new ErrorInfo(throwable, UserAction.PLAY_ON_POPUP,
                                     data.getUrl(), null, data.getUrl());
                             ErrorUtil.createNotification(context, info);
+                            if (playQueue == null) {
+                                // the player was only started for this stream
+                                service.destroyPlayerAndStopService();
+                            }
                         }));
                 return;
             }

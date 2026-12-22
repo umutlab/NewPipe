@@ -31,6 +31,7 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -81,11 +82,11 @@ public class StoredDirectoryHelper {
     public StoredFileHelper createUniqueFile(final String name, final String mime) {
         final List<String> matches = new ArrayList<>();
         final String[] filename = splitFilename(name);
-        final String lcFileName = filename[0].toLowerCase();
+        final String lcFileName = filename[0].toLowerCase(Locale.ROOT);
 
         if (docTree == null) {
             try (Stream<Path> stream = Files.list(ioTree)) {
-                matches.addAll(stream.map(path -> path.getFileName().toString().toLowerCase())
+                matches.addAll(stream.map(path -> path.getFileName().toString().toLowerCase(Locale.ROOT))
                         .filter(fileName -> fileName.startsWith(lcFileName))
                         .collect(Collectors.toList()));
             } catch (final IOException e) {
@@ -115,7 +116,7 @@ public class StoredDirectoryHelper {
         }
 
         // check if the filename is in use
-        String lcName = name.toLowerCase();
+        String lcName = name.toLowerCase(Locale.ROOT);
         for (final String testName : matches) {
             if (testName.equals(lcName)) {
                 lcName = null;
@@ -306,7 +307,7 @@ public class StoredDirectoryHelper {
         if (isNullOrEmpty(str)) {
             return;
         }
-        final String lowerStr = str.toLowerCase();
+        final String lowerStr = str.toLowerCase(Locale.ROOT);
         if (lowerStr.startsWith(base)) {
             list.add(lowerStr);
         }
@@ -362,7 +363,7 @@ public class StoredDirectoryHelper {
         final String[] projection = {COLUMN_DISPLAY_NAME, COLUMN_DOCUMENT_ID};
         final ContentResolver contentResolver = context.getContentResolver();
 
-        final String lowerFilename = filename.toLowerCase();
+        final String lowerFilename = filename.toLowerCase(Locale.ROOT);
 
         try (Cursor cursor = contentResolver.query(childrenUri, projection, selection,
                 new String[]{lowerFilename}, null)) {
@@ -373,7 +374,7 @@ public class StoredDirectoryHelper {
             while (cursor.moveToNext()) {
                 if (cursor.isNull(name)
                         // exact name: a prefix match reused / overwrote e.g. "x.mp4.bak"
-                        || !cursor.getString(name).toLowerCase().equals(lowerFilename)) {
+                        || !cursor.getString(name).toLowerCase(Locale.ROOT).equals(lowerFilename)) {
                     continue;
                 }
 

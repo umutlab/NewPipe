@@ -142,7 +142,8 @@ class NotificationWorker(
                     if (force) {
                         ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE
                     } else {
-                        ExistingPeriodicWorkPolicy.KEEP
+                        // applies changed options (e.g. from a backup), keeps the timing
+                        ExistingPeriodicWorkPolicy.UPDATE
                     },
                     request
                 )

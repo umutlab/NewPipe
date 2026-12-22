@@ -12,7 +12,7 @@ jobs:
       pull-requests: write
     steps:
     - name: Set a label
-      uses: TeamNewPipe/changed-lines-count-labeler@main
+      uses: TeamNewPipe/changed-lines-count-labeler@5e36a89ff70212888a0e56f64341365d6db922ec # main, pinned: this job has a write token
       with:
         repo-token: ${{ secrets.GITHUB_TOKEN }}
         configuration-path: .github/changed-lines-count-labeler.yml

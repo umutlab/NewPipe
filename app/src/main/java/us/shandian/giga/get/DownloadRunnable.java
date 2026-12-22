@@ -53,7 +53,8 @@ public class DownloadRunnable extends Thread {
             return;
         }
 
-        while (mMission.running && mMission.errCode == DownloadMission.ERROR_NOTHING) {
+        while (mMission.running && !mMission.recoveryClaimed
+                && mMission.errCode == DownloadMission.ERROR_NOTHING) {
             if (!retry) {
                 block = mMission.acquireBlock();
             }
@@ -116,7 +117,8 @@ public class DownloadRunnable extends Thread {
 
                     // use always start <= end
                     // fixes a deadlock because in some videos, youtube is sending one byte alone
-                    while (start <= end && mMission.running && (len = is.read(buf, 0, buf.length)) != -1) {
+                    while (start <= end && mMission.running && !mMission.recoveryClaimed
+                            && (len = is.read(buf, 0, buf.length)) != -1) {
                         f.write(buf, 0, len);
                         start += len;
                         block.done += len;
@@ -126,7 +128,7 @@ public class DownloadRunnable extends Thread {
 
                 // UMTTUBE: an empty (or short) 206 response left start <= end, and the block was
                 // released and fetched again forever without ever counting as a retry
-                if (start <= end && mMission.running) {
+                if (start <= end && mMission.running && !mMission.recoveryClaimed) {
                     throw new java.io.EOFException("Block ended early: " + start + "/" + end);
                 }
                 retryCount = 0; // only consecutive failures count towards maxRetry
@@ -135,14 +137,20 @@ public class DownloadRunnable extends Thread {
                     Log.d(TAG, mId + ":position " + block.position + " stopped " + start + "/" + end);
                 }
             } catch (Exception e) {
-                if (!mMission.running || e instanceof ClosedByInterruptException) break;
+                if (!mMission.running || mMission.recoveryClaimed
+                        || e instanceof ClosedByInterruptException) {
+                    retry = false; // release the block, keeping its progress
+                    break;
+                }
 
                 if (e instanceof HttpError && ((HttpError) e).statusCode == ERROR_HTTP_FORBIDDEN) {
                     // for youtube streams. The url has expired, recover
                     f.close();
+                    retry = false; // release the block, keeping its progress
 
-                    if (mId == 1) {
-                        // only the first thread will execute the recovery procedure
+                    // whichever thread notices it first executes the recovery procedure: a fixed
+                    // thread may not exist (one block left) or may have finished already
+                    if (mMission.claimRecovery()) {
                         mMission.doRecover(ERROR_HTTP_FORBIDDEN);
                     }
                     return;
@@ -165,7 +173,8 @@ public class DownloadRunnable extends Thread {
             Log.d(TAG, "thread " + mId + " exited from main download loop");
         }
 
-        if (mMission.errCode == DownloadMission.ERROR_NOTHING && mMission.running) {
+        if (mMission.errCode == DownloadMission.ERROR_NOTHING && mMission.running
+                && !mMission.recoveryClaimed) {
             if (DEBUG) {
                 Log.d(TAG, "no error has happened, notifying");
             }

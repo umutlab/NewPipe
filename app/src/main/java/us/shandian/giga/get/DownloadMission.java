@@ -144,6 +144,12 @@ public class DownloadMission extends Mission {
     public transient Handler mHandler;
     private transient boolean[] blockAcquired;
 
+    /**
+     * Whether a download thread is replacing the expired url. The other threads must stop then,
+     * without reporting errors nor counting as finished.
+     */
+    transient volatile boolean recoveryClaimed;
+
     private transient long writingToFileNext;
     private transient volatile boolean writingToFile;
 
@@ -190,6 +196,17 @@ public class DownloadMission extends Mission {
         }
 
         return null;
+    }
+
+    /**
+     * @return {@code true} for the only thread that has to call {@link #doRecover(int)}
+     */
+    boolean claimRecovery() {
+        synchronized (LOCK) {
+            if (recoveryClaimed) return false;
+            recoveryClaimed = true;
+            return true;
+        }
     }
 
     /**
@@ -437,6 +454,7 @@ public class DownloadMission extends Mission {
         joinForThreads(10000);
 
         running = true;
+        recoveryClaimed = false;
         errCode = ERROR_NOTHING;
 
         if (hasInvalidStorage()) {
@@ -741,11 +759,21 @@ public class DownloadMission extends Mission {
             return;
         }
 
-        joinForThreads(0);
+        // wait for the other download threads, they must not see the state of the next start()
+        joinForThreads(10000);
+        if (!running) return; // paused meanwhile
 
         threads = new Thread[]{
                 runAsync(DownloadMissionRecover.mID, new DownloadMissionRecover(this, errorCode))
         };
+    }
+
+    /**
+     * Forget this mission without touching the (partially) downloaded file.
+     */
+    public void discard() {
+        if (psAlgorithm != null && !isPsRunning()) psAlgorithm.cleanupTemporalDir();
+        deleteThisFromFile();
     }
 
     private boolean deleteThisFromFile() {
@@ -825,14 +853,16 @@ public class DownloadMission extends Mission {
 
         try {
             for (Thread thread : threads) {
-                if (!thread.isAlive()) continue;
+                if (!thread.isAlive() || thread == currentThread) continue;
                 if (DEBUG) {
                     Log.w(TAG, "thread alive: " + thread.getName());
                 }
                 if (millis > 0) thread.join(millis);
             }
         } catch (InterruptedException e) {
-            throw new RuntimeException("A download thread is still running", e);
+            // the mission was paused while waiting: this must not crash the app
+            Log.w(TAG, "A download thread is still running", e);
+            currentThread.interrupt();
         }
     }
 

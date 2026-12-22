@@ -10,6 +10,7 @@ import org.schabi.newpipe.streams.io.SharpStream;
 import java.io.IOException;
 import java.io.InterruptedIOException;
 import java.net.HttpURLConnection;
+import java.net.SocketTimeoutException;
 import java.nio.channels.ClosedByInterruptException;
 
 import us.shandian.giga.util.Utility;
@@ -173,9 +174,15 @@ public class DownloadInitializer extends Thread {
 
                 mMission.running = false;
                 break;
-            } catch (InterruptedIOException | ClosedByInterruptException e) {
-                return;
             } catch (Exception e) {
+                // a SocketTimeoutException is also an InterruptedIOException, but it is a network
+                // error: returning silently would leave the mission "running" forever
+                if (e instanceof ClosedByInterruptException
+                        || (e instanceof InterruptedIOException
+                        && !(e instanceof SocketTimeoutException))) {
+                    return;
+                }
+
                 if (!mMission.running || super.isInterrupted()) return;
 
                 if (e instanceof DownloadMission.HttpError && ((DownloadMission.HttpError) e).statusCode == ERROR_HTTP_FORBIDDEN) {

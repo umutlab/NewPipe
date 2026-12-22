@@ -29,12 +29,13 @@ class NotificationModeConfigFragment : Fragment() {
 
     private val disposables = CompositeDisposable()
     private var loader: Disposable? = null
+    private var toggleAllDisposable: Disposable? = null
     private lateinit var adapter: NotificationModeConfigAdapter
     private lateinit var subscriptionManager: SubscriptionManager
 
     override fun onAttach(context: Context) {
         super.onAttach(context)
-        subscriptionManager = SubscriptionManager(context)
+        subscriptionManager = SubscriptionManager(context.applicationContext)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -99,7 +100,16 @@ class NotificationModeConfigFragment : Fragment() {
             NotificationMode.DISABLED -> NotificationMode.ENABLED
             else -> NotificationMode.DISABLED
         }
-        adapter.currentList.forEach { updateNotificationMode(it, newMode) }
+        toggleAllDisposable?.dispose()
+        // not disposed with the screen: channels whose streams were not remembered yet would
+        // notify about old videos
+        toggleAllDisposable = subscriptionManager
+            .updateNotificationModes(adapter.currentList.map { it.serviceId to it.url }, newMode)
+            .subscribeOn(Schedulers.io())
+            .subscribe(
+                {},
+                { error -> android.util.Log.e("NotifModeConfig", "Could not update modes", error) }
+            )
     }
 
     private fun updateNotificationMode(item: SubscriptionItem, @NotificationMode mode: Int) {

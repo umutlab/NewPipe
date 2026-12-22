@@ -47,7 +47,12 @@ import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 public enum StreamDialogDefaultEntry {
     SHOW_CHANNEL_DETAILS(R.string.show_channel_details, (fragment, item) ->
             fetchUploaderUrlIfSparse(fragment.requireContext(), item.getServiceId(), item.getUrl(),
-                    item.getUploaderUrl(), url -> openChannelFragment(fragment, item, url))
+                    item.getUploaderUrl(), url -> {
+                        // the user may have left the screen while the url was being fetched
+                        if (fragment.isAdded() && !fragment.isStateSaved()) {
+                            openChannelFragment(fragment, item, url);
+                        }
+                    })
     ),
 
     /**

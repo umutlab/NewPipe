@@ -633,9 +633,11 @@ public class RouterActivity extends AppCompatActivity {
         }
 
         if (selectedChoiceKey.equals(getString(R.string.download_key))) {
+            // set it before asking for the permission, otherwise dismissing the choice dialog
+            // finishes this activity and the download is lost
+            selectionIsDownload = true;
             if (PermissionHelper.checkStoragePermissions(this,
                     PermissionHelper.DOWNLOAD_DIALOG_REQUEST_CODE)) {
-                selectionIsDownload = true;
                 openDownloadDialog();
             }
             return;

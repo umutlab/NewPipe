@@ -3,9 +3,13 @@ package org.schabi.newpipe.settings
 import android.content.SharedPreferences
 import com.grack.nanojson.JsonParser
 import java.io.File
+import java.io.IOException
 import java.io.ObjectInputStream
+import java.nio.ByteBuffer
 import java.nio.file.Paths
+import java.util.zip.ZipEntry
 import java.util.zip.ZipFile
+import java.util.zip.ZipOutputStream
 import kotlin.io.path.createTempDirectory
 import kotlin.io.path.createTempFile
 import kotlin.io.path.deleteIfExists
@@ -13,6 +17,8 @@ import kotlin.io.path.div
 import kotlin.io.path.exists
 import kotlin.io.path.fileSize
 import kotlin.io.path.inputStream
+import kotlin.io.path.readText
+import kotlin.io.path.writeText
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
@@ -26,6 +32,7 @@ import org.mockito.Mockito.anyBoolean
 import org.mockito.Mockito.anyInt
 import org.mockito.Mockito.anyString
 import org.mockito.Mockito.atLeastOnce
+import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.`when`
 import org.mockito.Mockito.withSettings
@@ -187,5 +194,93 @@ class ImportExportManagerTest {
         assertThrows(ClassNotFoundException::class.java) {
             ImportExportManager(fileLocator).loadSerializedPrefs(storedFileHelper, preferences)
         }
+    }
+
+    @Test
+    fun `The reCAPTCHA cookies must not be exported`() {
+        val db = Paths.get(classloader.getResource("settings/newpipe.db")!!.toURI())
+        `when`(fileLocator.db).thenReturn(db)
+        val sharedPreferences =
+            Mockito.mock(SharedPreferences::class.java, withSettings().stubOnly())
+        `when`(sharedPreferences.all)
+            .thenReturn(mapOf("such pref" to "much wow", "recaptcha_cookies_key" to "secret"))
+
+        val output = File.createTempFile("newpipe_", "")
+        `when`(storedFileHelper.openAndTruncateStream()).thenReturn(FileStream(output))
+        ImportExportManager(fileLocator).exportDatabase(sharedPreferences, storedFileHelper)
+
+        ZipFile(output).use { zip ->
+            val expected = mapOf("such pref" to "much wow")
+            zip.getInputStream(zip.getEntry("newpipe.settings")).use {
+                assertEquals(expected, ObjectInputStream(it).readObject())
+            }
+            zip.getInputStream(zip.getEntry("preferences.json")).use {
+                assertEquals(expected, JsonParser.`object`().from(it))
+            }
+        }
+    }
+
+    @Test
+    fun `Imported cookies must be ignored and long preferences must stay long`() {
+        val json = """{"recaptcha_cookies_key":"planted","update_expiry_key":0,"other":0}"""
+        val zip = createZip("preferences.json", json.toByteArray())
+        `when`(storedFileHelper.stream).thenReturn(FileStream(zip))
+
+        val preferences = Mockito.mock(SharedPreferences::class.java, withSettings().stubOnly())
+        val editor = Mockito.mock(SharedPreferences.Editor::class.java)
+        `when`(preferences.edit()).thenReturn(editor)
+        `when`(editor.commit()).thenReturn(true)
+
+        ImportExportManager(fileLocator).loadJsonPrefs(storedFileHelper, preferences)
+
+        verify(editor, never()).putString(anyString(), anyString())
+        verify(editor).putLong("update_expiry_key", 0L)
+        verify(editor).putInt("other", 0)
+    }
+
+    @Test
+    fun `A database of a newer app version must be rejected`() {
+        val bytes = validDatabase()
+        ByteBuffer.wrap(bytes).putInt(60, 1000) // user_version
+        assertDatabaseRejected(bytes)
+    }
+
+    @Test
+    fun `A truncated database must be rejected`() {
+        val bytes = validDatabase()
+        assertDatabaseRejected(bytes.copyOf(bytes.size / 2))
+    }
+
+    @Test
+    fun `A file which is not a database must be rejected`() {
+        assertDatabaseRejected(ByteArray(4096))
+    }
+
+    private fun validDatabase(): ByteArray {
+        val zip = File(classloader.getResource("settings/db_ser_json.zip")?.file!!)
+        return ZipFile(zip).use { it.getInputStream(it.getEntry("newpipe.db")).readBytes() }
+    }
+
+    /** The current database must be left untouched when the backup is not usable. */
+    private fun assertDatabaseRejected(bytes: ByteArray) {
+        val db = createTempFile("newpipe_", "")
+        db.writeText("current")
+        `when`(fileLocator.db).thenReturn(db)
+        `when`(storedFileHelper.stream).thenReturn(FileStream(createZip("newpipe.db", bytes)))
+
+        assertThrows(IOException::class.java) {
+            ImportExportManager(fileLocator).extractDb(storedFileHelper)
+        }
+        assertEquals("current", db.readText())
+    }
+
+    private fun createZip(entryName: String, content: ByteArray): File {
+        val file = File.createTempFile("newpipe_", ".zip")
+        ZipOutputStream(file.outputStream()).use {
+            it.putNextEntry(ZipEntry(entryName))
+            it.write(content)
+            it.closeEntry()
+        }
+        return file
     }
 }

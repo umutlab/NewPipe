@@ -105,6 +105,8 @@ abstract class SubscriptionDAO : BasicDAO<SubscriptionEntity> {
                 val subscriptionIdFromDb = getSubscriptionIdInternal(entity.serviceId, entity.url!!)
                     ?: error("Subscription cannot be null just after insertion.")
                 entity.uid = subscriptionIdFromDb
+                // this is a user setting, importing the channel again must not reset it
+                entity.notificationMode = getSubscription(subscriptionIdFromDb).notificationMode
 
                 update(entity)
             }

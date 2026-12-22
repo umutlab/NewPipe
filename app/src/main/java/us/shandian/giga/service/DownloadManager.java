@@ -80,13 +80,60 @@ public class DownloadManager {
     }
 
     private static File getPendingDir(@NonNull Context context) {
-        File dir = context.getExternalFilesDir(DOWNLOADS_METADATA_FOLDER);
-        if (testDir(dir)) return dir;
-
-        dir = new File(context.getFilesDir(), DOWNLOADS_METADATA_FOLDER);
-        if (testDir(dir)) return dir;
+        // Private storage: the missions are Java-deserialized and tell which files to write and
+        // delete, but the external directory is writable by other apps on Android 10 and older
+        final File dir = new File(context.getFilesDir(), DOWNLOADS_METADATA_FOLDER);
+        if (testDir(dir)) {
+            migrateExternalMissions(context, dir);
+            return dir;
+        }
 
         throw new RuntimeException("path to pending downloads are not accessible");
+    }
+
+    /**
+     * Moves the missions of older app versions from the external to the private directory, once.
+     * They are not trusted: only known classes are deserialized, and missions pointing to the
+     * private files of this app are ignored.
+     */
+    private static void migrateExternalMissions(@NonNull Context context, @NonNull File dir) {
+        final File marker = new File(context.getFilesDir(), DOWNLOADS_METADATA_FOLDER + ".migrated");
+        if (marker.exists()) return;
+
+        final File oldDir = context.getExternalFilesDir(DOWNLOADS_METADATA_FOLDER);
+        if (oldDir == null) return; // storage not mounted, try again next time
+
+        boolean complete = true;
+        final File[] files = oldDir.listFiles();
+        if (files != null) {
+            for (final File file : files) {
+                if (!file.isFile() || file.getName().endsWith(".tmp")) continue;
+
+                final DownloadMission mission = Utility.readUntrustedMission(file);
+                if (mission == null || (mission.storage != null
+                        && mission.storage.isInsideAppData(context))) {
+                    Log.w(TAG, "Not migrating the mission " + file.getName());
+                    continue;
+                }
+
+                final File target = new File(dir, file.getName());
+                if (!target.exists()) Utility.writeToFile(target, mission);
+                if (target.exists()) {
+                    //noinspection ResultOfMethodCallIgnored
+                    file.delete();
+                } else {
+                    complete = false; // e.g. the storage is full
+                }
+            }
+        }
+        if (!complete) return; // try again next time
+
+        try {
+            //noinspection ResultOfMethodCallIgnored
+            marker.createNewFile();
+        } catch (IOException e) {
+            Log.e(TAG, "Could not save that the missions were migrated", e);
+        }
     }
 
     private static boolean testDir(@Nullable File dir) {
@@ -300,6 +347,8 @@ public class DownloadManager {
     public void deleteMission(Mission mission, boolean alsoDeleteFile) {
         synchronized (this) {
             if (mission instanceof DownloadMission) {
+                // otherwise its threads would keep downloading
+                ((DownloadMission) mission).pause();
                 mMissionsPending.remove(mission);
             } else if (mission instanceof FinishedMission) {
                 mMissionsFinished.remove(mission);
@@ -308,6 +357,9 @@ public class DownloadManager {
 
             if (alsoDeleteFile) {
                 mission.delete();
+            } else if (mission instanceof DownloadMission) {
+                // otherwise the entry would be back after a restart
+                ((DownloadMission) mission).discard();
             }
         }
     }

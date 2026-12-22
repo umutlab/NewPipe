@@ -205,6 +205,30 @@ public class PlayerDataSource {
                 .setRnParameterEnabled(rnParameterEnabled);
     }
 
+    /** Frees the space used by the cache of app versions which kept it on external storage. */
+    private static void deleteOldExternalCache(final Context context) {
+        final File externalCacheDir = context.getExternalCacheDir();
+        if (externalCacheDir == null) {
+            return;
+        }
+        final File oldCacheDir = new File(externalCacheDir, CACHE_FOLDER_NAME);
+        if (oldCacheDir.isDirectory()) {
+            new Thread(() -> deleteRecursively(oldCacheDir), "delete-old-cache").start();
+        }
+    }
+
+    private static void deleteRecursively(final File file) {
+        final File[] children = file.listFiles();
+        if (children != null) {
+            for (final File child : children) {
+                deleteRecursively(child);
+            }
+        }
+        if (!file.delete()) {
+            Log.w(TAG, "Could not delete " + file);
+        }
+    }
+
     private static void instantiateCacheIfNeeded(final Context context) {
         if (cache == null) {
             // private cache: getExternalCacheDir() can be null (unmounted storage) and is
@@ -216,6 +240,8 @@ public class PlayerDataSource {
             if (!cacheDir.exists() && !cacheDir.mkdir()) {
                 Log.w(TAG, "instantiateCacheIfNeeded: could not create cache dir");
             }
+
+            deleteOldExternalCache(context);
 
             final LeastRecentlyUsedCacheEvictor evictor =
                     new LeastRecentlyUsedCacheEvictor(PlayerHelper.getPreferredCacheSize());

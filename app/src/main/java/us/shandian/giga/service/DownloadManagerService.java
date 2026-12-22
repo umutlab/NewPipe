@@ -221,6 +221,18 @@ public class DownloadManagerService extends Service {
         return START_STICKY;
     }
 
+    /**
+     * Android 15+ limits dataSync foreground services to 6 hours per day and crashes the app if the
+     * service does not leave the foreground when this is called. The downloads can be resumed.
+     */
+    @Override
+    public void onTimeout(int startId, int fgsType) {
+        Log.w(TAG, "Foreground time limit reached, pausing the downloads");
+        mManager.pauseAllMissions(false);
+        updateForegroundState(false);
+        stopSelf();
+    }
+
     @Override
     public void onDestroy() {
         super.onDestroy();
@@ -282,7 +294,11 @@ public class DownloadManagerService extends Service {
         }
 
         if (msg.what != MESSAGE_ERROR)
-            mFailedDownloads.remove(mFailedDownloads.indexOfValue(mission));
+        {
+            // remove() expects a key, not an index
+            final int index = mFailedDownloads.indexOfValue(mission);
+            if (index >= 0) mFailedDownloads.removeAt(index);
+        }
 
         for (Callback observer : mEchoObservers)
             observer.handleMessage(msg);
@@ -337,7 +353,15 @@ public class DownloadManagerService extends Service {
         if (state == mForeground) return;
 
         if (state) {
-            startForeground(FOREGROUND_NOTIFICATION_ID, mNotification);
+            try {
+                startForeground(FOREGROUND_NOTIFICATION_ID, mNotification);
+            } catch (IllegalStateException e) {
+                // ForegroundServiceStartNotAllowedException (Android 12+): the network came back
+                // while the app is in the background, or the time limit (Android 15+) is used up
+                Log.w(TAG, "Not allowed to start in foreground, pausing the downloads", e);
+                mManager.pauseAllMissions(false);
+                return;
+            }
         } else {
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE);
         }

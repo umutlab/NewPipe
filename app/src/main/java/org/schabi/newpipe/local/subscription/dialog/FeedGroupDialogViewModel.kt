@@ -1,16 +1,19 @@
 package org.schabi.newpipe.local.subscription.dialog
 
 import android.content.Context
+import android.widget.Toast
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.core.Flowable
 import io.reactivex.rxjava3.disposables.Disposable
 import io.reactivex.rxjava3.processors.BehaviorProcessor
 import io.reactivex.rxjava3.schedulers.Schedulers
+import org.schabi.newpipe.R
 import org.schabi.newpipe.database.feed.model.FeedGroupEntity
 import org.schabi.newpipe.local.feed.FeedDatabaseManager
 import org.schabi.newpipe.local.subscription.FeedGroupIcon
@@ -18,7 +21,7 @@ import org.schabi.newpipe.local.subscription.SubscriptionManager
 import org.schabi.newpipe.local.subscription.item.PickerSubscriptionItem
 
 class FeedGroupDialogViewModel(
-    applicationContext: Context,
+    private val applicationContext: Context,
     private val groupId: Long = FeedGroupEntity.GROUP_ALL_ID,
     initialQuery: String = "",
     initialShowOnlyUngrouped: Boolean = false
@@ -100,6 +103,9 @@ class FeedGroupDialogViewModel(
                         // close the dialog instead of leaving it stuck in ProcessingEvent
                         android.util.Log.e("FeedGroupDialog", "Could not save the feed group", error)
                         actionProcessingDisposable = null
+                        AndroidSchedulers.mainThread().scheduleDirect {
+                            Toast.makeText(applicationContext, R.string.feed_group_not_saved, Toast.LENGTH_LONG).show()
+                        }
                         mutableDialogEventLiveData.postValue(DialogEvent.SuccessEvent)
                     }
                 )

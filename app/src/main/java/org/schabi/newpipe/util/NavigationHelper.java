@@ -106,6 +106,8 @@ public final class NavigationHelper {
     public static Intent getPlayerTimestampIntent(@NonNull final Context context,
                                                   @NonNull final TimestampChangeData data) {
         return PlayerService.markInternal(new Intent(context, PlayerService.class))
+                // without it the service would stop right away if there is no player yet
+                .putExtra(PlayerService.SHOULD_START_FOREGROUND_EXTRA, true)
                 .putExtra(Player.PLAYER_INTENT_TYPE, PlayerIntentType.TimestampChange)
                 .putExtra(Player.PLAYER_INTENT_DATA, data);
     }

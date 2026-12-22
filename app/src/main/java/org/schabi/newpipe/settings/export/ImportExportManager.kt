@@ -9,6 +9,7 @@ import java.io.IOException
 import java.io.InputStream
 import java.io.ObjectOutputStream
 import java.io.OutputStream
+import java.nio.ByteBuffer
 import java.nio.file.AtomicMoveNotSupportedException
 import java.nio.file.Files
 import java.nio.file.Path
@@ -16,6 +17,7 @@ import java.nio.file.StandardCopyOption
 import java.util.zip.ZipOutputStream
 import kotlin.io.path.createParentDirectories
 import kotlin.io.path.deleteIfExists
+import org.schabi.newpipe.database.Migrations
 import org.schabi.newpipe.streams.io.SharpOutputStream
 import org.schabi.newpipe.streams.io.StoredFileHelper
 import org.schabi.newpipe.util.ZipHelper
@@ -29,11 +31,38 @@ class ImportExportManager(private val fileLocator: BackupFileLocator) {
          * The current values are kept instead.
          * Must match download_path_video_key / download_path_audio_key in settings_keys.xml.
          */
-        private val DEVICE_SPECIFIC_KEYS = setOf("download_path", "download_path_audio")
+        private val DEVICE_SPECIFIC_KEYS =
+            setOf("download_path", "download_path_audio", RECAPTCHA_COOKIES_KEY)
+
+        /**
+         * The reCAPTCHA cookies are session secrets: they are neither written to a backup (which
+         * may be shared) nor read from one (which could plant somebody else's session).
+         * Must match recaptcha_cookies_key in settings_keys.xml.
+         */
+        private const val RECAPTCHA_COOKIES_KEY = "recaptcha_cookies_key"
+
+        /**
+         * Keys read with getLong(). JSON does not distinguish Int from Long, so a small value
+         * (e.g. 0) would be stored as Int and getLong() would throw a ClassCastException.
+         * Must match the values in settings_keys.xml.
+         */
+        private val LONG_KEYS = setOf(
+            "kao_last_checked",
+            "screen_brightness_timestamp_key",
+            "update_expiry_key"
+        )
 
         // a backup database bigger than this is rejected (protects against zip bombs)
         private const val MAX_IMPORTED_DB_SIZE = 1024L * 1024L * 1024L
         private val SQLITE_HEADER = "SQLite format 3\u0000".toByteArray(Charsets.US_ASCII)
+
+        // see https://www.sqlite.org/fileformat.html#the_database_header
+        private const val SQLITE_HEADER_SIZE = 100
+        private const val SQLITE_PAGE_SIZE_OFFSET = 16
+        private const val SQLITE_CHANGE_COUNTER_OFFSET = 24
+        private const val SQLITE_PAGE_COUNT_OFFSET = 28
+        private const val SQLITE_USER_VERSION_OFFSET = 60
+        private const val SQLITE_VERSION_VALID_FOR_OFFSET = 92
 
         const val TAG = "ImportExportManager"
     }
@@ -44,6 +73,10 @@ class ImportExportManager(private val fileLocator: BackupFileLocator) {
      */
     @Throws(Exception::class)
     fun exportDatabase(preferences: SharedPreferences, file: StoredFileHelper) {
+        // a HashMap, because the importer only accepts a few serialized classes
+        val exportedPreferences = HashMap<String, Any?>(preferences.all)
+        exportedPreferences.remove(RECAPTCHA_COOKIES_KEY)
+
         // truncate the file before writing to it, otherwise if the new content is smaller than the
         // previous file size, the file will retain part of the previous content and be corrupted
         ZipOutputStream(SharpOutputStream(file.openAndTruncateStream()).buffered()).use { outZip ->
@@ -57,7 +90,7 @@ class ImportExportManager(private val fileLocator: BackupFileLocator) {
                 BackupFileLocator.FILE_NAME_SERIALIZED_PREFS
             ) { byteOutput ->
                 ObjectOutputStream(byteOutput).use { output ->
-                    output.writeObject(preferences.all)
+                    output.writeObject(exportedPreferences)
                     output.flush()
                 }
             }
@@ -70,7 +103,7 @@ class ImportExportManager(private val fileLocator: BackupFileLocator) {
                 JsonWriter
                     .indent("")
                     .on(byteOutput)
-                    .`object`(preferences.all)
+                    .`object`(exportedPreferences)
                     .done()
             }
         }
@@ -105,9 +138,7 @@ class ImportExportManager(private val fileLocator: BackupFileLocator) {
                 return false
             }
 
-            if (!hasSqliteHeader(tmp)) {
-                throw IOException("The backup does not contain a valid database")
-            }
+            checkDatabase(tmp)
 
             try {
                 Files.move(
@@ -117,6 +148,9 @@ class ImportExportManager(private val fileLocator: BackupFileLocator) {
                     StandardCopyOption.ATOMIC_MOVE
                 )
             } catch (e: AtomicMoveNotSupportedException) {
+                Files.move(tmp, db, StandardCopyOption.REPLACE_EXISTING)
+            } catch (e: UnsupportedOperationException) {
+                // may be thrown by the desugared java.nio on old Android versions
                 Files.move(tmp, db, StandardCopyOption.REPLACE_EXISTING)
             }
         } finally {
@@ -143,8 +177,14 @@ class ImportExportManager(private val fileLocator: BackupFileLocator) {
         }
     }
 
-    private fun hasSqliteHeader(path: Path): Boolean {
-        val header = ByteArray(SQLITE_HEADER.size)
+    /**
+     * Rejects anything the app could not open afterwards: files that are not SQLite databases,
+     * truncated databases, and databases of a newer app version (Room cannot downgrade them, so
+     * the app would crash on every start with the previous data already overwritten).
+     */
+    @Throws(IOException::class)
+    private fun checkDatabase(path: Path) {
+        val header = ByteArray(SQLITE_HEADER_SIZE)
         var read = 0
         Files.newInputStream(path).use { input ->
             // no readNBytes(): it needs API 33
@@ -154,7 +194,27 @@ class ImportExportManager(private val fileLocator: BackupFileLocator) {
                 read += n
             }
         }
-        return read == header.size && header.contentEquals(SQLITE_HEADER)
+        if (read < header.size ||
+            !header.copyOf(SQLITE_HEADER.size).contentEquals(SQLITE_HEADER)
+        ) {
+            throw IOException("The backup does not contain a valid database")
+        }
+
+        val fields = ByteBuffer.wrap(header) // big-endian, like the SQLite header
+        val version = fields.getInt(SQLITE_USER_VERSION_OFFSET)
+        if (version > Migrations.DB_VER_9) {
+            throw IOException("The database in the backup is from a newer app version: $version")
+        }
+
+        val storedPageSize = fields.getShort(SQLITE_PAGE_SIZE_OFFSET).toInt() and 0xFFFF
+        val pageSize = if (storedPageSize == 1) 65536L else storedPageSize.toLong()
+        val pageCount = fields.getInt(SQLITE_PAGE_COUNT_OFFSET).toLong() and 0xFFFFFFFFL
+        // the page count is only meaningful if these two counters are equal
+        val pageCountValid = fields.getInt(SQLITE_CHANGE_COUNTER_OFFSET) ==
+            fields.getInt(SQLITE_VERSION_VALID_FOR_OFFSET)
+        if (pageCountValid && Files.size(path) < pageSize * pageCount) {
+            throw IOException("The database in the backup is truncated")
+        }
     }
 
     @Deprecated(
@@ -256,7 +316,11 @@ class ImportExportManager(private val fileLocator: BackupFileLocator) {
             null -> when (value) {
                 is Boolean -> editor.putBoolean(key, value)
 
-                is Int -> editor.putInt(key, value)
+                is Int -> if (key in LONG_KEYS) {
+                    editor.putLong(key, value.toLong())
+                } else {
+                    editor.putInt(key, value)
+                }
 
                 is Long -> editor.putLong(key, value)
 

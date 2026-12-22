@@ -1,0 +1,8 @@
+Fixes
+- Downloads no longer get stuck after a timeout or an expired link
+- Timestamp links work when nothing is playing
+- Reject incompatible or damaged backups before replacing the current data
+- Do not write reCAPTCHA cookies to backups
+- Keep notification settings when importing subscriptions again
+- Fix file handling with the Turkish system language
+- Fix crashes with the background limits of Android 12 and 15

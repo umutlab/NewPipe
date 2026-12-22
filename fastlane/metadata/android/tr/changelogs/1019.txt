@@ -1,0 +1,8 @@
+Düzeltmeler
+- İndirmeler zaman aşımı veya süresi dolan bağlantı sonrası takılı kalmıyor
+- Zaman damgalı bağlantılar oynatıcı kapalıyken de çalışıyor
+- Bozuk veya uyumsuz yedekler, mevcut verilere dokunulmadan reddediliyor
+- reCAPTCHA çerezleri yedeklere yazılmıyor
+- Abonelikler yeniden içe aktarılınca bildirim ayarları korunuyor
+- Türkçe sistem dilinde dosya işlemleri düzeltildi
+- Android 12 ve 15'in arka plan sınırlarından kaynaklanan çökmeler giderildi

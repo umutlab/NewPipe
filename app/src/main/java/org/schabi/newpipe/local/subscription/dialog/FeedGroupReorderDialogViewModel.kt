@@ -1,12 +1,15 @@
 package org.schabi.newpipe.local.subscription.dialog
 
 import android.app.Application
+import android.widget.Toast
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers
 import io.reactivex.rxjava3.core.Completable
 import io.reactivex.rxjava3.disposables.Disposable
 import io.reactivex.rxjava3.schedulers.Schedulers
+import org.schabi.newpipe.R
 import org.schabi.newpipe.database.feed.model.FeedGroupEntity
 import org.schabi.newpipe.local.feed.FeedDatabaseManager
 
@@ -47,6 +50,9 @@ class FeedGroupReorderDialogViewModel(application: Application) : AndroidViewMod
                         // close the dialog instead of leaving it stuck in ProcessingEvent
                         android.util.Log.e("FeedGroupDialog", "Could not save the feed group", error)
                         actionProcessingDisposable = null
+                        AndroidSchedulers.mainThread().scheduleDirect {
+                            Toast.makeText(getApplication<Application>(), R.string.feed_group_not_saved, Toast.LENGTH_LONG).show()
+                        }
                         mutableDialogEventLiveData.postValue(DialogEvent.SuccessEvent)
                     }
                 )

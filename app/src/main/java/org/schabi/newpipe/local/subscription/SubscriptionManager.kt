@@ -21,6 +21,10 @@ import org.schabi.newpipe.util.ExtractorHelper
 import org.schabi.newpipe.util.image.ImageStrategy
 
 class SubscriptionManager(context: Context) {
+    private companion object {
+        const val PARALLEL_CHANNEL_FETCHES = 4
+    }
+
     private val database = NewPipeDatabase.getInstance(context)
     private val subscriptionTable = database.subscriptionDAO()
     private val feedDatabaseManager = FeedDatabaseManager(context)
@@ -94,6 +98,41 @@ class SubscriptionManager(context: Context) {
                     update
                 }
             }
+    }
+
+    /**
+     * Like [updateNotificationMode] for many channels: first changes the mode of all of them, then
+     * fetches their current streams a few at a time, to not run into rate limits.
+     *
+     * @param channels the service ids and urls of the channels
+     */
+    fun updateNotificationModes(
+        channels: List<Pair<Int, String>>,
+        @NotificationMode mode: Int
+    ): Completable {
+        val updateAll = Flowable.fromIterable(channels)
+            .concatMapCompletable { (serviceId, url) ->
+                subscriptionTable().getSubscription(serviceId, url)
+                    .flatMapCompletable { entity: SubscriptionEntity ->
+                        Completable.fromAction {
+                            entity.notificationMode = mode
+                            subscriptionTable().update(entity)
+                        }
+                    }
+            }
+        if (mode == NotificationMode.DISABLED) {
+            return updateAll
+        }
+        return updateAll.andThen(
+            Flowable.fromIterable(channels).flatMapCompletable(
+                { (serviceId, url) ->
+                    subscriptionTable().getSubscription(serviceId, url)
+                        .flatMapCompletable(::rememberAllStreams)
+                },
+                true,
+                PARALLEL_CHANNEL_FETCHES
+            )
+        )
     }
 
     fun updateFromInfo(info: FeedUpdateInfo) {

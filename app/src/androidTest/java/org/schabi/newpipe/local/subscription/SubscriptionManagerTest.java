@@ -19,6 +19,8 @@ import org.schabi.newpipe.testUtil.TrampolineSchedulerRule;
 import java.io.IOException;
 import java.util.List;
 
+import kotlin.Pair;
+
 public class SubscriptionManagerTest {
     private AppDatabase database;
     private SubscriptionManager manager;
@@ -78,5 +80,37 @@ public class SubscriptionManagerTest {
         assertEquals(0, subscription.getNotificationMode());
         assertEquals(subscription.getUrl(), anotherSubscription.getUrl());
         assertEquals(1, anotherSubscription.getNotificationMode());
+    }
+
+    @Test
+    public void testImportingAgainKeepsNotificationMode() {
+        manager.insertSubscription(createSubscription("old name", 1));
+
+        manager.subscriptionTable().upsertAll(List.of(createSubscription("new name", 0)));
+
+        final SubscriptionEntity subscription = getAssertOneSubscriptionEntity();
+        assertEquals("new name", subscription.getName());
+        assertEquals(1, subscription.getNotificationMode());
+    }
+
+    @Test
+    public void testUpdateNotificationModes() {
+        final SubscriptionEntity subscription = createSubscription("name", 1);
+        manager.insertSubscription(subscription);
+
+        manager.updateNotificationModes(
+                List.of(new Pair<>(subscription.getServiceId(), subscription.getUrl())), 0)
+                .blockingAwait();
+
+        assertEquals(0, getAssertOneSubscriptionEntity().getNotificationMode());
+    }
+
+    private static SubscriptionEntity createSubscription(final String name, final int mode) {
+        final SubscriptionEntity subscription = new SubscriptionEntity();
+        subscription.setServiceId(0);
+        subscription.setUrl("https://www.youtube.com/channel/test");
+        subscription.setName(name);
+        subscription.setNotificationMode(mode);
+        return subscription;
     }
 }
